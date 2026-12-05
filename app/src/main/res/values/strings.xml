@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">v8n</string>
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">%1$s → %2$s</string>
+    <string name="courses">Courses</string>
+    <string name="review_title">Practise mistakes</string>
+    <string name="review_none">No mistakes to practise. Well done!</string>
+    <plurals name="review_count">
+        <item quantity="one">%d word to practise</item>
+        <item quantity="other">%d words to practise</item>
+    </plurals>
+    <string name="review_start">Start short exercise</string>
+    <string name="course_progress">%1$d of %2$d lessons</string>
+
+    <!-- Voice -->
+    <string name="voice_missing_title">No voice for %1$s</string>
+    <string name="voice_missing_text">Install the voice data in your text-to-speech settings so the lessons can be read aloud.</string>
+    <string name="voice_install">Install voice</string>
+    <string name="voice_recheck">Check again</string>
+
+    <!-- Course -->
+    <string name="lesson_number">Lesson %d</string>
+    <plurals name="word_count">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <string name="lesson_best">Best: %1$d/%2$d</string>
+
+    <!-- Lesson -->
+    <string name="phase_listen">1 · Listen</string>
+    <string name="phase_quiz">2 · Quiz</string>
+    <string name="phase_result">Result</string>
+    <string name="word_of">Word %1$d of %2$d</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="previous">Previous word</string>
+    <string name="next_word">Next word</string>
+    <string name="to_quiz">Continue to quiz</string>
+    <string name="listen_hint">Listen to every word and example sentence, then test yourself.</string>
+    <string name="all_words">All words</string>
+
+    <!-- Quiz -->
+    <string name="question_of">Question %1$d of %2$d</string>
+    <string name="choose_translation">Choose the correct translation</string>
+    <string name="speak">Read aloud</string>
+    <string name="correct">Correct!</string>
+    <string name="wrong">Not quite – the answer is: %1$s</string>
+    <string name="next">Next</string>
+    <string name="finish">Finish</string>
+    <string name="review_header">Short exercise</string>
+
+    <!-- Result -->
+    <string name="result_score">%1$d of %2$d correct</string>
+    <string name="result_perfect">Perfect! You know all the words.</string>
+    <string name="result_good">Well done! Practise the marked words again.</string>
+    <string name="result_more">Keep going – practise the marked words and try again.</string>
+    <string name="result_wrong_words">Marked for practice</string>
+    <string name="result_review_progress">Words leave the practice list after %d correct answers in a row.</string>
+    <string name="repeat_lesson">Repeat lesson</string>
+    <string name="repeat_quiz">Repeat quiz</string>
+    <string name="next_lesson">Next lesson</string>
+    <string name="back_to_course">Back to course</string>
+    <string name="practise_mistakes">Practise mistakes</string>
+    <string name="back_to_home">Back to overview</string>
+
+    <!-- Settings -->
+    <string name="settings_speech">Speech output</string>
+    <string name="settings_rate">Speech rate: %1$.1f×</string>
+    <string name="settings_pause">Pause between parts: %1$.1f s</string>
+    <string name="settings_auto_question">Read the word aloud in the quiz</string>
+    <string name="settings_auto_example">Read the example sentence after answering</string>
+    <string name="settings_test_voice">Test voice</string>
+    <string name="settings_tts_system">Text-to-speech settings</string>
+    <string name="settings_language">Language course</string>
+    <string name="settings_progress">Progress</string>
+    <string name="settings_reset">Reset progress</string>
+    <string name="settings_reset_confirm">Delete all lesson results and marked words for this course?</string>
+    <string name="settings_reset_done">Progress reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_text">v8n %1$s · %2$d courses, %3$d lessons, %4$d words.</string>
+</resources>

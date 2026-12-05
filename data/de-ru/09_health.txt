@@ -1,0 +1,38 @@
+@course health
+@title Körper und Gesundheit
+@icon 🩺
+@description Körperteile, beim Arzt und Krankheiten
+
+## Der Körper
+голова | der Kopf | У меня болит голова. | Ich habe Kopfschmerzen.
+глаз | das Auge | Закрой глаза. | Mach die Augen zu.
+ухо | das Ohr | Он плохо слышит на одно ухо. | Er hört auf einem Ohr schlecht.
+нос | die Nase | У клоуна красный нос. | Der Clown hat eine rote Nase.
+рот | der Mund | Откройте рот, пожалуйста. | Öffnen Sie bitte den Mund.
+зуб | der Zahn | У меня болит зуб. | Ich habe Zahnschmerzen.
+во'лосы | die Haare | У неё длинные волосы. | Sie hat lange Haare.
+лицо | das Gesicht | У него доброе лицо. | Er hat ein freundliches Gesicht.
+рука | die Hand, der Arm | Дай мне руку. | Gib mir die Hand.
+нога | das Bein, der Fuß | Я сломал ногу. | Ich habe mir das Bein gebrochen.
+спина | der Rücken | После работы болит спина. | Nach der Arbeit tut der Rücken weh.
+живот | der Bauch | У ребёнка болит живот. | Das Kind hat Bauchschmerzen.
+сердце | das Herz | У бабушки слабое сердце. | Die Großmutter hat ein schwaches Herz.
+палец | der Finger | Я порезал палец. | Ich habe mir in den Finger geschnitten.
+тело | der Körper | Спорт полезен для тела. | Sport ist gut für den Körper.
+
+## Beim Arzt
+врач | der Arzt | Мне нужен врач. | Ich brauche einen Arzt.
+лекарство | das Medikament | Принимайте лекарство три раза в день. | Nehmen Sie das Medikament dreimal täglich.
+болеть | wehtun | Что у вас болит? | Was tut Ihnen weh?
+больной | krank | Больной ребёнок спит. | Das kranke Kind schläft.
+здоровый | gesund | Он здоровый и сильный. | Er ist gesund und stark.
+температура | das Fieber | У меня высокая температура. | Ich habe hohes Fieber.
+кашель | der Husten | У него сильный кашель. | Er hat starken Husten.
+насморк | der Schnupfen | У меня насморк. | Ich habe Schnupfen.
+боль | der Schmerz | Боль уже прошла. | Der Schmerz ist schon vorbei.
+таблетка | die Tablette | Выпей таблетку. | Nimm eine Tablette.
+рецепт | das Rezept | Врач выписал рецепт. | Der Arzt hat ein Rezept ausgestellt.
+скорая помощь | der Krankenwagen | Вызовите скорую помощь! | Rufen Sie einen Krankenwagen!
+здоровье | die Gesundheit | Как ваше здоровье? | Wie geht es Ihnen gesundheitlich?
+чувствовать себя | sich fühlen | Как вы себя чувствуете? | Wie fühlen Sie sich?
+аллергия | die Allergie | У меня аллергия на кошек. | Ich habe eine Katzenallergie.

@@ -1,0 +1,38 @@
+@course basics
+@title Erste Schritte
+@icon 👋
+@description Begrüßung, Höflichkeit und die wichtigsten Fragewörter
+
+## Begrüßung und Höflichkeit
+привет | hallo | Привет, как дела? | Hallo, wie geht's?
+здравствуйте | guten Tag | Здравствуйте, меня зовут Анна. | Guten Tag, ich heiße Anna.
+пока | tschüss | Пока, до завтра! | Tschüss, bis morgen!
+до свида'ния | auf Wiedersehen | До свидания, хорошего дня! | Auf Wiedersehen, einen schönen Tag!
+спасибо | danke | Спасибо за помощь. | Danke für die Hilfe.
+пожалуйста | bitte | Дайте, пожалуйста, воду. | Geben Sie mir bitte Wasser.
+извините | Entschuldigung | Извините, где вокзал? | Entschuldigung, wo ist der Bahnhof?
+да | ja | Да, я понимаю. | Ja, ich verstehe.
+нет | nein | Нет, спасибо. | Nein, danke.
+до'брое у'тро | guten Morgen | Доброе утро, мама! | Guten Morgen, Mama!
+добрый вечер | guten Abend | Добрый вечер, проходите! | Guten Abend, kommen Sie herein!
+споко'йной но'чи | gute Nacht | Спокойной ночи, сладких снов! | Gute Nacht, süße Träume!
+отлично | ausgezeichnet | Отлично, спасибо! | Ausgezeichnet, danke!
+нормально | in Ordnung | У меня всё нормально. | Bei mir ist alles in Ordnung.
+как дела' | wie geht's | Как дела на работе? | Wie läuft es bei der Arbeit?
+
+## Personen und Fragewörter
+я | ich | Я живу в Берлине. | Ich wohne in Berlin.
+ты | du | Ты говоришь по-русски? | Sprichst du Russisch?
+он | er | Он мой брат. | Er ist mein Bruder.
+она | sie (Singular) | Она работает врачом. | Sie arbeitet als Ärztin.
+мы | wir | Мы идём домой. | Wir gehen nach Hause.
+вы | ihr / Sie | Вы из Германии? | Sind Sie aus Deutschland?
+они | sie (Plural) | Они живут в Москве. | Sie wohnen in Moskau.
+кто | wer | Кто это? | Wer ist das?
+что | was | Что это? | Was ist das?
+где | wo | Где мой телефон? | Wo ist mein Handy?
+когда | wann | Когда начинается урок? | Wann beginnt der Unterricht?
+почему | warum | Почему ты молчишь? | Warum schweigst du?
+как | wie | Как тебя зовут? | Wie heißt du?
+сколько | wie viel | Сколько это стоит? | Wie viel kostet das?
+куда | wohin | Куда ты идёшь? | Wohin gehst du?

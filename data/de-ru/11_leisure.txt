@@ -1,0 +1,38 @@
+@course leisure
+@title Freizeit und Medien
+@icon 🎭
+@description Hobbys, Kultur, Telefon und Nachrichten
+
+## Freizeit und Hobbys
+спорт | der Sport | Я занимаюсь спортом. | Ich treibe Sport.
+футбол | der Fußball | Футбол — популярный спорт. | Fußball ist ein beliebter Sport.
+музыка | die Musik | Я слушаю музыку. | Ich höre Musik.
+песня | das Lied | Это моя любимая песня. | Das ist mein Lieblingslied.
+кино | das Kino | Пойдём в кино! | Lass uns ins Kino gehen!
+фильм | der Film | Фильм был очень смешной. | Der Film war sehr lustig.
+театр | das Theater | Мы ходим в театр раз в месяц. | Wir gehen einmal im Monat ins Theater.
+игра | das Spiel | Игра начинается в семь. | Das Spiel beginnt um sieben.
+играть | spielen | Дети играют во дворе. | Die Kinder spielen im Hof.
+танцевать | tanzen | Она хорошо танцует. | Sie tanzt gut.
+петь | singen | Мы поём песни. | Wir singen Lieder.
+рисовать | malen | Я рисую картину. | Ich male ein Bild.
+гулять | spazieren gehen | Вечером мы гуляем с собакой. | Abends gehen wir mit dem Hund spazieren.
+хобби | das Hobby | Моё хобби — фотография. | Mein Hobby ist die Fotografie.
+выходные | das Wochenende | Что ты делаешь на выходных? | Was machst du am Wochenende?
+
+## Kommunikation und Medien
+телефон | das Telefon | Телефон звонит. | Das Telefon klingelt.
+звонить | anrufen | Я звоню маме каждый день. | Ich rufe Mama jeden Tag an.
+письмо | der Brief | Я получил письмо. | Ich habe einen Brief bekommen.
+сообщение | die Nachricht | Напиши мне сообщение. | Schreib mir eine Nachricht.
+интернет | das Internet | Здесь есть интернет? | Gibt es hier Internet?
+газета | die Zeitung | Я читаю газету по утрам. | Ich lese morgens die Zeitung.
+журнал | die Zeitschrift | На столе лежит журнал. | Auf dem Tisch liegt eine Zeitschrift.
+но'вости | die Nachrichten | Вечером я смотрю новости. | Abends sehe ich die Nachrichten.
+слушать | zuhören | Слушай внимательно! | Hör gut zu!
+смотреть | schauen, ansehen | Что ты смотришь? | Was schaust du dir an?
+говорить | sprechen | Вы говорите по-немецки? | Sprechen Sie Deutsch?
+сказать | sagen | Скажите, пожалуйста, который час? | Sagen Sie bitte, wie spät es ist?
+спрашивать | fragen | Он всегда спрашивает дорогу. | Er fragt immer nach dem Weg.
+отвечать | antworten | Она не отвечает на звонки. | Sie antwortet nicht auf Anrufe.
+адрес | die Adresse | Какой у вас адрес? | Wie ist Ihre Adresse?

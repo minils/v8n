@@ -1,0 +1,55 @@
+@course verbs
+@title Wichtige Verben
+@icon 🏃
+@description Die häufigsten Verben für den Alltag
+
+## Alltag
+быть | sein | Завтра я буду дома. | Morgen bin ich zu Hause.
+иметь | haben | Мы имеем право знать. | Wir haben das Recht, es zu wissen.
+делать | machen | Я делаю домашнее задание. | Ich mache die Hausaufgaben.
+жить | wohnen, leben | Мы живём в маленьком городе. | Wir wohnen in einer kleinen Stadt.
+спать | schlafen | Я сплю восемь часов. | Ich schlafe acht Stunden.
+вставать | aufstehen | Я встаю в семь утра. | Ich stehe um sieben Uhr auf.
+готовить | kochen | Кто сегодня готовит? | Wer kocht heute?
+мыть | waschen | Я мою руки. | Ich wasche mir die Hände.
+открывать | öffnen | Я открываю окно. | Ich öffne das Fenster.
+закрывать | schließen | Он всегда закрывает дверь. | Er schließt immer die Tür.
+сидеть | sitzen | Мы сидим в кафе. | Wir sitzen im Café.
+стоять | stehen | Машина стоит у дома. | Das Auto steht vor dem Haus.
+лежать | liegen | Я лежу на диване. | Ich liege auf dem Sofa.
+ждать | warten | Я жду тебя. | Ich warte auf dich.
+помогать | helfen | Я помогаю маме. | Ich helfe Mama.
+
+## Denken und Fühlen
+знать | wissen | Я не знаю. | Ich weiß es nicht.
+думать | denken | Я думаю, что ты прав. | Ich denke, dass du recht hast.
+хотеть | wollen | Я хочу домой. | Ich will nach Hause.
+мочь | können | Ты можешь мне помочь? | Kannst du mir helfen?
+любить | lieben | Я люблю тебя. | Ich liebe dich.
+нравиться | gefallen | Мне нравится этот город. | Mir gefällt diese Stadt.
+видеть | sehen | Я вижу море. | Ich sehe das Meer.
+слышать | hören | Ты меня слышишь? | Hörst du mich?
+помнить | sich erinnern | Я помню этот день. | Ich erinnere mich an diesen Tag.
+забыть | vergessen | Я забыл ключи. | Ich habe die Schlüssel vergessen.
+искать | suchen | Что ты ищешь? | Was suchst du?
+найти | finden | Я не могу найти очки. | Ich kann meine Brille nicht finden.
+начинать | anfangen | Мы начинаем урок. | Wir fangen mit dem Unterricht an.
+заканчивать | beenden | Я заканчиваю работу в шесть. | Ich beende die Arbeit um sechs.
+надеяться | hoffen | Надеюсь, всё будет хорошо. | Ich hoffe, alles wird gut.
+
+## Bewegung und Handeln
+бежать | rennen | Он бежит к автобусу. | Er rennt zum Bus.
+летать | fliegen | Птицы летают высоко. | Vögel fliegen hoch.
+приходить | kommen | Он приходит домой поздно. | Er kommt spät nach Hause.
+уходить | weggehen | Не уходи! | Geh nicht weg!
+возвращаться | zurückkehren | Мы возвращаемся домой в воскресенье. | Wir kehren am Sonntag nach Hause zurück.
+давать | geben | Он даёт мне книгу. | Er gibt mir ein Buch.
+брать | nehmen | Я беру зонт. | Ich nehme einen Regenschirm.
+класть | legen | Куда класть вещи? | Wohin soll ich die Sachen legen?
+ставить | stellen | Я ставлю чашку на стол. | Ich stelle die Tasse auf den Tisch.
+садиться | sich setzen | Садитесь, пожалуйста. | Setzen Sie sich bitte.
+показывать | zeigen | Гид показывает нам город. | Der Reiseführer zeigt uns die Stadt.
+приносить | bringen | Официант приносит меню. | Der Kellner bringt die Speisekarte.
+встречать | abholen | Я встречаю друга на вокзале. | Ich hole meinen Freund am Bahnhof ab.
+переходить | überqueren | Переходи улицу на зелёный свет. | Geh bei Grün über die Straße.
+падать | fallen | Снег падает. | Der Schnee fällt.

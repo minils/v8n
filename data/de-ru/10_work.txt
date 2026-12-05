@@ -1,0 +1,38 @@
+@course work
+@title Arbeit und Schule
+@icon 💼
+@description Berufe, im Büro, in der Schule und beim Lernen
+
+## Arbeit und Berufe
+работа | die Arbeit | Я ищу работу. | Ich suche Arbeit.
+работать | arbeiten | Где вы работаете? | Wo arbeiten Sie?
+профессия | der Beruf | Какая у вас профессия? | Was sind Sie von Beruf?
+учитель | der Lehrer | Учитель объясняет правило. | Der Lehrer erklärt die Regel.
+инженер | der Ingenieur | Мой брат — инженер. | Mein Bruder ist Ingenieur.
+повар | der Koch | Повар готовит обед. | Der Koch bereitet das Mittagessen zu.
+водитель | der Fahrer | Водитель автобуса ждёт. | Der Busfahrer wartet.
+полицейский | der Polizist | Полицейский помогает туристу. | Der Polizist hilft dem Touristen.
+офис | das Büro | Я работаю в офисе. | Ich arbeite im Büro.
+компьютер | der Computer | Компьютер не работает. | Der Computer funktioniert nicht.
+коллега | der Kollege | Мой коллега из Берлина. | Mein Kollege ist aus Berlin.
+начальник | der Chef | Начальник сегодня в отпуске. | Der Chef ist heute im Urlaub.
+зарплата | das Gehalt | Зарплата приходит в конце месяца. | Das Gehalt kommt am Monatsende.
+встреча | das Treffen | Встреча начинается в десять. | Das Treffen beginnt um zehn.
+фирма | die Firma | Он работает в большой фирме. | Er arbeitet in einer großen Firma.
+
+## Schule und Lernen
+школа | die Schule | Дети идут в школу. | Die Kinder gehen zur Schule.
+университет | die Universität | Она учится в университете. | Sie studiert an der Universität.
+студент | der Student | Студент читает учебник. | Der Student liest das Lehrbuch.
+урок | die Unterrichtsstunde | Урок длится сорок пять минут. | Die Stunde dauert fünfundvierzig Minuten.
+книга | das Buch | Я читаю книгу. | Ich lese ein Buch.
+тетрадь | das Heft | Напишите это в тетрадь. | Schreiben Sie das ins Heft.
+ручка | der Kugelschreiber | Дай мне ручку, пожалуйста. | Gib mir bitte einen Kugelschreiber.
+слово | das Wort | Я не знаю это слово. | Ich kenne dieses Wort nicht.
+язык | die Sprache | Русский язык очень красивый. | Die russische Sprache ist sehr schön.
+вопрос | die Frage | У меня есть вопрос. | Ich habe eine Frage.
+ответ | die Antwort | Это правильный ответ. | Das ist die richtige Antwort.
+учить | lernen | Я учу русский язык. | Ich lerne Russisch.
+читать | lesen | Я люблю читать. | Ich lese gern.
+писать | schreiben | Он пишет письмо. | Er schreibt einen Brief.
+понимать | verstehen | Я тебя не понимаю. | Ich verstehe dich nicht.

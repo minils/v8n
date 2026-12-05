@@ -1,0 +1,38 @@
+@course city
+@title Stadt und Verkehr
+@icon 🚌
+@description Orte in der Stadt, Wegbeschreibung und Verkehrsmittel
+
+## In der Stadt
+город | die Stadt | Это большой город. | Das ist eine große Stadt.
+улица | die Straße | Я живу на этой улице. | Ich wohne in dieser Straße.
+площадь | der Platz | На площади стоит памятник. | Auf dem Platz steht ein Denkmal.
+центр | das Zentrum | Отель находится в центре. | Das Hotel liegt im Zentrum.
+банк | die Bank | Банк закрыт. | Die Bank ist geschlossen.
+аптека | die Apotheke | Аптека за углом. | Die Apotheke ist um die Ecke.
+больница | das Krankenhaus | Больница недалеко отсюда. | Das Krankenhaus ist nicht weit von hier.
+почта | die Post | Мне нужно на почту. | Ich muss zur Post.
+парк | der Park | Мы гуляем в парке. | Wir gehen im Park spazieren.
+церковь | die Kirche | Эта церковь очень старая. | Diese Kirche ist sehr alt.
+музей | das Museum | Музей открыт каждый день. | Das Museum ist jeden Tag geöffnet.
+мост | die Brücke | Этот мост очень длинный. | Diese Brücke ist sehr lang.
+направо | nach rechts | Поверните направо. | Biegen Sie rechts ab.
+налево | nach links | Потом идите налево. | Dann gehen Sie nach links.
+прямо | geradeaus | Идите прямо. | Gehen Sie geradeaus.
+
+## Verkehrsmittel
+машина | das Auto | Моя машина в гараже. | Mein Auto ist in der Garage.
+автобус | der Bus | Автобус идёт в центр. | Der Bus fährt ins Zentrum.
+трамвай | die Straßenbahn | Я еду на трамвае. | Ich fahre mit der Straßenbahn.
+метро | die U-Bahn | Московское метро очень красивое. | Die Moskauer U-Bahn ist sehr schön.
+поезд | der Zug | Поезд опаздывает. | Der Zug hat Verspätung.
+такси | das Taxi | Давай возьмём такси. | Lass uns ein Taxi nehmen.
+велосипед | das Fahrrad | Я езжу на работу на велосипеде. | Ich fahre mit dem Fahrrad zur Arbeit.
+остановка | die Haltestelle | Остановка рядом с домом. | Die Haltestelle ist neben dem Haus.
+вокзал | der Bahnhof | Как пройти на вокзал? | Wie komme ich zum Bahnhof?
+билет | die Fahrkarte | Где купить билет? | Wo kann man eine Fahrkarte kaufen?
+дорога | der Weg | Дорога занимает час. | Der Weg dauert eine Stunde.
+светофор | die Ampel | Стой, светофор красный! | Halt, die Ampel ist rot!
+ехать | fahren | Завтра мы едем в Петербург. | Morgen fahren wir nach Petersburg.
+идти | gehen | Я иду в магазин. | Ich gehe ins Geschäft.
+далеко | weit | Вокзал далеко? | Ist der Bahnhof weit?

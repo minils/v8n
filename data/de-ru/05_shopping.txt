@@ -1,0 +1,38 @@
+@course shopping
+@title Einkaufen
+@icon 🛒
+@description Im Geschäft, auf dem Markt, Mengen und Bezahlen
+
+## Im Geschäft
+магазин | das Geschäft | Магазин открывается в девять. | Das Geschäft öffnet um neun.
+рынок | der Markt | В субботу мы идём на рынок. | Am Samstag gehen wir auf den Markt.
+деньги | das Geld | У меня нет денег. | Ich habe kein Geld.
+цена | der Preis | Какая цена? | Wie ist der Preis?
+стоить | kosten | Сколько стоит хлеб? | Wie viel kostet das Brot?
+покупать | kaufen | Я покупаю молоко. | Ich kaufe Milch.
+продавать | verkaufen | Он продаёт машину. | Er verkauft sein Auto.
+платить | bezahlen | Можно платить картой? | Kann man mit Karte bezahlen?
+дорогой | teuer | Этот телефон очень дорогой. | Dieses Handy ist sehr teuer.
+дешёвый | billig | Здесь дешёвые овощи. | Hier ist das Gemüse billig.
+касса | die Kasse | Касса находится у выхода. | Die Kasse ist am Ausgang.
+сумка | die Tasche | Где моя сумка? | Wo ist meine Tasche?
+пакет | die Tüte | Вам нужен пакет? | Brauchen Sie eine Tüte?
+продавец | der Verkäufer | Продавец очень вежливый. | Der Verkäufer ist sehr höflich.
+скидка | der Rabatt | Сегодня скидка десять процентов. | Heute gibt es zehn Prozent Rabatt.
+
+## Mengen und Bezahlen
+карта | die Karte | Я плачу картой. | Ich zahle mit Karte.
+наличные | das Bargeld | У вас есть наличные? | Haben Sie Bargeld?
+сдача | das Wechselgeld | Вот ваша сдача. | Hier ist Ihr Wechselgeld.
+чек | der Kassenbon | Возьмите чек. | Nehmen Sie den Kassenbon.
+килограмм | das Kilogramm | Дайте килограмм яблок. | Geben Sie mir ein Kilo Äpfel.
+бутылка | die Flasche | Купи бутылку воды. | Kauf eine Flasche Wasser.
+пачка | die Packung | Пачка чая стоит сто рублей. | Eine Packung Tee kostet hundert Rubel.
+кусок | das Stück | Можно кусок торта? | Kann ich ein Stück Torte haben?
+много | viel | У нас много времени. | Wir haben viel Zeit.
+мало | wenig | В магазине мало людей. | Im Geschäft sind wenige Leute.
+ещё | noch | Дайте ещё одну бутылку. | Geben Sie mir noch eine Flasche.
+всё | alles | Это всё, спасибо. | Das ist alles, danke.
+открыто | geöffnet | Сегодня открыто до восьми. | Heute ist bis acht geöffnet.
+закры'то | geschlossen | В воскресенье закрыто. | Am Sonntag ist geschlossen.
+очередь | die Schlange | У кассы длинная очередь. | An der Kasse ist eine lange Schlange.

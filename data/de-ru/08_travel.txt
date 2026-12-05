@@ -1,0 +1,38 @@
+@course travel
+@title Urlaub und Reisen
+@icon ✈️
+@description Unterwegs, im Hotel und am Urlaubsort
+
+## Auf Reisen
+отпуск | der Urlaub | Летом у меня отпуск. | Im Sommer habe ich Urlaub.
+путешествие | die Reise | Путешествие было прекрасным. | Die Reise war wunderbar.
+самолёт | das Flugzeug | Самолёт летит в Москву. | Das Flugzeug fliegt nach Moskau.
+аэропорт | der Flughafen | Мы едем в аэропорт. | Wir fahren zum Flughafen.
+паспорт | der Reisepass | Покажите ваш паспорт. | Zeigen Sie Ihren Reisepass.
+виза | das Visum | Мне нужна виза. | Ich brauche ein Visum.
+чемодан | der Koffer | Чемодан уже собран. | Der Koffer ist schon gepackt.
+гостиница | das Hotel | Гостиница находится у моря. | Das Hotel liegt am Meer.
+граница | die Grenze | Мы пересекли границу ночью. | Wir haben nachts die Grenze überquert.
+турист | der Tourist | В городе много туристов. | In der Stadt sind viele Touristen.
+экскурсия | der Ausflug | Завтра мы едем на экскурсию. | Morgen machen wir einen Ausflug.
+фотография | das Foto | Можно сделать фотографию? | Darf man ein Foto machen?
+сувенир | das Souvenir | Я купил сувенир для мамы. | Ich habe ein Souvenir für Mama gekauft.
+рюкзак | der Rucksack | В рюкзаке вода и хлеб. | Im Rucksack sind Wasser und Brot.
+бронировать | buchen | Мы всегда бронируем отель заранее. | Wir buchen das Hotel immer im Voraus.
+
+## Am Urlaubsort
+море | das Meer | Мы едем на море. | Wir fahren ans Meer.
+пляж | der Strand | Дети играют на пляже. | Die Kinder spielen am Strand.
+гора | der Berg | Эта гора очень высокая. | Dieser Berg ist sehr hoch.
+озеро | der See | Озеро очень чистое. | Der See ist sehr sauber.
+река | der Fluss | Река течёт через город. | Der Fluss fließt durch die Stadt.
+остров | die Insel | Мы отдыхали на острове. | Wir haben auf einer Insel Urlaub gemacht.
+солнце | die Sonne | Солнце светит ярко. | Die Sonne scheint hell.
+плавать | schwimmen | Я люблю плавать в море. | Ich schwimme gern im Meer.
+загорать | sich sonnen | Она загорает на пляже. | Sie sonnt sich am Strand.
+отдыхать | sich erholen | Летом мы отдыхаем на даче. | Im Sommer erholen wir uns auf der Datscha.
+палатка | das Zelt | Мы спим в палатке. | Wir schlafen im Zelt.
+достопримечательность | die Sehenswürdigkeit | Кремль — главная достопримечательность Москвы. | Der Kreml ist die wichtigste Sehenswürdigkeit Moskaus.
+вид | die Aussicht | Из окна прекрасный вид. | Vom Fenster aus hat man eine wunderbare Aussicht.
+юг | der Süden | Птицы летят на юг. | Die Vögel fliegen nach Süden.
+север | der Norden | На севере очень холодно. | Im Norden ist es sehr kalt.
