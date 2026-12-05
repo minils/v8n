@@ -1,0 +1,56 @@
+@course verbs-advanced
+@level advanced
+@title Verben für Fortgeschrittene
+@icon 🚀
+@description Wichtige Verben jenseits des Grundwortschatzes
+
+## Werden und Geschehen
+стать | werden | Он стал врачом. | Er ist Arzt geworden.
+оказаться | sich herausstellen | Оказалось, что он прав. | Es stellte sich heraus, dass er recht hat.
+остаться | bleiben | Я останусь дома. | Ich bleibe zu Hause.
+происходить | geschehen | Что здесь происходит? | Was geschieht hier?
+случиться | passieren | Что случилось? | Was ist passiert?
+появиться | erscheinen | На небе появилась луна. | Am Himmel erschien der Mond.
+исчезнуть | verschwinden | Кошка куда-то исчезла. | Die Katze ist irgendwohin verschwunden.
+существовать | existieren | Эта фирма больше не существует. | Diese Firma existiert nicht mehr.
+меняться | sich verändern | Город быстро меняется. | Die Stadt verändert sich schnell.
+расти | wachsen | Цены всё время растут. | Die Preise steigen ständig.
+зависеть | abhängen | Всё зависит от погоды. | Alles hängt vom Wetter ab.
+продолжать | fortsetzen | Продолжайте, пожалуйста. | Fahren Sie bitte fort.
+прекратить | aufhören | Прекрати кричать! | Hör auf zu schreien!
+удаваться | gelingen | Мне не удалось его найти. | Es ist mir nicht gelungen, ihn zu finden.
+получаться | klappen | У меня ничего не получается. | Bei mir klappt gar nichts.
+
+## Handeln
+получить | bekommen | Я получил письмо от мамы. | Ich habe einen Brief von Mama bekommen.
+принять | annehmen | Он принял приглашение. | Er hat die Einladung angenommen.
+использовать | benutzen | Можно использовать словарь. | Man darf ein Wörterbuch benutzen.
+пытаться | versuchen | Я пытаюсь понять. | Ich versuche zu verstehen.
+заниматься | sich beschäftigen | Чем ты занимаешься? | Womit beschäftigst du dich?
+требовать | verlangen | Начальник требует отчёт. | Der Chef verlangt einen Bericht.
+добиться | erreichen | Он добился успеха. | Er hat Erfolg gehabt.
+участвовать | teilnehmen | Я участвую в конкурсе. | Ich nehme an einem Wettbewerb teil.
+выбирать | auswählen | Выбирай, что хочешь. | Such dir aus, was du willst.
+сравнивать | vergleichen | Не сравнивай себя с другими. | Vergleiche dich nicht mit anderen.
+проверять | überprüfen | Проверь, пожалуйста, мой текст. | Überprüfe bitte meinen Text.
+готовиться | sich vorbereiten | Я готовлюсь к экзамену. | Ich bereite mich auf die Prüfung vor.
+избегать | vermeiden | Он избегает конфликтов. | Er vermeidet Konflikte.
+нуждаться | brauchen, benötigen | Мы нуждаемся в помощи. | Wir benötigen Hilfe.
+отказаться | ablehnen | Она отказалась от предложения. | Sie hat das Angebot abgelehnt.
+
+## Bewegen und Verändern
+поднимать | heben | Поднимите руку. | Heben Sie die Hand.
+опускать | senken | Он опустил глаза. | Er senkte den Blick.
+бросать | werfen | Не бросай камни! | Wirf keine Steine!
+тянуть | ziehen | Тяни дверь на себя. | Zieh die Tür zu dir.
+толкать | schieben | Не толкайтесь! | Drängeln Sie nicht!
+держать | halten | Держи меня за руку. | Halt mich an der Hand.
+двигаться | sich bewegen | Не двигайся! | Beweg dich nicht!
+собирать | sammeln | Мы собираем грибы. | Wir sammeln Pilze.
+соединять | verbinden | Мост соединяет два берега. | Die Brücke verbindet zwei Ufer.
+делить | teilen | Давай разделим торт. | Lass uns die Torte teilen.
+ломать | zerbrechen | Дети всё ломают. | Die Kinder machen alles kaputt.
+чинить | reparieren | Папа чинит машину. | Papa repariert das Auto.
+строить | bauen | Здесь строят новый дом. | Hier wird ein neues Haus gebaut.
+разрушать | zerstören | Война разрушает города. | Krieg zerstört Städte.
+увеличивать | vergrößern | Фирма увеличивает производство. | Die Firma steigert die Produktion.

@@ -13,6 +13,7 @@
     </plurals>
     <string name="review_start">Kurzübung starten</string>
     <string name="course_progress">%1$d von %2$d Lektionen</string>
+    <string name="level_summary">%1$d Wörter · %2$d von %3$d Lektionen erledigt</string>
 
     <!-- Voice -->
     <string name="voice_missing_title">Keine Stimme für %1$s</string>

@@ -86,17 +86,30 @@ fun HomeScreen(
                 }
             }
             item { ReviewCard(progress.mistakes.size, onOpenReview) }
-            item {
-                Text(
-                    stringResource(R.string.courses),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
-            items(courseSet.courses, key = { it.id }) { course ->
-                CourseCard(course, progress.completedCount(course)) { onOpenCourse(course.id) }
+            for ((level, courses) in courseSet.coursesByLevel()) {
+                item(key = "level-${level?.id}") {
+                    LevelHeader(level?.title ?: stringResource(R.string.courses), courses, progress)
+                }
+                items(courses, key = { it.id }) { course ->
+                    CourseCard(course, progress.completedCount(course)) { onOpenCourse(course.id) }
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun LevelHeader(title: String, courses: List<Course>, progress: Progress) {
+    val words = courses.sumOf { c -> c.lessons.sumOf { it.words.size } }
+    val done = courses.sumOf { progress.completedCount(it) }
+    val total = courses.sumOf { it.lessons.size }
+    Column(Modifier.padding(top = 8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleLarge)
+        Text(
+            stringResource(R.string.level_summary, words, done, total),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

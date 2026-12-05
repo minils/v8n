@@ -1,0 +1,39 @@
+@course feelings
+@level advanced
+@title Gefühle und Beziehungen
+@icon ❤️
+@description Gefühle ausdrücken, Freundschaft, Liebe und Familie
+
+## Gefühle
+любовь | die Liebe | Любовь — это главное в жизни. | Liebe ist das Wichtigste im Leben.
+чувство | das Gefühl | У меня странное чувство. | Ich habe ein seltsames Gefühl.
+радость | die Freude | Дети прыгают от радости. | Die Kinder springen vor Freude.
+страх | die Angst | Страх мешает жить. | Angst hindert einen am Leben.
+надежда | die Hoffnung | Надежда умирает последней. | Die Hoffnung stirbt zuletzt.
+счастье | das Glück | Счастье не в деньгах. | Das Glück liegt nicht im Geld.
+удовольствие | das Vergnügen | С удовольствием! | Mit Vergnügen!
+желание | der Wunsch | Загадай желание! | Wünsch dir etwas!
+впечатление | der Eindruck | Город произвёл на меня большое впечатление. | Die Stadt hat großen Eindruck auf mich gemacht.
+настроение | die Laune | Сегодня у меня отличное настроение. | Heute habe ich ausgezeichnete Laune.
+слеза | die Träne | По щеке покатилась слеза. | Eine Träne rollte über die Wange.
+улыбаться | lächeln | Она всегда улыбается. | Sie lächelt immer.
+смеяться | lachen | Почему ты смеёшься? | Warum lachst du?
+плакать | weinen | Не плачь, всё будет хорошо. | Weine nicht, alles wird gut.
+бояться | Angst haben | Я боюсь собак. | Ich habe Angst vor Hunden.
+
+## Beziehungen
+отноше'ния | die Beziehung | У нас хорошие отношения. | Wir haben eine gute Beziehung.
+знакомый | der Bekannte | Это мой старый знакомый. | Das ist ein alter Bekannter von mir.
+доверие | das Vertrauen | Доверие очень важно. | Vertrauen ist sehr wichtig.
+уважение | der Respekt | Он говорит о родителях с уважением. | Er spricht mit Respekt über seine Eltern.
+ссора | der Streit | После ссоры они долго молчали. | Nach dem Streit schwiegen sie lange.
+свадьба | die Hochzeit | Свадьба будет в августе. | Die Hochzeit ist im August.
+поддержка | die Unterstützung | Спасибо за поддержку! | Danke für die Unterstützung!
+влюбиться | sich verlieben | Он влюбился в соседку. | Er hat sich in die Nachbarin verliebt.
+жениться | heiraten (Mann) | Мой брат женится в мае. | Mein Bruder heiratet im Mai.
+выйти замуж | heiraten (Frau) | Она вышла замуж за немца. | Sie hat einen Deutschen geheiratet.
+расстаться | sich trennen | Они расстались год назад. | Sie haben sich vor einem Jahr getrennt.
+скучать | vermissen | Я скучаю по тебе. | Ich vermisse dich.
+волноваться | sich Sorgen machen | Не волнуйся, я позвоню. | Mach dir keine Sorgen, ich rufe an.
+обижаться | beleidigt sein | Не обижайся на меня! | Sei nicht beleidigt!
+прощать | verzeihen | Она всё ему прощает. | Sie verzeiht ihm alles.

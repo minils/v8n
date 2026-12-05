@@ -5,8 +5,12 @@ the data model and build tooling are language-agnostic so more pairs can be adde
 
 ## Features
 
-- **Courses by topic** (greetings, family, numbers & time, food, shopping, home, city,
-  travel, health, work & school, leisure, nature, clothes, verbs, adjectives).
+- **Courses by topic in two levels:**
+  - *Basic vocabulary (A1–A2):* greetings, family, numbers & time, food, shopping, home,
+    city, travel, health, work & school, leisure, nature, clothes, verbs, adjectives.
+  - *Advanced (B1):* frequent words, thinking & speaking, feelings & relationships,
+    society & state, economy & work, science & technology, culture & media,
+    environment & climate, advanced verbs, advanced adjectives, connectors.
 - **Lessons of 15 new words.** Each lesson has two parts:
   1. **Listen** – Android text-to-speech reads every word in Russian, then in German,
      followed by a Russian example sentence and its German translation. Play/pause,
@@ -37,9 +41,21 @@ Without `--openrussian` the stress marks of the existing JSON are kept. A stress
 be given explicitly in a source file with an apostrophe after the stressed vowel
 (`до свида'ния`).
 
-Current content: 15 courses, 33 lessons, 495 words. The word selection follows common
-A1/A2 basic vocabulary topics; word list and example sentences were written for this
-project.
+Current content: 26 courses, 58 lessons, 870 words.
+
+- **Basic (15 courses, 495 words):** common A1/A2 basic vocabulary topics.
+- **Advanced (11 courses, 375 words):** chosen from the most frequent lemmas of the
+  [Russian National Corpus frequency list](https://en.wiktionary.org/wiki/Appendix:Frequency_dictionary_of_the_modern_Russian_language_(the_Russian_National_Corpus))
+  on Wiktionary (Lyashevskaya & Sharov, CC BY-SA) that the basic courses do not cover yet,
+  grouped by topic; German meanings were checked against OpenRussian.
+
+Word lists and example sentences were written for this project. To find candidates for new
+lessons:
+
+```sh
+python3 tools/fetch_frequency.py   # RNC list from Wiktionary -> data/cache/ (gitignored)
+python3 tools/suggest_words.py --openrussian /tmp/openrussian --from 1 --to 3000 --pos noun,verb
+```
 
 ### Research notes on open vocabulary data
 
@@ -47,7 +63,8 @@ project.
 | --- | --- | --- | --- |
 | [OpenRussian dictionary](https://github.com/Badestrand/russian-dictionary) | ~59k Russian words with German/English translations, stress, inflection | CC BY-SA 4.0 | stress marks, word check |
 | [Tatoeba](https://tatoeba.org/downloads) | sentence pairs incl. ru–de | CC BY 2.0 FR | candidate source for more example sentences |
-| [Wiktionary frequency lists](https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/Russian) | frequency lists (Leipzig, OpenSubtitles) | CC BY / CC BY-SA | candidate source to prioritise words |
+| [Wiktionary: RNC frequency dictionary](https://en.wiktionary.org/wiki/Appendix:Frequency_dictionary_of_the_modern_Russian_language_(the_Russian_National_Corpus)) | 20,000 lemmas with part of speech, by corpus frequency | CC BY-SA | selection of the advanced words |
+| [Wiktionary frequency lists](https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/Russian) | further frequency lists (Leipzig, OpenSubtitles) | CC BY / CC BY-SA | alternative frequency sources |
 | Goethe/telc A1–B1 word lists | German core vocabulary | proprietary | topic orientation only |
 
 ### Adding a language pair
@@ -79,5 +96,5 @@ app/src/main/java/app/v8n/
   lesson/   listen player, quiz and lesson session state
   ui/       Jetpack Compose screens
 data/       course sources
-tools/      dataset generator
+tools/      dataset generator, frequency list download, word suggestions
 ```

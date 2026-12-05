@@ -63,14 +63,32 @@ def guess_pos(target: str, base: str) -> str:
         return "noun"
     if base in GERMAN_NUMBERS:
         return "other"
-    looks_like_verb = re.search(r"(ть|ться|чь|ти)$", target) or target.endswith("ть себя")
-    if looks_like_verb and re.search(r"n$", base.split(",")[0].strip()):
+    # "heiraten (Mann)" -> "heiraten"
+    first_base = re.sub(r"\s*\(.*?\)", "", base.split(",")[0]).strip()
+    # Verb phrases such as "знать наизусть" or "выйти замуж" start with the infinitive.
+    looks_like_verb = re.search(r"(ть|ться|чь|ти)$", target.split(" ")[0]) or target.endswith("ть себя")
+    if looks_like_verb and re.search(r"n$", first_base):
         return "verb"
-    if re.search(r"(ый|ий|ой)$", target) and not base[:1].isupper():
+    if re.search(r"(ый|ий|ой)$", target) and (not base[:1].isupper() or first_base.endswith("-")):
         return "adj"
     if base[:1].isupper() and base not in ("Entschuldigung",):
         return "noun"
     return "other"
+
+
+def load_levels(src_dir: Path) -> list[dict]:
+    """Reads levels.tsv: one "id | title" line per level, easiest first."""
+    path = src_dir / "levels.tsv"
+    if not path.exists():
+        return [{"id": "basic", "title": "Basic"}]
+    levels = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            level_id, _, title = (p.strip() for p in line.partition("|"))
+            levels.append({"id": level_id, "title": title or level_id})
+    if not levels:
+        raise SourceError(f"{path.name}: no levels defined")
+    return levels
 
 
 def parse_course(path: Path) -> dict:
@@ -191,6 +209,8 @@ def build(pair: str, openrussian: Path | None) -> int:
                         previous_accents[w["target"]] = w["targetAccented"]
 
     lookup = load_openrussian(openrussian) if openrussian else None
+    levels = load_levels(src_dir)
+    level_ids = [lv["id"] for lv in levels]
 
     courses = []
     seen_targets: dict[str, str] = {}
@@ -203,6 +223,9 @@ def build(pair: str, openrussian: Path | None) -> int:
         parsed = parse_course(path)
         meta = parsed["meta"]
         course_id = meta["course"]
+        level = meta.get("level", level_ids[0])
+        if level not in level_ids:
+            errors.append(f"{path.name}: unknown level '{level}' (known: {', '.join(level_ids)})")
         lessons_out = []
         for li, lesson in enumerate(parsed["lessons"], 1):
             words_out = []
@@ -253,6 +276,7 @@ def build(pair: str, openrussian: Path | None) -> int:
                 "title": meta["title"],
                 "icon": meta["icon"],
                 "description": meta.get("description", ""),
+                "level": level,
                 "lessons": lessons_out,
             }
         )
@@ -275,8 +299,10 @@ def build(pair: str, openrussian: Path | None) -> int:
         "targetLanguage": cfg["target"],
         "baseLanguageName": cfg["baseName"],
         "targetLanguageName": cfg["targetName"],
-        "attribution": "Word list and example sentences written for v8n. Stress marks from "
-        "OpenRussian.org (CC BY-SA 4.0).",
+        "attribution": "Word list and example sentences written for v8n. Advanced words selected "
+        "with the Russian National Corpus frequency list (Lyashevskaya & Sharov) from Wiktionary "
+        "(CC BY-SA). Stress marks and translation checks from OpenRussian.org (CC BY-SA 4.0).",
+        "levels": levels,
         "courses": courses,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -15,6 +15,7 @@
     </plurals>
     <string name="review_start">Start short exercise</string>
     <string name="course_progress">%1$d of %2$d lessons</string>
+    <string name="level_summary">%1$d words · %2$d of %3$d lessons done</string>
 
     <!-- Voice -->
     <string name="voice_missing_title">No voice for %1$s</string>

@@ -5,13 +5,24 @@
  "targetLanguage": "ru",
  "baseLanguageName": "Deutsch",
  "targetLanguageName": "Русский",
- "attribution": "Word list and example sentences written for v8n. Stress marks from OpenRussian.org (CC BY-SA 4.0).",
+ "attribution": "Word list and example sentences written for v8n. Advanced words selected with the Russian National Corpus frequency list (Lyashevskaya & Sharov) from Wiktionary (CC BY-SA). Stress marks and translation checks from OpenRussian.org (CC BY-SA 4.0).",
+ "levels": [
+  {
+   "id": "basic",
+   "title": "Grundwortschatz (A1–A2)"
+  },
+  {
+   "id": "advanced",
+   "title": "Fortgeschritten (B1)"
+  }
+ ],
  "courses": [
   {
    "id": "basics",
    "title": "Erste Schritte",
    "icon": "👋",
    "description": "Begrüßung, Höflichkeit und die wichtigsten Fragewörter",
+   "level": "basic",
    "lessons": [
     {
      "id": "basics.1",
@@ -291,6 +302,7 @@
    "title": "Familie und Menschen",
    "icon": "👨‍👩‍👧",
    "description": "Familienmitglieder, Freunde und Menschen im Alltag",
+   "level": "basic",
    "lessons": [
     {
      "id": "people.1",
@@ -573,6 +585,7 @@
    "title": "Zahlen und Zeit",
    "icon": "🕒",
    "description": "Zahlen, Wochentage, Monate und Zeitangaben",
+   "level": "basic",
    "lessons": [
     {
      "id": "time.1",
@@ -991,6 +1004,7 @@
    "title": "Essen und Trinken",
    "icon": "🍽️",
    "description": "Lebensmittel, Obst und Gemüse, Getränke und Mahlzeiten",
+   "level": "basic",
    "lessons": [
     {
      "id": "food.1",
@@ -1410,6 +1424,7 @@
    "title": "Einkaufen",
    "icon": "🛒",
    "description": "Im Geschäft, auf dem Markt, Mengen und Bezahlen",
+   "level": "basic",
    "lessons": [
     {
      "id": "shopping.1",
@@ -1696,6 +1711,7 @@
    "title": "Haus und Wohnen",
    "icon": "🏠",
    "description": "Räume, Möbel und Dinge im Haushalt",
+   "level": "basic",
    "lessons": [
     {
      "id": "home.1",
@@ -1977,6 +1993,7 @@
    "title": "Stadt und Verkehr",
    "icon": "🚌",
    "description": "Orte in der Stadt, Wegbeschreibung und Verkehrsmittel",
+   "level": "basic",
    "lessons": [
     {
      "id": "city.1",
@@ -2263,6 +2280,7 @@
    "title": "Urlaub und Reisen",
    "icon": "✈️",
    "description": "Unterwegs, im Hotel und am Urlaubsort",
+   "level": "basic",
    "lessons": [
     {
      "id": "travel.1",
@@ -2549,6 +2567,7 @@
    "title": "Körper und Gesundheit",
    "icon": "🩺",
    "description": "Körperteile, beim Arzt und Krankheiten",
+   "level": "basic",
    "lessons": [
     {
      "id": "health.1",
@@ -2833,6 +2852,7 @@
    "title": "Arbeit und Schule",
    "icon": "💼",
    "description": "Berufe, im Büro, in der Schule und beim Lernen",
+   "level": "basic",
    "lessons": [
     {
      "id": "work.1",
@@ -3123,6 +3143,7 @@
    "title": "Freizeit und Medien",
    "icon": "🎭",
    "description": "Hobbys, Kultur, Telefon und Nachrichten",
+   "level": "basic",
    "lessons": [
     {
      "id": "leisure.1",
@@ -3410,6 +3431,7 @@
    "title": "Natur und Wetter",
    "icon": "🌦️",
    "description": "Wetter, Jahreszeiten, Landschaft und Tiere",
+   "level": "basic",
    "lessons": [
     {
      "id": "nature.1",
@@ -3697,6 +3719,7 @@
    "title": "Kleidung und Farben",
    "icon": "👕",
    "description": "Kleidungsstücke, Größen und Farben",
+   "level": "basic",
    "lessons": [
     {
      "id": "clothes.1",
@@ -3982,6 +4005,7 @@
    "title": "Wichtige Verben",
    "icon": "🏃",
    "description": "Die häufigsten Verben für den Alltag",
+   "level": "basic",
    "lessons": [
     {
      "id": "verbs.1",
@@ -4404,6 +4428,7 @@
    "title": "Eigenschaften",
    "icon": "✨",
    "description": "Gegensätze, Gefühle und Charakter",
+   "level": "basic",
    "lessons": [
     {
      "id": "adjectives.1",
@@ -4680,6 +4705,3599 @@
        "exampleTarget": "Чай слишком слабый.",
        "exampleBase": "Der Tee ist zu schwach.",
        "pos": "adj"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frequent",
+   "title": "Häufige Wörter",
+   "icon": "📊",
+   "description": "Sehr häufige Wörter laut Häufigkeitsliste des Russischen Nationalkorpus",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "frequent.1",
+     "title": "Wichtige Nomen",
+     "words": [
+      {
+       "id": "frequent.zhizn",
+       "target": "жизнь",
+       "base": "das Leben",
+       "exampleTarget": "Жизнь в большом городе очень дорогая.",
+       "exampleBase": "Das Leben in einer Großstadt ist sehr teuer.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.mesto",
+       "target": "место",
+       "targetAccented": "ме́сто",
+       "base": "der Platz, der Ort",
+       "exampleTarget": "Это место свободно?",
+       "exampleBase": "Ist dieser Platz frei?",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.strana",
+       "target": "страна",
+       "targetAccented": "страна́",
+       "base": "das Land",
+       "exampleTarget": "Россия — самая большая страна в мире.",
+       "exampleBase": "Russland ist das größte Land der Welt.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.mir",
+       "target": "мир",
+       "base": "die Welt",
+       "exampleTarget": "Он хочет увидеть весь мир.",
+       "exampleBase": "Er möchte die ganze Welt sehen.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.delo",
+       "target": "дело",
+       "targetAccented": "де́ло",
+       "base": "die Angelegenheit",
+       "exampleTarget": "У меня к вам важное дело.",
+       "exampleBase": "Ich habe eine wichtige Angelegenheit mit Ihnen zu besprechen.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.storona",
+       "target": "сторона",
+       "targetAccented": "сторона́",
+       "base": "die Seite",
+       "exampleTarget": "Магазин на другой стороне улицы.",
+       "exampleBase": "Das Geschäft ist auf der anderen Straßenseite.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.sluchay",
+       "target": "случай",
+       "targetAccented": "слу́чай",
+       "base": "der Fall",
+       "exampleTarget": "На всякий случай возьми зонт.",
+       "exampleBase": "Nimm für alle Fälle einen Regenschirm mit.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.sila",
+       "target": "сила",
+       "targetAccented": "си́ла",
+       "base": "die Kraft",
+       "exampleTarget": "У меня больше нет сил.",
+       "exampleBase": "Ich habe keine Kraft mehr.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.konets",
+       "target": "конец",
+       "targetAccented": "коне́ц",
+       "base": "das Ende",
+       "exampleTarget": "В конце фильма все счастливы.",
+       "exampleBase": "Am Ende des Films sind alle glücklich.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.chast",
+       "target": "часть",
+       "base": "der Teil",
+       "exampleTarget": "Первая часть книги интереснее второй.",
+       "exampleBase": "Der erste Teil des Buches ist interessanter als der zweite.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.raz",
+       "target": "раз",
+       "base": "das Mal",
+       "exampleTarget": "Я был в Москве три раза.",
+       "exampleBase": "Ich war dreimal in Moskau.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.problema",
+       "target": "проблема",
+       "targetAccented": "пробле́ма",
+       "base": "das Problem",
+       "exampleTarget": "Это не проблема.",
+       "exampleBase": "Das ist kein Problem.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.reshenie",
+       "target": "решение",
+       "targetAccented": "реше́ние",
+       "base": "die Entscheidung",
+       "exampleTarget": "Это было трудное решение.",
+       "exampleBase": "Das war eine schwierige Entscheidung.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.vozmozhnost",
+       "target": "возможность",
+       "targetAccented": "возмо́жность",
+       "base": "die Möglichkeit",
+       "exampleTarget": "У нас есть возможность поехать в Сибирь.",
+       "exampleBase": "Wir haben die Möglichkeit, nach Sibirien zu fahren.",
+       "pos": "noun"
+      },
+      {
+       "id": "frequent.rezultat",
+       "target": "результат",
+       "targetAccented": "результа́т",
+       "base": "das Ergebnis",
+       "exampleTarget": "Результат меня удивил.",
+       "exampleBase": "Das Ergebnis hat mich überrascht.",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "id": "frequent.2",
+     "title": "Wichtige Adverbien",
+     "words": [
+      {
+       "id": "frequent.uzhe",
+       "target": "уже",
+       "targetAccented": "уже́",
+       "base": "schon",
+       "exampleTarget": "Я уже поел.",
+       "exampleBase": "Ich habe schon gegessen.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.ochen",
+       "target": "очень",
+       "targetAccented": "о́чень",
+       "base": "sehr",
+       "exampleTarget": "Это очень важно.",
+       "exampleBase": "Das ist sehr wichtig.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.tozhe",
+       "target": "тоже",
+       "targetAccented": "то́же",
+       "base": "auch",
+       "exampleTarget": "Я тоже хочу пойти.",
+       "exampleBase": "Ich will auch mitgehen.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.mozhno",
+       "target": "можно",
+       "targetAccented": "мо́жно",
+       "base": "man darf, man kann",
+       "exampleTarget": "Здесь можно курить?",
+       "exampleBase": "Darf man hier rauchen?",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.nado",
+       "target": "надо",
+       "targetAccented": "на́до",
+       "base": "man muss",
+       "exampleTarget": "Мне надо идти.",
+       "exampleBase": "Ich muss gehen.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.konechno",
+       "target": "конечно",
+       "targetAccented": "коне́чно",
+       "base": "natürlich",
+       "exampleTarget": "Конечно, я тебе помогу.",
+       "exampleBase": "Natürlich helfe ich dir.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.vdrug",
+       "target": "вдруг",
+       "base": "plötzlich",
+       "exampleTarget": "Вдруг погас свет.",
+       "exampleBase": "Plötzlich ging das Licht aus.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.pochti",
+       "target": "почти",
+       "targetAccented": "почти́",
+       "base": "fast",
+       "exampleTarget": "Я почти закончил.",
+       "exampleBase": "Ich bin fast fertig.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.srazu",
+       "target": "сразу",
+       "targetAccented": "сра́зу",
+       "base": "sofort",
+       "exampleTarget": "Позвони мне сразу после урока.",
+       "exampleBase": "Ruf mich sofort nach dem Unterricht an.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.sovsem",
+       "target": "совсем",
+       "targetAccented": "совсе́м",
+       "base": "völlig",
+       "exampleTarget": "Я совсем забыл!",
+       "exampleBase": "Ich habe es völlig vergessen!",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.voobshche",
+       "target": "вообще",
+       "targetAccented": "вообще́",
+       "base": "überhaupt",
+       "exampleTarget": "Я вообще не люблю кофе.",
+       "exampleBase": "Ich mag überhaupt keinen Kaffee.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.vmeste",
+       "target": "вместе",
+       "targetAccented": "вме́сте",
+       "base": "zusammen",
+       "exampleTarget": "Давай поужинаем вместе.",
+       "exampleBase": "Lass uns zusammen zu Abend essen.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.naprimer",
+       "target": "например",
+       "targetAccented": "наприме́р",
+       "base": "zum Beispiel",
+       "exampleTarget": "Я люблю фрукты, например, яблоки.",
+       "exampleBase": "Ich mag Obst, zum Beispiel Äpfel.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.snova",
+       "target": "снова",
+       "targetAccented": "сно́ва",
+       "base": "wieder",
+       "exampleTarget": "Завтра снова будет дождь.",
+       "exampleBase": "Morgen regnet es wieder.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.nakonets",
+       "target": "наконец",
+       "targetAccented": "наконе́ц",
+       "base": "endlich",
+       "exampleTarget": "Наконец наступила весна!",
+       "exampleBase": "Endlich ist der Frühling da!",
+       "pos": "other"
+      }
+     ]
+    },
+    {
+     "id": "frequent.3",
+     "title": "Wie oft und wann?",
+     "words": [
+      {
+       "id": "frequent.inogda",
+       "target": "иногда",
+       "targetAccented": "иногда́",
+       "base": "manchmal",
+       "exampleTarget": "Иногда я хожу в бассейн.",
+       "exampleBase": "Manchmal gehe ich ins Schwimmbad.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.chasto",
+       "target": "часто",
+       "targetAccented": "ча́сто",
+       "base": "oft",
+       "exampleTarget": "Мы часто встречаемся с друзьями.",
+       "exampleBase": "Wir treffen uns oft mit Freunden.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.redko",
+       "target": "редко",
+       "targetAccented": "ре́дко",
+       "base": "selten",
+       "exampleTarget": "Он редко звонит родителям.",
+       "exampleBase": "Er ruft selten seine Eltern an.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.obychno",
+       "target": "обычно",
+       "targetAccented": "обы́чно",
+       "base": "normalerweise",
+       "exampleTarget": "Обычно я встаю в семь.",
+       "exampleBase": "Normalerweise stehe ich um sieben auf.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.dolgo",
+       "target": "долго",
+       "targetAccented": "до́лго",
+       "base": "lange",
+       "exampleTarget": "Мы долго ждали автобус.",
+       "exampleBase": "Wir haben lange auf den Bus gewartet.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.davno",
+       "target": "давно",
+       "targetAccented": "давно́",
+       "base": "seit Langem",
+       "exampleTarget": "Мы давно не виделись.",
+       "exampleBase": "Wir haben uns seit Langem nicht gesehen.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.nedavno",
+       "target": "недавно",
+       "targetAccented": "неда́вно",
+       "base": "vor Kurzem",
+       "exampleTarget": "Я недавно переехал.",
+       "exampleBase": "Ich bin vor Kurzem umgezogen.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.skoro",
+       "target": "скоро",
+       "targetAccented": "ско́ро",
+       "base": "bald",
+       "exampleTarget": "Скоро Новый год.",
+       "exampleBase": "Bald ist Neujahr.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.snachala",
+       "target": "сначала",
+       "targetAccented": "снача́ла",
+       "base": "zuerst",
+       "exampleTarget": "Сначала подумай, потом говори.",
+       "exampleBase": "Erst denken, dann reden.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.potom",
+       "target": "потом",
+       "targetAccented": "пото́м",
+       "base": "danach, später",
+       "exampleTarget": "Я сделаю это потом.",
+       "exampleBase": "Ich mache das später.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.odnazhdy",
+       "target": "однажды",
+       "targetAccented": "одна́жды",
+       "base": "eines Tages",
+       "exampleTarget": "Однажды я встретил его в метро.",
+       "exampleBase": "Eines Tages traf ich ihn in der U-Bahn.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.osobenno",
+       "target": "особенно",
+       "targetAccented": "осо́бенно",
+       "base": "besonders",
+       "exampleTarget": "Я люблю лето, особенно июль.",
+       "exampleBase": "Ich liebe den Sommer, besonders den Juli.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.deystvitelno",
+       "target": "действительно",
+       "targetAccented": "действи́тельно",
+       "base": "wirklich",
+       "exampleTarget": "Это действительно хорошая идея.",
+       "exampleBase": "Das ist wirklich eine gute Idee.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.navernoe",
+       "target": "наверное",
+       "targetAccented": "наве́рное",
+       "base": "wahrscheinlich",
+       "exampleTarget": "Наверное, он опоздает.",
+       "exampleBase": "Wahrscheinlich kommt er zu spät.",
+       "pos": "other"
+      },
+      {
+       "id": "frequent.slishkom",
+       "target": "слишком",
+       "targetAccented": "сли́шком",
+       "base": "zu (sehr)",
+       "exampleTarget": "Этот суп слишком горячий.",
+       "exampleBase": "Diese Suppe ist zu heiß.",
+       "pos": "other"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mind",
+   "title": "Denken und Sprechen",
+   "icon": "💭",
+   "description": "Gedanken, Meinungen und Verben des Denkens und Sagens",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "mind.1",
+     "title": "Gedanken und Meinungen",
+     "words": [
+      {
+       "id": "mind.mysl",
+       "target": "мысль",
+       "base": "der Gedanke",
+       "exampleTarget": "Мне пришла в голову хорошая мысль.",
+       "exampleBase": "Mir ist ein guter Gedanke gekommen.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.ideya",
+       "target": "идея",
+       "targetAccented": "иде́я",
+       "base": "die Idee",
+       "exampleTarget": "Отличная идея!",
+       "exampleBase": "Tolle Idee!",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.mnenie",
+       "target": "мнение",
+       "targetAccented": "мне́ние",
+       "base": "die Meinung",
+       "exampleTarget": "Я хочу знать ваше мнение.",
+       "exampleBase": "Ich möchte Ihre Meinung wissen.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.vzglyad",
+       "target": "взгляд",
+       "base": "der Blick",
+       "exampleTarget": "Она бросила на меня быстрый взгляд.",
+       "exampleBase": "Sie warf mir einen schnellen Blick zu.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.smysl",
+       "target": "смысл",
+       "base": "der Sinn",
+       "exampleTarget": "В этом нет смысла.",
+       "exampleBase": "Das ergibt keinen Sinn.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.vnimanie",
+       "target": "внимание",
+       "targetAccented": "внима́ние",
+       "base": "die Aufmerksamkeit",
+       "exampleTarget": "Спасибо за внимание!",
+       "exampleBase": "Danke für Ihre Aufmerksamkeit!",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.razgovor",
+       "target": "разговор",
+       "targetAccented": "разгово́р",
+       "base": "das Gespräch",
+       "exampleTarget": "У нас был долгий разговор.",
+       "exampleBase": "Wir hatten ein langes Gespräch.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.ponyatie",
+       "target": "понятие",
+       "targetAccented": "поня́тие",
+       "base": "der Begriff",
+       "exampleTarget": "Это понятие трудно объяснить.",
+       "exampleBase": "Dieser Begriff ist schwer zu erklären.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.znanie",
+       "target": "знание",
+       "targetAccented": "зна́ние",
+       "base": "das Wissen",
+       "exampleTarget": "Знание языков помогает в работе.",
+       "exampleBase": "Sprachkenntnisse helfen im Beruf.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.opyt",
+       "target": "опыт",
+       "targetAccented": "о́пыт",
+       "base": "die Erfahrung",
+       "exampleTarget": "У него большой опыт работы.",
+       "exampleBase": "Er hat viel Berufserfahrung.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.pamyat",
+       "target": "память",
+       "targetAccented": "па́мять",
+       "base": "das Gedächtnis",
+       "exampleTarget": "У бабушки хорошая память.",
+       "exampleBase": "Die Großmutter hat ein gutes Gedächtnis.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.prichina",
+       "target": "причина",
+       "targetAccented": "причи́на",
+       "base": "der Grund",
+       "exampleTarget": "Какая причина опоздания?",
+       "exampleBase": "Was ist der Grund für die Verspätung?",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.tsel",
+       "target": "цель",
+       "base": "das Ziel",
+       "exampleTarget": "Моя цель — свободно говорить по-русски.",
+       "exampleBase": "Mein Ziel ist es, fließend Russisch zu sprechen.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.primer",
+       "target": "пример",
+       "targetAccented": "приме́р",
+       "base": "das Beispiel",
+       "exampleTarget": "Приведите пример.",
+       "exampleBase": "Nennen Sie ein Beispiel.",
+       "pos": "noun"
+      },
+      {
+       "id": "mind.oshibka",
+       "target": "ошибка",
+       "targetAccented": "оши́бка",
+       "base": "der Fehler",
+       "exampleTarget": "Я сделал ошибку.",
+       "exampleBase": "Ich habe einen Fehler gemacht.",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "id": "mind.2",
+     "title": "Denken und Sagen",
+     "words": [
+      {
+       "id": "mind.schitat",
+       "target": "считать",
+       "targetAccented": "счита́ть",
+       "base": "meinen, halten für",
+       "exampleTarget": "Я считаю, что это правильно.",
+       "exampleBase": "Ich halte das für richtig.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.kazatsya",
+       "target": "казаться",
+       "targetAccented": "каза́ться",
+       "base": "scheinen",
+       "exampleTarget": "Мне кажется, что будет дождь.",
+       "exampleBase": "Es scheint mir, dass es regnen wird.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.obyasnyat",
+       "target": "объяснять",
+       "targetAccented": "объясня́ть",
+       "base": "erklären",
+       "exampleTarget": "Учитель хорошо объясняет.",
+       "exampleBase": "Der Lehrer erklärt gut.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.reshat",
+       "target": "решать",
+       "targetAccented": "реша́ть",
+       "base": "entscheiden, lösen",
+       "exampleTarget": "Каждый решает сам.",
+       "exampleBase": "Jeder entscheidet selbst.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.zamechat",
+       "target": "замечать",
+       "targetAccented": "замеча́ть",
+       "base": "bemerken",
+       "exampleTarget": "Он ничего не замечает.",
+       "exampleBase": "Er bemerkt nichts.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.uznavat",
+       "target": "узнавать",
+       "targetAccented": "узнава́ть",
+       "base": "erfahren",
+       "exampleTarget": "Я узнаю новости из интернета.",
+       "exampleBase": "Ich erfahre die Neuigkeiten aus dem Internet.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.vspominat",
+       "target": "вспоминать",
+       "targetAccented": "вспомина́ть",
+       "base": "zurückdenken an",
+       "exampleTarget": "Я часто вспоминаю детство.",
+       "exampleBase": "Ich denke oft an meine Kindheit zurück.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.soglashatsya",
+       "target": "соглашаться",
+       "targetAccented": "соглаша́ться",
+       "base": "zustimmen",
+       "exampleTarget": "Он никогда не соглашается со мной.",
+       "exampleBase": "Er stimmt mir nie zu.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.obeshchat",
+       "target": "обещать",
+       "targetAccented": "обеща́ть",
+       "base": "versprechen",
+       "exampleTarget": "Обещаю, я приду.",
+       "exampleBase": "Ich verspreche, dass ich komme.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.predlagat",
+       "target": "предлагать",
+       "targetAccented": "предлага́ть",
+       "base": "vorschlagen",
+       "exampleTarget": "Я предлагаю пойти в парк.",
+       "exampleBase": "Ich schlage vor, in den Park zu gehen.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.soobshchat",
+       "target": "сообщать",
+       "targetAccented": "сообща́ть",
+       "base": "melden, mitteilen",
+       "exampleTarget": "Радио сообщает о пробках.",
+       "exampleBase": "Das Radio meldet Staus.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.verit",
+       "target": "верить",
+       "targetAccented": "ве́рить",
+       "base": "glauben",
+       "exampleTarget": "Я тебе верю.",
+       "exampleBase": "Ich glaube dir.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.somnevatsya",
+       "target": "сомневаться",
+       "targetAccented": "сомнева́ться",
+       "base": "zweifeln",
+       "exampleTarget": "Я сомневаюсь, что он придёт.",
+       "exampleBase": "Ich bezweifle, dass er kommt.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.oshibatsya",
+       "target": "ошибаться",
+       "targetAccented": "ошиба́ться",
+       "base": "sich irren",
+       "exampleTarget": "Все иногда ошибаются.",
+       "exampleBase": "Jeder irrt sich manchmal.",
+       "pos": "verb"
+      },
+      {
+       "id": "mind.sporit",
+       "target": "спорить",
+       "targetAccented": "спо́рить",
+       "base": "streiten",
+       "exampleTarget": "Мы часто спорим о политике.",
+       "exampleBase": "Wir streiten oft über Politik.",
+       "pos": "verb"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feelings",
+   "title": "Gefühle und Beziehungen",
+   "icon": "❤️",
+   "description": "Gefühle ausdrücken, Freundschaft, Liebe und Familie",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "feelings.1",
+     "title": "Gefühle",
+     "words": [
+      {
+       "id": "feelings.lyubov",
+       "target": "любовь",
+       "targetAccented": "любо́вь",
+       "base": "die Liebe",
+       "exampleTarget": "Любовь — это главное в жизни.",
+       "exampleBase": "Liebe ist das Wichtigste im Leben.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.chuvstvo",
+       "target": "чувство",
+       "targetAccented": "чу́вство",
+       "base": "das Gefühl",
+       "exampleTarget": "У меня странное чувство.",
+       "exampleBase": "Ich habe ein seltsames Gefühl.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.radost",
+       "target": "радость",
+       "targetAccented": "ра́дость",
+       "base": "die Freude",
+       "exampleTarget": "Дети прыгают от радости.",
+       "exampleBase": "Die Kinder springen vor Freude.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.strakh",
+       "target": "страх",
+       "base": "die Angst",
+       "exampleTarget": "Страх мешает жить.",
+       "exampleBase": "Angst hindert einen am Leben.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.nadezhda",
+       "target": "надежда",
+       "targetAccented": "наде́жда",
+       "base": "die Hoffnung",
+       "exampleTarget": "Надежда умирает последней.",
+       "exampleBase": "Die Hoffnung stirbt zuletzt.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.schaste",
+       "target": "счастье",
+       "targetAccented": "сча́стье",
+       "base": "das Glück",
+       "exampleTarget": "Счастье не в деньгах.",
+       "exampleBase": "Das Glück liegt nicht im Geld.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.udovolstvie",
+       "target": "удовольствие",
+       "targetAccented": "удово́льствие",
+       "base": "das Vergnügen",
+       "exampleTarget": "С удовольствием!",
+       "exampleBase": "Mit Vergnügen!",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.zhelanie",
+       "target": "желание",
+       "targetAccented": "жела́ние",
+       "base": "der Wunsch",
+       "exampleTarget": "Загадай желание!",
+       "exampleBase": "Wünsch dir etwas!",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.vpechatlenie",
+       "target": "впечатление",
+       "targetAccented": "впечатле́ние",
+       "base": "der Eindruck",
+       "exampleTarget": "Город произвёл на меня большое впечатление.",
+       "exampleBase": "Die Stadt hat großen Eindruck auf mich gemacht.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.nastroenie",
+       "target": "настроение",
+       "targetAccented": "настрое́ние",
+       "base": "die Laune",
+       "exampleTarget": "Сегодня у меня отличное настроение.",
+       "exampleBase": "Heute habe ich ausgezeichnete Laune.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.sleza",
+       "target": "слеза",
+       "targetAccented": "слеза́",
+       "base": "die Träne",
+       "exampleTarget": "По щеке покатилась слеза.",
+       "exampleBase": "Eine Träne rollte über die Wange.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.ulybatsya",
+       "target": "улыбаться",
+       "targetAccented": "улыба́ться",
+       "base": "lächeln",
+       "exampleTarget": "Она всегда улыбается.",
+       "exampleBase": "Sie lächelt immer.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.smeyatsya",
+       "target": "смеяться",
+       "targetAccented": "смея́ться",
+       "base": "lachen",
+       "exampleTarget": "Почему ты смеёшься?",
+       "exampleBase": "Warum lachst du?",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.plakat",
+       "target": "плакать",
+       "targetAccented": "пла́кать",
+       "base": "weinen",
+       "exampleTarget": "Не плачь, всё будет хорошо.",
+       "exampleBase": "Weine nicht, alles wird gut.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.boyatsya",
+       "target": "бояться",
+       "targetAccented": "боя́ться",
+       "base": "Angst haben",
+       "exampleTarget": "Я боюсь собак.",
+       "exampleBase": "Ich habe Angst vor Hunden.",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "id": "feelings.2",
+     "title": "Beziehungen",
+     "words": [
+      {
+       "id": "feelings.otnosheniya",
+       "target": "отношения",
+       "targetAccented": "отноше́ния",
+       "base": "die Beziehung",
+       "exampleTarget": "У нас хорошие отношения.",
+       "exampleBase": "Wir haben eine gute Beziehung.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.znakomyy",
+       "target": "знакомый",
+       "targetAccented": "знако́мый",
+       "base": "der Bekannte",
+       "exampleTarget": "Это мой старый знакомый.",
+       "exampleBase": "Das ist ein alter Bekannter von mir.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.doverie",
+       "target": "доверие",
+       "targetAccented": "дове́рие",
+       "base": "das Vertrauen",
+       "exampleTarget": "Доверие очень важно.",
+       "exampleBase": "Vertrauen ist sehr wichtig.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.uvazhenie",
+       "target": "уважение",
+       "targetAccented": "уваже́ние",
+       "base": "der Respekt",
+       "exampleTarget": "Он говорит о родителях с уважением.",
+       "exampleBase": "Er spricht mit Respekt über seine Eltern.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.ssora",
+       "target": "ссора",
+       "targetAccented": "ссо́ра",
+       "base": "der Streit",
+       "exampleTarget": "После ссоры они долго молчали.",
+       "exampleBase": "Nach dem Streit schwiegen sie lange.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.svadba",
+       "target": "свадьба",
+       "targetAccented": "сва́дьба",
+       "base": "die Hochzeit",
+       "exampleTarget": "Свадьба будет в августе.",
+       "exampleBase": "Die Hochzeit ist im August.",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.podderzhka",
+       "target": "поддержка",
+       "targetAccented": "подде́ржка",
+       "base": "die Unterstützung",
+       "exampleTarget": "Спасибо за поддержку!",
+       "exampleBase": "Danke für die Unterstützung!",
+       "pos": "noun"
+      },
+      {
+       "id": "feelings.vlyubitsya",
+       "target": "влюбиться",
+       "targetAccented": "влюби́ться",
+       "base": "sich verlieben",
+       "exampleTarget": "Он влюбился в соседку.",
+       "exampleBase": "Er hat sich in die Nachbarin verliebt.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.zhenitsya",
+       "target": "жениться",
+       "targetAccented": "жени́ться",
+       "base": "heiraten (Mann)",
+       "exampleTarget": "Мой брат женится в мае.",
+       "exampleBase": "Mein Bruder heiratet im Mai.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.vyyti-zamuzh",
+       "target": "выйти замуж",
+       "targetAccented": "вы́йти за́муж",
+       "base": "heiraten (Frau)",
+       "exampleTarget": "Она вышла замуж за немца.",
+       "exampleBase": "Sie hat einen Deutschen geheiratet.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.rasstatsya",
+       "target": "расстаться",
+       "targetAccented": "расста́ться",
+       "base": "sich trennen",
+       "exampleTarget": "Они расстались год назад.",
+       "exampleBase": "Sie haben sich vor einem Jahr getrennt.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.skuchat",
+       "target": "скучать",
+       "targetAccented": "скуча́ть",
+       "base": "vermissen",
+       "exampleTarget": "Я скучаю по тебе.",
+       "exampleBase": "Ich vermisse dich.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.volnovatsya",
+       "target": "волноваться",
+       "targetAccented": "волнова́ться",
+       "base": "sich Sorgen machen",
+       "exampleTarget": "Не волнуйся, я позвоню.",
+       "exampleBase": "Mach dir keine Sorgen, ich rufe an.",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.obizhatsya",
+       "target": "обижаться",
+       "targetAccented": "обижа́ться",
+       "base": "beleidigt sein",
+       "exampleTarget": "Не обижайся на меня!",
+       "exampleBase": "Sei nicht beleidigt!",
+       "pos": "verb"
+      },
+      {
+       "id": "feelings.proshchat",
+       "target": "прощать",
+       "targetAccented": "проща́ть",
+       "base": "verzeihen",
+       "exampleTarget": "Она всё ему прощает.",
+       "exampleBase": "Sie verzeiht ihm alles.",
+       "pos": "verb"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "society",
+   "title": "Gesellschaft und Staat",
+   "icon": "🏛️",
+   "description": "Staat, Politik, Geschichte und Zusammenleben",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "society.1",
+     "title": "Staat und Politik",
+     "words": [
+      {
+       "id": "society.obshchestvo",
+       "target": "общество",
+       "targetAccented": "о́бщество",
+       "base": "die Gesellschaft",
+       "exampleTarget": "Современное общество быстро меняется.",
+       "exampleBase": "Die moderne Gesellschaft verändert sich schnell.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.gosudarstvo",
+       "target": "государство",
+       "targetAccented": "госуда́рство",
+       "base": "der Staat",
+       "exampleTarget": "Государство платит пенсии.",
+       "exampleBase": "Der Staat zahlt die Renten.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.vlast",
+       "target": "власть",
+       "base": "die Macht",
+       "exampleTarget": "Власть меняет людей.",
+       "exampleBase": "Macht verändert Menschen.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.zakon",
+       "target": "закон",
+       "targetAccented": "зако́н",
+       "base": "das Gesetz",
+       "exampleTarget": "Закон один для всех.",
+       "exampleBase": "Das Gesetz gilt für alle.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.pravo",
+       "target": "право",
+       "targetAccented": "пра́во",
+       "base": "das Recht",
+       "exampleTarget": "Каждый имеет право на образование.",
+       "exampleBase": "Jeder hat ein Recht auf Bildung.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.pravitelstvo",
+       "target": "правительство",
+       "targetAccented": "прави́тельство",
+       "base": "die Regierung",
+       "exampleTarget": "Правительство приняло новый закон.",
+       "exampleBase": "Die Regierung hat ein neues Gesetz verabschiedet.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.prezident",
+       "target": "президент",
+       "targetAccented": "президе́нт",
+       "base": "der Präsident",
+       "exampleTarget": "Президент выступил по телевизору.",
+       "exampleBase": "Der Präsident hat im Fernsehen gesprochen.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.vybory",
+       "target": "выборы",
+       "targetAccented": "вы́боры",
+       "base": "die Wahl",
+       "exampleTarget": "Выборы пройдут в сентябре.",
+       "exampleBase": "Die Wahl findet im September statt.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.golosovat",
+       "target": "голосовать",
+       "targetAccented": "голосова́ть",
+       "base": "wählen, abstimmen",
+       "exampleTarget": "Я всегда голосую.",
+       "exampleBase": "Ich gehe immer wählen.",
+       "pos": "verb"
+      },
+      {
+       "id": "society.politika",
+       "target": "политика",
+       "targetAccented": "поли́тика",
+       "base": "die Politik",
+       "exampleTarget": "Я не интересуюсь политикой.",
+       "exampleBase": "Ich interessiere mich nicht für Politik.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.partiya",
+       "target": "партия",
+       "targetAccented": "па́ртия",
+       "base": "die Partei",
+       "exampleTarget": "Какая партия победила?",
+       "exampleBase": "Welche Partei hat gewonnen?",
+       "pos": "noun"
+      },
+      {
+       "id": "society.grazhdanin",
+       "target": "гражданин",
+       "targetAccented": "граждани́н",
+       "base": "der Bürger",
+       "exampleTarget": "Он гражданин Германии.",
+       "exampleBase": "Er ist Bürger Deutschlands.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.svoboda",
+       "target": "свобода",
+       "targetAccented": "свобо́да",
+       "base": "die Freiheit",
+       "exampleTarget": "Свобода слова очень важна.",
+       "exampleBase": "Meinungsfreiheit ist sehr wichtig.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.bezopasnost",
+       "target": "безопасность",
+       "targetAccented": "безопа́сность",
+       "base": "die Sicherheit",
+       "exampleTarget": "Безопасность детей — главное.",
+       "exampleBase": "Die Sicherheit der Kinder steht an erster Stelle.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.sud",
+       "target": "суд",
+       "base": "das Gericht",
+       "exampleTarget": "Дело рассматривает суд.",
+       "exampleBase": "Das Gericht prüft den Fall.",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "id": "society.2",
+     "title": "Zusammenleben und Geschichte",
+     "words": [
+      {
+       "id": "society.narod",
+       "target": "народ",
+       "targetAccented": "наро́д",
+       "base": "das Volk",
+       "exampleTarget": "Русский народ любит праздники.",
+       "exampleBase": "Das russische Volk liebt Feste.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.naselenie",
+       "target": "население",
+       "targetAccented": "населе́ние",
+       "base": "die Bevölkerung",
+       "exampleTarget": "Население города — миллион человек.",
+       "exampleBase": "Die Bevölkerung der Stadt beträgt eine Million Menschen.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.pensiya",
+       "target": "пенсия",
+       "targetAccented": "пе́нсия",
+       "base": "die Rente",
+       "exampleTarget": "Бабушка получает пенсию.",
+       "exampleBase": "Die Großmutter bekommt Rente.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.nalog",
+       "target": "налог",
+       "targetAccented": "нало́г",
+       "base": "die Steuer",
+       "exampleTarget": "Все должны платить налоги.",
+       "exampleBase": "Alle müssen Steuern zahlen.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.armiya",
+       "target": "армия",
+       "targetAccented": "а́рмия",
+       "base": "die Armee",
+       "exampleTarget": "Он служил в армии два года.",
+       "exampleBase": "Er hat zwei Jahre in der Armee gedient.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.voyna",
+       "target": "война",
+       "targetAccented": "война́",
+       "base": "der Krieg",
+       "exampleTarget": "Война — это всегда трагедия.",
+       "exampleBase": "Krieg ist immer eine Tragödie.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.religiya",
+       "target": "религия",
+       "targetAccented": "рели́гия",
+       "base": "die Religion",
+       "exampleTarget": "В России много религий.",
+       "exampleBase": "In Russland gibt es viele Religionen.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.traditsiya",
+       "target": "традиция",
+       "targetAccented": "тради́ция",
+       "base": "die Tradition",
+       "exampleTarget": "Это старая русская традиция.",
+       "exampleBase": "Das ist eine alte russische Tradition.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.prazdnik",
+       "target": "праздник",
+       "targetAccented": "пра́здник",
+       "base": "das Fest, der Feiertag",
+       "exampleTarget": "Новый год — мой любимый праздник.",
+       "exampleBase": "Neujahr ist mein Lieblingsfest.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.istoriya",
+       "target": "история",
+       "targetAccented": "исто́рия",
+       "base": "die Geschichte",
+       "exampleTarget": "Я интересуюсь историей России.",
+       "exampleBase": "Ich interessiere mich für die Geschichte Russlands.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.budushchee",
+       "target": "будущее",
+       "targetAccented": "бу́дущее",
+       "base": "die Zukunft",
+       "exampleTarget": "Никто не знает будущее.",
+       "exampleBase": "Niemand kennt die Zukunft.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.proshloe",
+       "target": "прошлое",
+       "targetAccented": "про́шлое",
+       "base": "die Vergangenheit",
+       "exampleTarget": "Не надо жить прошлым.",
+       "exampleBase": "Man sollte nicht in der Vergangenheit leben.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.obrazovanie",
+       "target": "образование",
+       "targetAccented": "образова́ние",
+       "base": "die Bildung",
+       "exampleTarget": "Образование в Германии бесплатное.",
+       "exampleBase": "Bildung ist in Deutschland kostenlos.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.inostranets",
+       "target": "иностранец",
+       "targetAccented": "иностра́нец",
+       "base": "der Ausländer",
+       "exampleTarget": "В Москве много иностранцев.",
+       "exampleBase": "In Moskau gibt es viele Ausländer.",
+       "pos": "noun"
+      },
+      {
+       "id": "society.rodina",
+       "target": "родина",
+       "targetAccented": "ро́дина",
+       "base": "die Heimat",
+       "exampleTarget": "Я скучаю по родине.",
+       "exampleBase": "Ich vermisse meine Heimat.",
+       "pos": "noun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economy",
+   "title": "Wirtschaft und Beruf",
+   "icon": "📈",
+   "description": "Wirtschaft, Geld und das Berufsleben",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "economy.1",
+     "title": "Wirtschaft und Geld",
+     "words": [
+      {
+       "id": "economy.ekonomika",
+       "target": "экономика",
+       "targetAccented": "эконо́мика",
+       "base": "die Wirtschaft",
+       "exampleTarget": "Экономика страны растёт.",
+       "exampleBase": "Die Wirtschaft des Landes wächst.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.kompaniya",
+       "target": "компания",
+       "targetAccented": "компа́ния",
+       "base": "das Unternehmen",
+       "exampleTarget": "Она работает в иностранной компании.",
+       "exampleBase": "Sie arbeitet in einem ausländischen Unternehmen.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.proizvodstvo",
+       "target": "производство",
+       "targetAccented": "произво́дство",
+       "base": "die Produktion",
+       "exampleTarget": "Производство машин выросло.",
+       "exampleBase": "Die Autoproduktion ist gestiegen.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.tovar",
+       "target": "товар",
+       "targetAccented": "това́р",
+       "base": "die Ware",
+       "exampleTarget": "Этот товар продаётся везде.",
+       "exampleBase": "Diese Ware wird überall verkauft.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.usluga",
+       "target": "услуга",
+       "targetAccented": "услу́га",
+       "base": "die Dienstleistung",
+       "exampleTarget": "Сколько стоит эта услуга?",
+       "exampleBase": "Wie viel kostet diese Dienstleistung?",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.dokhod",
+       "target": "доход",
+       "targetAccented": "дохо́д",
+       "base": "das Einkommen",
+       "exampleTarget": "У него высокий доход.",
+       "exampleBase": "Er hat ein hohes Einkommen.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.raskhody",
+       "target": "расходы",
+       "targetAccented": "расхо́ды",
+       "base": "die Ausgaben",
+       "exampleTarget": "Расходы на жильё очень большие.",
+       "exampleBase": "Die Ausgaben für Wohnen sind sehr hoch.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.pribyl",
+       "target": "прибыль",
+       "targetAccented": "при́быль",
+       "base": "der Gewinn",
+       "exampleTarget": "Фирма получила большую прибыль.",
+       "exampleBase": "Die Firma hat einen großen Gewinn gemacht.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.krizis",
+       "target": "кризис",
+       "targetAccented": "кри́зис",
+       "base": "die Krise",
+       "exampleTarget": "Во время кризиса многие потеряли работу.",
+       "exampleBase": "Während der Krise haben viele ihre Arbeit verloren.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.kredit",
+       "target": "кредит",
+       "targetAccented": "креди́т",
+       "base": "der Kredit",
+       "exampleTarget": "Мы взяли кредит на квартиру.",
+       "exampleBase": "Wir haben einen Kredit für die Wohnung aufgenommen.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.schyot",
+       "target": "счёт",
+       "base": "die Rechnung",
+       "exampleTarget": "Принесите, пожалуйста, счёт.",
+       "exampleBase": "Bringen Sie bitte die Rechnung.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.rost",
+       "target": "рост",
+       "base": "das Wachstum",
+       "exampleTarget": "Экономический рост замедлился.",
+       "exampleBase": "Das Wirtschaftswachstum hat sich verlangsamt.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.razvitie",
+       "target": "развитие",
+       "targetAccented": "разви́тие",
+       "base": "die Entwicklung",
+       "exampleTarget": "Развитие технологий идёт очень быстро.",
+       "exampleBase": "Die technologische Entwicklung geht sehr schnell voran.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.predpriyatie",
+       "target": "предприятие",
+       "targetAccented": "предприя́тие",
+       "base": "der Betrieb",
+       "exampleTarget": "На предприятии работает тысяча человек.",
+       "exampleBase": "Im Betrieb arbeiten tausend Menschen.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.zavod",
+       "target": "завод",
+       "targetAccented": "заво́д",
+       "base": "die Fabrik",
+       "exampleTarget": "Мой дед всю жизнь работал на заводе.",
+       "exampleBase": "Mein Großvater hat sein ganzes Leben in der Fabrik gearbeitet.",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "id": "economy.2",
+     "title": "Im Berufsleben",
+     "words": [
+      {
+       "id": "economy.sotrudnik",
+       "target": "сотрудник",
+       "targetAccented": "сотру́дник",
+       "base": "der Mitarbeiter",
+       "exampleTarget": "В нашем отделе десять сотрудников.",
+       "exampleBase": "In unserer Abteilung gibt es zehn Mitarbeiter.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.rukovoditel",
+       "target": "руководитель",
+       "targetAccented": "руководи́тель",
+       "base": "der Leiter",
+       "exampleTarget": "Руководитель проекта сейчас на встрече.",
+       "exampleBase": "Der Projektleiter ist gerade in einer Besprechung.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.spetsialist",
+       "target": "специалист",
+       "targetAccented": "специали́ст",
+       "base": "der Fachmann",
+       "exampleTarget": "Нам нужен хороший специалист.",
+       "exampleBase": "Wir brauchen einen guten Fachmann.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.otdel",
+       "target": "отдел",
+       "targetAccented": "отде́л",
+       "base": "die Abteilung",
+       "exampleTarget": "Я работаю в отделе продаж.",
+       "exampleBase": "Ich arbeite in der Vertriebsabteilung.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.dogovor",
+       "target": "договор",
+       "targetAccented": "догово́р",
+       "base": "der Vertrag",
+       "exampleTarget": "Подпишите договор, пожалуйста.",
+       "exampleBase": "Unterschreiben Sie bitte den Vertrag.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.dokument",
+       "target": "документ",
+       "targetAccented": "докуме́нт",
+       "base": "das Dokument",
+       "exampleTarget": "Где лежат документы?",
+       "exampleBase": "Wo liegen die Dokumente?",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.zayavlenie",
+       "target": "заявление",
+       "targetAccented": "заявле́ние",
+       "base": "der Antrag",
+       "exampleTarget": "Я написал заявление на отпуск.",
+       "exampleBase": "Ich habe einen Urlaubsantrag geschrieben.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.srok",
+       "target": "срок",
+       "base": "die Frist",
+       "exampleTarget": "Срок — до пятницы.",
+       "exampleBase": "Die Frist läuft bis Freitag.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.zadacha",
+       "target": "задача",
+       "targetAccented": "зада́ча",
+       "base": "die Aufgabe",
+       "exampleTarget": "Это сложная задача.",
+       "exampleBase": "Das ist eine komplizierte Aufgabe.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.proekt",
+       "target": "проект",
+       "targetAccented": "прое́кт",
+       "base": "das Projekt",
+       "exampleTarget": "Мы начинаем новый проект.",
+       "exampleBase": "Wir beginnen ein neues Projekt.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.soveshchanie",
+       "target": "совещание",
+       "targetAccented": "совеща́ние",
+       "base": "die Besprechung",
+       "exampleTarget": "Совещание перенесли на завтра.",
+       "exampleBase": "Die Besprechung wurde auf morgen verschoben.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.rezyume",
+       "target": "резюме",
+       "targetAccented": "резюме́",
+       "base": "der Lebenslauf",
+       "exampleTarget": "Отправьте нам ваше резюме.",
+       "exampleBase": "Schicken Sie uns Ihren Lebenslauf.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.sobesedovanie",
+       "target": "собеседование",
+       "targetAccented": "собесе́дование",
+       "base": "das Vorstellungsgespräch",
+       "exampleTarget": "Завтра у меня собеседование.",
+       "exampleBase": "Morgen habe ich ein Vorstellungsgespräch.",
+       "pos": "noun"
+      },
+      {
+       "id": "economy.uvolitsya",
+       "target": "уволиться",
+       "targetAccented": "уво́литься",
+       "base": "kündigen",
+       "exampleTarget": "Он уволился с работы.",
+       "exampleBase": "Er hat seine Stelle gekündigt.",
+       "pos": "verb"
+      },
+      {
+       "id": "economy.karera",
+       "target": "карьера",
+       "targetAccented": "карье́ра",
+       "base": "die Karriere",
+       "exampleTarget": "Она сделала хорошую карьеру.",
+       "exampleBase": "Sie hat eine gute Karriere gemacht.",
+       "pos": "noun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "title": "Wissenschaft und Bildung",
+   "icon": "🔬",
+   "description": "Studium, Forschung und Technik",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "science.1",
+     "title": "Studium und Forschung",
+     "words": [
+      {
+       "id": "science.nauka",
+       "target": "наука",
+       "targetAccented": "нау́ка",
+       "base": "die Wissenschaft",
+       "exampleTarget": "Он посвятил жизнь науке.",
+       "exampleBase": "Er hat sein Leben der Wissenschaft gewidmet.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.uchyonyy",
+       "target": "учёный",
+       "base": "der Wissenschaftler",
+       "exampleTarget": "Учёные открыли новую звезду.",
+       "exampleBase": "Wissenschaftler haben einen neuen Stern entdeckt.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.issledovanie",
+       "target": "исследование",
+       "targetAccented": "иссле́дование",
+       "base": "die Forschung",
+       "exampleTarget": "Исследование продолжалось три года.",
+       "exampleBase": "Die Forschung dauerte drei Jahre.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.otkrytie",
+       "target": "открытие",
+       "targetAccented": "откры́тие",
+       "base": "die Entdeckung",
+       "exampleTarget": "Это важное открытие для медицины.",
+       "exampleBase": "Das ist eine wichtige Entdeckung für die Medizin.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.teoriya",
+       "target": "теория",
+       "targetAccented": "тео́рия",
+       "base": "die Theorie",
+       "exampleTarget": "Теория пока не доказана.",
+       "exampleBase": "Die Theorie ist noch nicht bewiesen.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.eksperiment",
+       "target": "эксперимент",
+       "targetAccented": "экспериме́нт",
+       "base": "das Experiment",
+       "exampleTarget": "Мы провели эксперимент в лаборатории.",
+       "exampleBase": "Wir haben ein Experiment im Labor durchgeführt.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.fakt",
+       "target": "факт",
+       "base": "die Tatsache",
+       "exampleTarget": "Это известный факт.",
+       "exampleBase": "Das ist eine bekannte Tatsache.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.dokazatelstvo",
+       "target": "доказательство",
+       "targetAccented": "доказа́тельство",
+       "base": "der Beweis",
+       "exampleTarget": "У полиции нет доказательств.",
+       "exampleBase": "Die Polizei hat keine Beweise.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.predmet",
+       "target": "предмет",
+       "targetAccented": "предме́т",
+       "base": "das Schulfach",
+       "exampleTarget": "Мой любимый предмет — математика.",
+       "exampleBase": "Mein Lieblingsfach ist Mathematik.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.fakultet",
+       "target": "факультет",
+       "targetAccented": "факульте́т",
+       "base": "die Fakultät",
+       "exampleTarget": "Она учится на филологическом факультете.",
+       "exampleBase": "Sie studiert an der philologischen Fakultät.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.lektsiya",
+       "target": "лекция",
+       "targetAccented": "ле́кция",
+       "base": "die Vorlesung",
+       "exampleTarget": "Лекция начинается в девять.",
+       "exampleBase": "Die Vorlesung beginnt um neun.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.ekzamen",
+       "target": "экзамен",
+       "targetAccented": "экза́мен",
+       "base": "die Prüfung",
+       "exampleTarget": "Я сдал экзамен на отлично.",
+       "exampleBase": "Ich habe die Prüfung mit Bestnote bestanden.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.otsenka",
+       "target": "оценка",
+       "targetAccented": "оце́нка",
+       "base": "die Note",
+       "exampleTarget": "Какую оценку ты получил?",
+       "exampleBase": "Welche Note hast du bekommen?",
+       "pos": "noun"
+      },
+      {
+       "id": "science.znat-naizust",
+       "target": "знать наизусть",
+       "targetAccented": "знать наизу́сть",
+       "base": "auswendig können",
+       "exampleTarget": "Я знаю это стихотворение наизусть.",
+       "exampleBase": "Ich kann dieses Gedicht auswendig.",
+       "pos": "verb"
+      },
+      {
+       "id": "science.izuchat",
+       "target": "изучать",
+       "targetAccented": "изуча́ть",
+       "base": "studieren, erforschen",
+       "exampleTarget": "Он изучает историю Древнего Рима.",
+       "exampleBase": "Er erforscht die Geschichte des alten Roms.",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "id": "science.2",
+     "title": "Technik",
+     "words": [
+      {
+       "id": "science.tekhnika",
+       "target": "техника",
+       "targetAccented": "те́хника",
+       "base": "die Technik",
+       "exampleTarget": "Современная техника облегчает жизнь.",
+       "exampleBase": "Moderne Technik erleichtert das Leben.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.tekhnologiya",
+       "target": "технология",
+       "targetAccented": "техноло́гия",
+       "base": "die Technologie",
+       "exampleTarget": "Новые технологии меняют мир.",
+       "exampleBase": "Neue Technologien verändern die Welt.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.ustroystvo",
+       "target": "устройство",
+       "targetAccented": "устро́йство",
+       "base": "das Gerät",
+       "exampleTarget": "Это устройство работает от батареек.",
+       "exampleBase": "Dieses Gerät läuft mit Batterien.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.sistema",
+       "target": "система",
+       "targetAccented": "систе́ма",
+       "base": "das System",
+       "exampleTarget": "Система работает без ошибок.",
+       "exampleBase": "Das System läuft fehlerfrei.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.programma",
+       "target": "программа",
+       "targetAccented": "програ́мма",
+       "base": "das Programm",
+       "exampleTarget": "Установи эту программу.",
+       "exampleBase": "Installiere dieses Programm.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.set",
+       "target": "сеть",
+       "base": "das Netz",
+       "exampleTarget": "В горах нет сети.",
+       "exampleBase": "In den Bergen gibt es kein Netz.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.sayt",
+       "target": "сайт",
+       "base": "die Webseite",
+       "exampleTarget": "Информация есть на нашем сайте.",
+       "exampleBase": "Die Informationen stehen auf unserer Webseite.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.dannye",
+       "target": "данные",
+       "targetAccented": "да́нные",
+       "base": "die Daten",
+       "exampleTarget": "Все данные сохранены.",
+       "exampleBase": "Alle Daten sind gespeichert.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.ekran",
+       "target": "экран",
+       "targetAccented": "экра́н",
+       "base": "der Bildschirm",
+       "exampleTarget": "У телефона большой экран.",
+       "exampleBase": "Das Handy hat einen großen Bildschirm.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.energiya",
+       "target": "энергия",
+       "targetAccented": "эне́ргия",
+       "base": "die Energie",
+       "exampleTarget": "Солнечная энергия дешевле нефти.",
+       "exampleBase": "Sonnenenergie ist billiger als Öl.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.izobretenie",
+       "target": "изобретение",
+       "targetAccented": "изобрете́ние",
+       "base": "die Erfindung",
+       "exampleTarget": "Колесо — великое изобретение.",
+       "exampleBase": "Das Rad ist eine großartige Erfindung.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.skorost",
+       "target": "скорость",
+       "targetAccented": "ско́рость",
+       "base": "die Geschwindigkeit",
+       "exampleTarget": "Поезд едет с большой скоростью.",
+       "exampleBase": "Der Zug fährt mit hoher Geschwindigkeit.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.sposob",
+       "target": "способ",
+       "targetAccented": "спо́соб",
+       "base": "die Methode, die Art",
+       "exampleTarget": "Это самый простой способ.",
+       "exampleBase": "Das ist die einfachste Methode.",
+       "pos": "noun"
+      },
+      {
+       "id": "science.skachat",
+       "target": "скачать",
+       "targetAccented": "скача́ть",
+       "base": "herunterladen",
+       "exampleTarget": "Скачай приложение на телефон.",
+       "exampleBase": "Lade die App aufs Handy herunter.",
+       "pos": "verb"
+      },
+      {
+       "id": "science.sokhranit",
+       "target": "сохранить",
+       "targetAccented": "сохрани́ть",
+       "base": "speichern",
+       "exampleTarget": "Не забудь сохранить файл.",
+       "exampleBase": "Vergiss nicht, die Datei zu speichern.",
+       "pos": "verb"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "title": "Kultur und Medien",
+   "icon": "🎭",
+   "description": "Kunst, Literatur, Theater und Medien",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "culture.1",
+     "title": "Kunst und Literatur",
+     "words": [
+      {
+       "id": "culture.kultura",
+       "target": "культура",
+       "targetAccented": "культу́ра",
+       "base": "die Kultur",
+       "exampleTarget": "Я интересуюсь русской культурой.",
+       "exampleBase": "Ich interessiere mich für die russische Kultur.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.iskusstvo",
+       "target": "искусство",
+       "targetAccented": "иску́сство",
+       "base": "die Kunst",
+       "exampleTarget": "Современное искусство не всем понятно.",
+       "exampleBase": "Moderne Kunst versteht nicht jeder.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.khudozhnik",
+       "target": "художник",
+       "targetAccented": "худо́жник",
+       "base": "der Maler",
+       "exampleTarget": "Шагал — известный художник.",
+       "exampleBase": "Chagall ist ein bekannter Maler.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.kartina",
+       "target": "картина",
+       "targetAccented": "карти́на",
+       "base": "das Gemälde",
+       "exampleTarget": "В музее висит его картина.",
+       "exampleBase": "Im Museum hängt sein Gemälde.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.vystavka",
+       "target": "выставка",
+       "targetAccented": "вы́ставка",
+       "base": "die Ausstellung",
+       "exampleTarget": "Мы ходили на выставку.",
+       "exampleBase": "Wir waren in einer Ausstellung.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.pisatel",
+       "target": "писатель",
+       "targetAccented": "писа́тель",
+       "base": "der Schriftsteller",
+       "exampleTarget": "Толстой — великий русский писатель.",
+       "exampleBase": "Tolstoi ist ein großer russischer Schriftsteller.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.literatura",
+       "target": "литература",
+       "targetAccented": "литерату́ра",
+       "base": "die Literatur",
+       "exampleTarget": "Я изучаю немецкую литературу.",
+       "exampleBase": "Ich studiere deutsche Literatur.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.roman",
+       "target": "роман",
+       "targetAccented": "рома́н",
+       "base": "der Roman",
+       "exampleTarget": "Этот роман читается легко.",
+       "exampleBase": "Dieser Roman liest sich leicht.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.stikhi",
+       "target": "стихи",
+       "targetAccented": "стихи́",
+       "base": "die Gedichte",
+       "exampleTarget": "Пушкин писал прекрасные стихи.",
+       "exampleBase": "Puschkin schrieb wunderschöne Gedichte.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.poet",
+       "target": "поэт",
+       "targetAccented": "поэ́т",
+       "base": "der Dichter",
+       "exampleTarget": "Ахматова — моя любимая поэтесса.",
+       "exampleBase": "Achmatowa ist meine Lieblingsdichterin.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.avtor",
+       "target": "автор",
+       "targetAccented": "а́втор",
+       "base": "der Autor",
+       "exampleTarget": "Кто автор этой книги?",
+       "exampleBase": "Wer ist der Autor dieses Buches?",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.geroy",
+       "target": "герой",
+       "targetAccented": "геро́й",
+       "base": "der Held",
+       "exampleTarget": "Главный герой романа — молодой студент.",
+       "exampleBase": "Der Held des Romans ist ein junger Student.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.syuzhet",
+       "target": "сюжет",
+       "targetAccented": "сюже́т",
+       "base": "die Handlung",
+       "exampleTarget": "Сюжет фильма очень простой.",
+       "exampleBase": "Die Handlung des Films ist sehr einfach.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.perevod",
+       "target": "перевод",
+       "targetAccented": "перево́д",
+       "base": "die Übersetzung",
+       "exampleTarget": "Я читал этот роман в переводе.",
+       "exampleBase": "Ich habe diesen Roman in Übersetzung gelesen.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.proizvedenie",
+       "target": "произведение",
+       "targetAccented": "произведе́ние",
+       "base": "das Werk",
+       "exampleTarget": "Это лучшее произведение Чехова.",
+       "exampleBase": "Das ist Tschechows bestes Werk.",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "id": "culture.2",
+     "title": "Bühne und Medien",
+     "words": [
+      {
+       "id": "culture.balet",
+       "target": "балет",
+       "targetAccented": "бале́т",
+       "base": "das Ballett",
+       "exampleTarget": "Мы ходили в Большой театр на балет.",
+       "exampleBase": "Wir waren im Bolschoi-Theater im Ballett.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.spektakl",
+       "target": "спектакль",
+       "targetAccented": "спекта́кль",
+       "base": "die Aufführung",
+       "exampleTarget": "Спектакль длился три часа.",
+       "exampleBase": "Die Aufführung dauerte drei Stunden.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.stsena",
+       "target": "сцена",
+       "targetAccented": "сце́на",
+       "base": "die Bühne",
+       "exampleTarget": "Актёр вышел на сцену.",
+       "exampleBase": "Der Schauspieler betrat die Bühne.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.aktyor",
+       "target": "актёр",
+       "base": "der Schauspieler",
+       "exampleTarget": "Он известный актёр.",
+       "exampleBase": "Er ist ein bekannter Schauspieler.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.zritel",
+       "target": "зритель",
+       "targetAccented": "зри́тель",
+       "base": "der Zuschauer",
+       "exampleTarget": "Зрители долго аплодировали.",
+       "exampleBase": "Die Zuschauer applaudierten lange.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.rol",
+       "target": "роль",
+       "base": "die Rolle",
+       "exampleTarget": "Она играет главную роль.",
+       "exampleBase": "Sie spielt die Hauptrolle.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.rezhissyor",
+       "target": "режиссёр",
+       "base": "der Regisseur",
+       "exampleTarget": "Режиссёр снимает новый фильм.",
+       "exampleBase": "Der Regisseur dreht einen neuen Film.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.orkestr",
+       "target": "оркестр",
+       "targetAccented": "орке́стр",
+       "base": "das Orchester",
+       "exampleTarget": "Оркестр играет Чайковского.",
+       "exampleBase": "Das Orchester spielt Tschaikowski.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.kompozitor",
+       "target": "композитор",
+       "targetAccented": "компози́тор",
+       "base": "der Komponist",
+       "exampleTarget": "Чайковский — великий русский композитор.",
+       "exampleBase": "Tschaikowski ist ein großer russischer Komponist.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.intervyu",
+       "target": "интервью",
+       "targetAccented": "интервью́",
+       "base": "das Interview",
+       "exampleTarget": "Актриса дала интервью газете.",
+       "exampleBase": "Die Schauspielerin gab der Zeitung ein Interview.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.statya",
+       "target": "статья",
+       "targetAccented": "статья́",
+       "base": "der Artikel",
+       "exampleTarget": "Я прочитал интересную статью.",
+       "exampleBase": "Ich habe einen interessanten Artikel gelesen.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.zhurnalist",
+       "target": "журналист",
+       "targetAccented": "журнали́ст",
+       "base": "der Journalist",
+       "exampleTarget": "Журналист задаёт министру вопросы.",
+       "exampleBase": "Der Journalist stellt dem Minister Fragen.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.reklama",
+       "target": "реклама",
+       "targetAccented": "рекла́ма",
+       "base": "die Werbung",
+       "exampleTarget": "По телевизору слишком много рекламы.",
+       "exampleBase": "Im Fernsehen gibt es zu viel Werbung.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.peredacha",
+       "target": "передача",
+       "targetAccented": "переда́ча",
+       "base": "die Sendung",
+       "exampleTarget": "Это моя любимая передача.",
+       "exampleBase": "Das ist meine Lieblingssendung.",
+       "pos": "noun"
+      },
+      {
+       "id": "culture.serial",
+       "target": "сериал",
+       "targetAccented": "сериа́л",
+       "base": "die Serie",
+       "exampleTarget": "Мы смотрим новый сериал.",
+       "exampleBase": "Wir schauen eine neue Serie.",
+       "pos": "noun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "environment",
+   "title": "Umwelt und Klima",
+   "icon": "🌍",
+   "description": "Umwelt, Klima und Naturereignisse",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "environment.1",
+     "title": "Umwelt",
+     "words": [
+      {
+       "id": "environment.priroda",
+       "target": "природа",
+       "targetAccented": "приро́да",
+       "base": "die Natur",
+       "exampleTarget": "Мы должны беречь природу.",
+       "exampleBase": "Wir müssen die Natur schützen.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.okruzhayushchaya-sreda",
+       "target": "окружающая среда",
+       "targetAccented": "окружа́ющая среда́",
+       "base": "die Umwelt",
+       "exampleTarget": "Заводы загрязняют окружающую среду.",
+       "exampleBase": "Fabriken verschmutzen die Umwelt.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.klimat",
+       "target": "климат",
+       "targetAccented": "кли́мат",
+       "base": "das Klima",
+       "exampleTarget": "Климат на юге мягкий.",
+       "exampleBase": "Das Klima im Süden ist mild.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.zagryaznenie",
+       "target": "загрязнение",
+       "targetAccented": "загрязне́ние",
+       "base": "die Verschmutzung",
+       "exampleTarget": "Загрязнение воздуха — большая проблема.",
+       "exampleBase": "Luftverschmutzung ist ein großes Problem.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.musor",
+       "target": "мусор",
+       "targetAccented": "му́сор",
+       "base": "der Müll",
+       "exampleTarget": "Не бросай мусор на землю!",
+       "exampleBase": "Wirf keinen Müll auf den Boden!",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.otkhody",
+       "target": "отходы",
+       "targetAccented": "отхо́ды",
+       "base": "die Abfälle",
+       "exampleTarget": "Отходы нужно сортировать.",
+       "exampleBase": "Abfälle muss man trennen.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.plastik",
+       "target": "пластик",
+       "targetAccented": "пла́стик",
+       "base": "das Plastik",
+       "exampleTarget": "В океане много пластика.",
+       "exampleBase": "Im Ozean gibt es viel Plastik.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.neft",
+       "target": "нефть",
+       "base": "das Erdöl",
+       "exampleTarget": "Россия продаёт нефть и газ.",
+       "exampleBase": "Russland verkauft Erdöl und Gas.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.gaz",
+       "target": "газ",
+       "base": "das Gas",
+       "exampleTarget": "Цены на газ выросли.",
+       "exampleBase": "Die Gaspreise sind gestiegen.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.resursy",
+       "target": "ресурсы",
+       "targetAccented": "ресу́рсы",
+       "base": "die Ressourcen",
+       "exampleTarget": "Природные ресурсы ограничены.",
+       "exampleBase": "Natürliche Ressourcen sind begrenzt.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.pererabotka",
+       "target": "переработка",
+       "targetAccented": "перерабо́тка",
+       "base": "das Recycling",
+       "exampleTarget": "Переработка мусора помогает природе.",
+       "exampleBase": "Das Recycling von Müll hilft der Natur.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.zashchita",
+       "target": "защита",
+       "targetAccented": "защи́та",
+       "base": "der Schutz",
+       "exampleTarget": "Защита животных очень важна.",
+       "exampleBase": "Tierschutz ist sehr wichtig.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.berech",
+       "target": "беречь",
+       "targetAccented": "бере́чь",
+       "base": "schonen, schützen",
+       "exampleTarget": "Берегите воду!",
+       "exampleBase": "Spart Wasser!",
+       "pos": "verb"
+      },
+      {
+       "id": "environment.vybrasyvat",
+       "target": "выбрасывать",
+       "targetAccented": "выбра́сывать",
+       "base": "wegwerfen",
+       "exampleTarget": "Не выбрасывай старые вещи.",
+       "exampleBase": "Wirf alte Sachen nicht weg.",
+       "pos": "verb"
+      },
+      {
+       "id": "environment.zagryaznyat",
+       "target": "загрязнять",
+       "targetAccented": "загрязня́ть",
+       "base": "verschmutzen",
+       "exampleTarget": "Машины загрязняют воздух.",
+       "exampleBase": "Autos verschmutzen die Luft.",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "id": "environment.2",
+     "title": "Wetter und Naturereignisse",
+     "words": [
+      {
+       "id": "environment.prognoz-pogody",
+       "target": "прогноз погоды",
+       "targetAccented": "прогно́з пого́ды",
+       "base": "die Wettervorhersage",
+       "exampleTarget": "Прогноз погоды обещает дождь.",
+       "exampleBase": "Die Wettervorhersage sagt Regen voraus.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.vlazhnost",
+       "target": "влажность",
+       "targetAccented": "вла́жность",
+       "base": "die Feuchtigkeit",
+       "exampleTarget": "Сегодня высокая влажность воздуха.",
+       "exampleBase": "Heute ist die Luftfeuchtigkeit hoch.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.zhara",
+       "target": "жара",
+       "targetAccented": "жара́",
+       "base": "die Hitze",
+       "exampleTarget": "Летом в городе страшная жара.",
+       "exampleBase": "Im Sommer herrscht in der Stadt eine schreckliche Hitze.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.moroz",
+       "target": "мороз",
+       "targetAccented": "моро́з",
+       "base": "der Frost",
+       "exampleTarget": "На улице сильный мороз.",
+       "exampleBase": "Draußen herrscht starker Frost.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.molniya",
+       "target": "молния",
+       "targetAccented": "мо́лния",
+       "base": "der Blitz",
+       "exampleTarget": "В дерево ударила молния.",
+       "exampleBase": "Der Blitz hat in einen Baum eingeschlagen.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.burya",
+       "target": "буря",
+       "targetAccented": "бу́ря",
+       "base": "der Sturm",
+       "exampleTarget": "Буря сломала много деревьев.",
+       "exampleBase": "Der Sturm hat viele Bäume umgeknickt.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.tuman",
+       "target": "туман",
+       "targetAccented": "тума́н",
+       "base": "der Nebel",
+       "exampleTarget": "Утром был густой туман.",
+       "exampleBase": "Am Morgen war dichter Nebel.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.navodnenie",
+       "target": "наводнение",
+       "targetAccented": "наводне́ние",
+       "base": "die Überschwemmung",
+       "exampleTarget": "После дождей началось наводнение.",
+       "exampleBase": "Nach dem Regen begann eine Überschwemmung.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.zemletryasenie",
+       "target": "землетрясение",
+       "targetAccented": "землетрясе́ние",
+       "base": "das Erdbeben",
+       "exampleTarget": "Землетрясение разрушило город.",
+       "exampleBase": "Das Erdbeben hat die Stadt zerstört.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.pozhar",
+       "target": "пожар",
+       "targetAccented": "пожа́р",
+       "base": "der Brand",
+       "exampleTarget": "В лесу начался пожар.",
+       "exampleBase": "Im Wald ist ein Brand ausgebrochen.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.zasukha",
+       "target": "засуха",
+       "targetAccented": "за́суха",
+       "base": "die Dürre",
+       "exampleTarget": "Засуха уничтожила урожай.",
+       "exampleBase": "Die Dürre hat die Ernte vernichtet.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.urozhay",
+       "target": "урожай",
+       "targetAccented": "урожа́й",
+       "base": "die Ernte",
+       "exampleTarget": "В этом году хороший урожай.",
+       "exampleBase": "Dieses Jahr gibt es eine gute Ernte.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.poverkhnost",
+       "target": "поверхность",
+       "targetAccented": "пове́рхность",
+       "base": "die Oberfläche",
+       "exampleTarget": "Две трети поверхности Земли — вода.",
+       "exampleBase": "Zwei Drittel der Erdoberfläche sind Wasser.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.planeta",
+       "target": "планета",
+       "targetAccented": "плане́та",
+       "base": "der Planet",
+       "exampleTarget": "Мы должны беречь нашу планету.",
+       "exampleBase": "Wir müssen unseren Planeten schützen.",
+       "pos": "noun"
+      },
+      {
+       "id": "environment.vozdukh",
+       "target": "воздух",
+       "targetAccented": "во́здух",
+       "base": "die Luft",
+       "exampleTarget": "В деревне чистый воздух.",
+       "exampleBase": "Auf dem Land ist die Luft sauber.",
+       "pos": "noun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verbs-advanced",
+   "title": "Verben für Fortgeschrittene",
+   "icon": "🚀",
+   "description": "Wichtige Verben jenseits des Grundwortschatzes",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "verbs-advanced.1",
+     "title": "Werden und Geschehen",
+     "words": [
+      {
+       "id": "verbs-advanced.stat",
+       "target": "стать",
+       "base": "werden",
+       "exampleTarget": "Он стал врачом.",
+       "exampleBase": "Er ist Arzt geworden.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.okazatsya",
+       "target": "оказаться",
+       "targetAccented": "оказа́ться",
+       "base": "sich herausstellen",
+       "exampleTarget": "Оказалось, что он прав.",
+       "exampleBase": "Es stellte sich heraus, dass er recht hat.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.ostatsya",
+       "target": "остаться",
+       "targetAccented": "оста́ться",
+       "base": "bleiben",
+       "exampleTarget": "Я останусь дома.",
+       "exampleBase": "Ich bleibe zu Hause.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.proiskhodit",
+       "target": "происходить",
+       "targetAccented": "происходи́ть",
+       "base": "geschehen",
+       "exampleTarget": "Что здесь происходит?",
+       "exampleBase": "Was geschieht hier?",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.sluchitsya",
+       "target": "случиться",
+       "targetAccented": "случи́ться",
+       "base": "passieren",
+       "exampleTarget": "Что случилось?",
+       "exampleBase": "Was ist passiert?",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.poyavitsya",
+       "target": "появиться",
+       "targetAccented": "появи́ться",
+       "base": "erscheinen",
+       "exampleTarget": "На небе появилась луна.",
+       "exampleBase": "Am Himmel erschien der Mond.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.ischeznut",
+       "target": "исчезнуть",
+       "targetAccented": "исче́знуть",
+       "base": "verschwinden",
+       "exampleTarget": "Кошка куда-то исчезла.",
+       "exampleBase": "Die Katze ist irgendwohin verschwunden.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.sushchestvovat",
+       "target": "существовать",
+       "targetAccented": "существова́ть",
+       "base": "existieren",
+       "exampleTarget": "Эта фирма больше не существует.",
+       "exampleBase": "Diese Firma existiert nicht mehr.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.menyatsya",
+       "target": "меняться",
+       "targetAccented": "меня́ться",
+       "base": "sich verändern",
+       "exampleTarget": "Город быстро меняется.",
+       "exampleBase": "Die Stadt verändert sich schnell.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.rasti",
+       "target": "расти",
+       "targetAccented": "расти́",
+       "base": "wachsen",
+       "exampleTarget": "Цены всё время растут.",
+       "exampleBase": "Die Preise steigen ständig.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.zaviset",
+       "target": "зависеть",
+       "targetAccented": "зави́сеть",
+       "base": "abhängen",
+       "exampleTarget": "Всё зависит от погоды.",
+       "exampleBase": "Alles hängt vom Wetter ab.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.prodolzhat",
+       "target": "продолжать",
+       "targetAccented": "продолжа́ть",
+       "base": "fortsetzen",
+       "exampleTarget": "Продолжайте, пожалуйста.",
+       "exampleBase": "Fahren Sie bitte fort.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.prekratit",
+       "target": "прекратить",
+       "targetAccented": "прекрати́ть",
+       "base": "aufhören",
+       "exampleTarget": "Прекрати кричать!",
+       "exampleBase": "Hör auf zu schreien!",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.udavatsya",
+       "target": "удаваться",
+       "targetAccented": "удава́ться",
+       "base": "gelingen",
+       "exampleTarget": "Мне не удалось его найти.",
+       "exampleBase": "Es ist mir nicht gelungen, ihn zu finden.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.poluchatsya",
+       "target": "получаться",
+       "targetAccented": "получа́ться",
+       "base": "klappen",
+       "exampleTarget": "У меня ничего не получается.",
+       "exampleBase": "Bei mir klappt gar nichts.",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "id": "verbs-advanced.2",
+     "title": "Handeln",
+     "words": [
+      {
+       "id": "verbs-advanced.poluchit",
+       "target": "получить",
+       "targetAccented": "получи́ть",
+       "base": "bekommen",
+       "exampleTarget": "Я получил письмо от мамы.",
+       "exampleBase": "Ich habe einen Brief von Mama bekommen.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.prinyat",
+       "target": "принять",
+       "targetAccented": "приня́ть",
+       "base": "annehmen",
+       "exampleTarget": "Он принял приглашение.",
+       "exampleBase": "Er hat die Einladung angenommen.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.ispolzovat",
+       "target": "использовать",
+       "targetAccented": "испо́льзовать",
+       "base": "benutzen",
+       "exampleTarget": "Можно использовать словарь.",
+       "exampleBase": "Man darf ein Wörterbuch benutzen.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.pytatsya",
+       "target": "пытаться",
+       "targetAccented": "пыта́ться",
+       "base": "versuchen",
+       "exampleTarget": "Я пытаюсь понять.",
+       "exampleBase": "Ich versuche zu verstehen.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.zanimatsya",
+       "target": "заниматься",
+       "targetAccented": "занима́ться",
+       "base": "sich beschäftigen",
+       "exampleTarget": "Чем ты занимаешься?",
+       "exampleBase": "Womit beschäftigst du dich?",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.trebovat",
+       "target": "требовать",
+       "targetAccented": "тре́бовать",
+       "base": "verlangen",
+       "exampleTarget": "Начальник требует отчёт.",
+       "exampleBase": "Der Chef verlangt einen Bericht.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.dobitsya",
+       "target": "добиться",
+       "targetAccented": "доби́ться",
+       "base": "erreichen",
+       "exampleTarget": "Он добился успеха.",
+       "exampleBase": "Er hat Erfolg gehabt.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.uchastvovat",
+       "target": "участвовать",
+       "targetAccented": "уча́ствовать",
+       "base": "teilnehmen",
+       "exampleTarget": "Я участвую в конкурсе.",
+       "exampleBase": "Ich nehme an einem Wettbewerb teil.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.vybirat",
+       "target": "выбирать",
+       "targetAccented": "выбира́ть",
+       "base": "auswählen",
+       "exampleTarget": "Выбирай, что хочешь.",
+       "exampleBase": "Such dir aus, was du willst.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.sravnivat",
+       "target": "сравнивать",
+       "targetAccented": "сра́внивать",
+       "base": "vergleichen",
+       "exampleTarget": "Не сравнивай себя с другими.",
+       "exampleBase": "Vergleiche dich nicht mit anderen.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.proveryat",
+       "target": "проверять",
+       "targetAccented": "проверя́ть",
+       "base": "überprüfen",
+       "exampleTarget": "Проверь, пожалуйста, мой текст.",
+       "exampleBase": "Überprüfe bitte meinen Text.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.gotovitsya",
+       "target": "готовиться",
+       "targetAccented": "гото́виться",
+       "base": "sich vorbereiten",
+       "exampleTarget": "Я готовлюсь к экзамену.",
+       "exampleBase": "Ich bereite mich auf die Prüfung vor.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.izbegat",
+       "target": "избегать",
+       "targetAccented": "избега́ть",
+       "base": "vermeiden",
+       "exampleTarget": "Он избегает конфликтов.",
+       "exampleBase": "Er vermeidet Konflikte.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.nuzhdatsya",
+       "target": "нуждаться",
+       "targetAccented": "нужда́ться",
+       "base": "brauchen, benötigen",
+       "exampleTarget": "Мы нуждаемся в помощи.",
+       "exampleBase": "Wir benötigen Hilfe.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.otkazatsya",
+       "target": "отказаться",
+       "targetAccented": "отказа́ться",
+       "base": "ablehnen",
+       "exampleTarget": "Она отказалась от предложения.",
+       "exampleBase": "Sie hat das Angebot abgelehnt.",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "id": "verbs-advanced.3",
+     "title": "Bewegen und Verändern",
+     "words": [
+      {
+       "id": "verbs-advanced.podnimat",
+       "target": "поднимать",
+       "targetAccented": "поднима́ть",
+       "base": "heben",
+       "exampleTarget": "Поднимите руку.",
+       "exampleBase": "Heben Sie die Hand.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.opuskat",
+       "target": "опускать",
+       "targetAccented": "опуска́ть",
+       "base": "senken",
+       "exampleTarget": "Он опустил глаза.",
+       "exampleBase": "Er senkte den Blick.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.brosat",
+       "target": "бросать",
+       "targetAccented": "броса́ть",
+       "base": "werfen",
+       "exampleTarget": "Не бросай камни!",
+       "exampleBase": "Wirf keine Steine!",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.tyanut",
+       "target": "тянуть",
+       "targetAccented": "тяну́ть",
+       "base": "ziehen",
+       "exampleTarget": "Тяни дверь на себя.",
+       "exampleBase": "Zieh die Tür zu dir.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.tolkat",
+       "target": "толкать",
+       "targetAccented": "толка́ть",
+       "base": "schieben",
+       "exampleTarget": "Не толкайтесь!",
+       "exampleBase": "Drängeln Sie nicht!",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.derzhat",
+       "target": "держать",
+       "targetAccented": "держа́ть",
+       "base": "halten",
+       "exampleTarget": "Держи меня за руку.",
+       "exampleBase": "Halt mich an der Hand.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.dvigatsya",
+       "target": "двигаться",
+       "targetAccented": "дви́гаться",
+       "base": "sich bewegen",
+       "exampleTarget": "Не двигайся!",
+       "exampleBase": "Beweg dich nicht!",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.sobirat",
+       "target": "собирать",
+       "targetAccented": "собира́ть",
+       "base": "sammeln",
+       "exampleTarget": "Мы собираем грибы.",
+       "exampleBase": "Wir sammeln Pilze.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.soedinyat",
+       "target": "соединять",
+       "targetAccented": "соединя́ть",
+       "base": "verbinden",
+       "exampleTarget": "Мост соединяет два берега.",
+       "exampleBase": "Die Brücke verbindet zwei Ufer.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.delit",
+       "target": "делить",
+       "targetAccented": "дели́ть",
+       "base": "teilen",
+       "exampleTarget": "Давай разделим торт.",
+       "exampleBase": "Lass uns die Torte teilen.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.lomat",
+       "target": "ломать",
+       "targetAccented": "лома́ть",
+       "base": "zerbrechen",
+       "exampleTarget": "Дети всё ломают.",
+       "exampleBase": "Die Kinder machen alles kaputt.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.chinit",
+       "target": "чинить",
+       "targetAccented": "чини́ть",
+       "base": "reparieren",
+       "exampleTarget": "Папа чинит машину.",
+       "exampleBase": "Papa repariert das Auto.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.stroit",
+       "target": "строить",
+       "targetAccented": "стро́ить",
+       "base": "bauen",
+       "exampleTarget": "Здесь строят новый дом.",
+       "exampleBase": "Hier wird ein neues Haus gebaut.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.razrushat",
+       "target": "разрушать",
+       "targetAccented": "разруша́ть",
+       "base": "zerstören",
+       "exampleTarget": "Война разрушает города.",
+       "exampleBase": "Krieg zerstört Städte.",
+       "pos": "verb"
+      },
+      {
+       "id": "verbs-advanced.uvelichivat",
+       "target": "увеличивать",
+       "targetAccented": "увели́чивать",
+       "base": "vergrößern",
+       "exampleTarget": "Фирма увеличивает производство.",
+       "exampleBase": "Die Firma steigert die Produktion.",
+       "pos": "verb"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adjectives-advanced",
+   "title": "Adjektive für Fortgeschrittene",
+   "icon": "🎨",
+   "description": "Eigenschaften genauer beschreiben",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "adjectives-advanced.1",
+     "title": "Bewerten",
+     "words": [
+      {
+       "id": "adjectives-advanced.glavnyy",
+       "target": "главный",
+       "targetAccented": "гла́вный",
+       "base": "Haupt-",
+       "exampleTarget": "Это главная улица города.",
+       "exampleBase": "Das ist die Hauptstraße der Stadt.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.vazhnyy",
+       "target": "важный",
+       "targetAccented": "ва́жный",
+       "base": "wichtig",
+       "exampleTarget": "У меня важная встреча.",
+       "exampleBase": "Ich habe ein wichtiges Treffen.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.nastoyashchiy",
+       "target": "настоящий",
+       "targetAccented": "настоя́щий",
+       "base": "echt",
+       "exampleTarget": "Это настоящий друг.",
+       "exampleBase": "Das ist ein echter Freund.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.izvestnyy",
+       "target": "известный",
+       "targetAccented": "изве́стный",
+       "base": "bekannt",
+       "exampleTarget": "Это известный ресторан.",
+       "exampleBase": "Das ist ein bekanntes Restaurant.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.sovremennyy",
+       "target": "современный",
+       "targetAccented": "совреме́нный",
+       "base": "modern",
+       "exampleTarget": "Это современное здание.",
+       "exampleBase": "Das ist ein modernes Gebäude.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.slozhnyy",
+       "target": "сложный",
+       "targetAccented": "сло́жный",
+       "base": "kompliziert",
+       "exampleTarget": "Это сложный вопрос.",
+       "exampleBase": "Das ist eine komplizierte Frage.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.prostoy",
+       "target": "простой",
+       "targetAccented": "просто́й",
+       "base": "einfach",
+       "exampleTarget": "Рецепт очень простой.",
+       "exampleBase": "Das Rezept ist sehr einfach.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.seryoznyy",
+       "target": "серьёзный",
+       "base": "ernst",
+       "exampleTarget": "У нас серьёзный разговор.",
+       "exampleBase": "Wir führen ein ernstes Gespräch.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.strannyy",
+       "target": "странный",
+       "targetAccented": "стра́нный",
+       "base": "seltsam",
+       "exampleTarget": "Какой странный человек!",
+       "exampleBase": "Was für ein seltsamer Mensch!",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.obychnyy",
+       "target": "обычный",
+       "targetAccented": "обы́чный",
+       "base": "gewöhnlich",
+       "exampleTarget": "Это был обычный день.",
+       "exampleBase": "Es war ein gewöhnlicher Tag.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.osobyy",
+       "target": "особый",
+       "targetAccented": "осо́бый",
+       "base": "speziell",
+       "exampleTarget": "У него особый талант.",
+       "exampleBase": "Er hat ein besonderes Talent.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.neobkhodimyy",
+       "target": "необходимый",
+       "targetAccented": "необходи́мый",
+       "base": "notwendig",
+       "exampleTarget": "Купи всё необходимое.",
+       "exampleBase": "Kauf alles Notwendige.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.vozmozhnyy",
+       "target": "возможный",
+       "targetAccented": "возмо́жный",
+       "base": "möglich",
+       "exampleTarget": "Это вполне возможный вариант.",
+       "exampleBase": "Das ist eine durchaus mögliche Variante.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.opasnyy",
+       "target": "опасный",
+       "targetAccented": "опа́сный",
+       "base": "gefährlich",
+       "exampleTarget": "Это опасный район.",
+       "exampleBase": "Das ist eine gefährliche Gegend.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.poleznyy",
+       "target": "полезный",
+       "targetAccented": "поле́зный",
+       "base": "nützlich",
+       "exampleTarget": "Это полезная информация.",
+       "exampleBase": "Das ist eine nützliche Information.",
+       "pos": "adj"
+      }
+     ]
+    },
+    {
+     "id": "adjectives-advanced.2",
+     "title": "Beschreiben",
+     "words": [
+      {
+       "id": "adjectives-advanced.ogromnyy",
+       "target": "огромный",
+       "targetAccented": "огро́мный",
+       "base": "riesig",
+       "exampleTarget": "Москва — огромный город.",
+       "exampleBase": "Moskau ist eine riesige Stadt.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.glubokiy",
+       "target": "глубокий",
+       "targetAccented": "глубо́кий",
+       "base": "tief",
+       "exampleTarget": "Это глубокое озеро.",
+       "exampleBase": "Das ist ein tiefer See.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.shirokiy",
+       "target": "широкий",
+       "targetAccented": "широ́кий",
+       "base": "breit",
+       "exampleTarget": "Это широкая река.",
+       "exampleBase": "Das ist ein breiter Fluss.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.uzkiy",
+       "target": "узкий",
+       "targetAccented": "у́зкий",
+       "base": "eng, schmal",
+       "exampleTarget": "Здесь узкие улицы.",
+       "exampleBase": "Hier sind die Straßen eng.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.tonkiy",
+       "target": "тонкий",
+       "targetAccented": "то́нкий",
+       "base": "dünn",
+       "exampleTarget": "Порежь хлеб тонкими кусками.",
+       "exampleBase": "Schneide das Brot in dünne Scheiben.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.tolstyy",
+       "target": "толстый",
+       "targetAccented": "то́лстый",
+       "base": "dick",
+       "exampleTarget": "Он читает толстую книгу.",
+       "exampleBase": "Er liest ein dickes Buch.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.krepkiy",
+       "target": "крепкий",
+       "targetAccented": "кре́пкий",
+       "base": "stark, fest",
+       "exampleTarget": "Я люблю крепкий чай.",
+       "exampleBase": "Ich mag starken Tee.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.gladkiy",
+       "target": "гладкий",
+       "targetAccented": "гла́дкий",
+       "base": "glatt",
+       "exampleTarget": "Поверхность стола гладкая.",
+       "exampleBase": "Die Tischoberfläche ist glatt.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.myagkiy",
+       "target": "мягкий",
+       "targetAccented": "мя́гкий",
+       "base": "weich",
+       "exampleTarget": "Какой мягкий диван!",
+       "exampleBase": "Was für ein weiches Sofa!",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.tvyordyy",
+       "target": "твёрдый",
+       "base": "hart",
+       "exampleTarget": "Это твёрдый сыр.",
+       "exampleBase": "Das ist ein Hartkäse.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.ostryy",
+       "target": "острый",
+       "targetAccented": "о́стрый",
+       "base": "scharf",
+       "exampleTarget": "Нож очень острый.",
+       "exampleBase": "Das Messer ist sehr scharf.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.pustoy",
+       "target": "пустой",
+       "targetAccented": "пусто́й",
+       "base": "leer",
+       "exampleTarget": "Холодильник пустой.",
+       "exampleBase": "Der Kühlschrank ist leer.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.polnyy",
+       "target": "полный",
+       "targetAccented": "по́лный",
+       "base": "voll",
+       "exampleTarget": "Автобус полный.",
+       "exampleBase": "Der Bus ist voll.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.tikhiy",
+       "target": "тихий",
+       "targetAccented": "ти́хий",
+       "base": "leise, ruhig",
+       "exampleTarget": "Мы живём на тихой улице.",
+       "exampleBase": "Wir wohnen in einer ruhigen Straße.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.gromkiy",
+       "target": "громкий",
+       "targetAccented": "гро́мкий",
+       "base": "laut",
+       "exampleTarget": "У него громкий голос.",
+       "exampleBase": "Er hat eine laute Stimme.",
+       "pos": "adj"
+      }
+     ]
+    },
+    {
+     "id": "adjectives-advanced.3",
+     "title": "Charakter",
+     "words": [
+      {
+       "id": "adjectives-advanced.mudryy",
+       "target": "мудрый",
+       "targetAccented": "му́дрый",
+       "base": "weise",
+       "exampleTarget": "Дедушка — мудрый человек.",
+       "exampleBase": "Großvater ist ein weiser Mensch.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.naivnyy",
+       "target": "наивный",
+       "targetAccented": "наи́вный",
+       "base": "naiv",
+       "exampleTarget": "Не будь таким наивным!",
+       "exampleBase": "Sei nicht so naiv!",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.shchedryy",
+       "target": "щедрый",
+       "targetAccented": "ще́дрый",
+       "base": "großzügig",
+       "exampleTarget": "Он очень щедрый человек.",
+       "exampleBase": "Er ist ein sehr großzügiger Mensch.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.strogiy",
+       "target": "строгий",
+       "targetAccented": "стро́гий",
+       "base": "streng",
+       "exampleTarget": "У нас строгий учитель.",
+       "exampleBase": "Wir haben einen strengen Lehrer.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.grubyy",
+       "target": "грубый",
+       "targetAccented": "гру́бый",
+       "base": "grob, unhöflich",
+       "exampleTarget": "Он был груб с официантом.",
+       "exampleBase": "Er war unhöflich zum Kellner.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.chestnyy",
+       "target": "честный",
+       "targetAccented": "че́стный",
+       "base": "ehrlich",
+       "exampleTarget": "Он честный человек.",
+       "exampleBase": "Er ist ein ehrlicher Mensch.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.smelyy",
+       "target": "смелый",
+       "targetAccented": "сме́лый",
+       "base": "mutig",
+       "exampleTarget": "Пожарные — смелые люди.",
+       "exampleBase": "Feuerwehrleute sind mutige Menschen.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.lenivyy",
+       "target": "ленивый",
+       "targetAccented": "лени́вый",
+       "base": "faul",
+       "exampleTarget": "Кот у нас ленивый.",
+       "exampleBase": "Unser Kater ist faul.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.nervnyy",
+       "target": "нервный",
+       "targetAccented": "не́рвный",
+       "base": "nervös",
+       "exampleTarget": "Перед экзаменом я всегда нервничаю.",
+       "exampleBase": "Vor Prüfungen bin ich immer nervös.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.upryamyy",
+       "target": "упрямый",
+       "targetAccented": "упря́мый",
+       "base": "stur",
+       "exampleTarget": "Мой брат очень упрямый.",
+       "exampleBase": "Mein Bruder ist sehr stur.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.trudolyubivyy",
+       "target": "трудолюбивый",
+       "targetAccented": "трудолюби́вый",
+       "base": "fleißig",
+       "exampleTarget": "Она трудолюбивая студентка.",
+       "exampleBase": "Sie ist eine fleißige Studentin.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.skromnyy",
+       "target": "скромный",
+       "targetAccented": "скро́мный",
+       "base": "bescheiden",
+       "exampleTarget": "Он очень скромный.",
+       "exampleBase": "Er ist sehr bescheiden.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.zhadnyy",
+       "target": "жадный",
+       "targetAccented": "жа́дный",
+       "base": "geizig",
+       "exampleTarget": "Не будь таким жадным!",
+       "exampleBase": "Sei nicht so geizig!",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.terpelivyy",
+       "target": "терпеливый",
+       "targetAccented": "терпели́вый",
+       "base": "geduldig",
+       "exampleTarget": "Учитель должен быть терпеливым.",
+       "exampleBase": "Ein Lehrer muss geduldig sein.",
+       "pos": "adj"
+      },
+      {
+       "id": "adjectives-advanced.lyubopytnyy",
+       "target": "любопытный",
+       "targetAccented": "любопы́тный",
+       "base": "neugierig",
+       "exampleTarget": "Дети очень любопытные.",
+       "exampleBase": "Kinder sind sehr neugierig.",
+       "pos": "adj"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connectors",
+   "title": "Satzverbinder",
+   "icon": "🔗",
+   "description": "Konjunktionen und Wendungen für längere Sätze",
+   "level": "advanced",
+   "lessons": [
+    {
+     "id": "connectors.1",
+     "title": "Begründen und Folgern",
+     "words": [
+      {
+       "id": "connectors.potomu-chto",
+       "target": "потому что",
+       "targetAccented": "потому́ что",
+       "base": "weil",
+       "exampleTarget": "Я не пришёл, потому что болел.",
+       "exampleBase": "Ich bin nicht gekommen, weil ich krank war.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.poetomu",
+       "target": "поэтому",
+       "targetAccented": "поэ́тому",
+       "base": "deshalb",
+       "exampleTarget": "Шёл дождь, поэтому мы остались дома.",
+       "exampleBase": "Es regnete, deshalb sind wir zu Hause geblieben.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.tak-kak",
+       "target": "так как",
+       "base": "da",
+       "exampleTarget": "Так как было поздно, мы взяли такси.",
+       "exampleBase": "Da es spät war, haben wir ein Taxi genommen.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.poskolku",
+       "target": "поскольку",
+       "targetAccented": "поско́льку",
+       "base": "da, insofern",
+       "exampleTarget": "Поскольку он болен, встреча отменяется.",
+       "exampleBase": "Da er krank ist, fällt das Treffen aus.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.blagodarya",
+       "target": "благодаря",
+       "targetAccented": "благодаря́",
+       "base": "dank",
+       "exampleTarget": "Благодаря тебе я сдал экзамен.",
+       "exampleBase": "Dank dir habe ich die Prüfung bestanden.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.iz-za",
+       "target": "из-за",
+       "base": "wegen",
+       "exampleTarget": "Из-за снега поезд опоздал.",
+       "exampleBase": "Wegen des Schnees hatte der Zug Verspätung.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.znachit",
+       "target": "значит",
+       "targetAccented": "зна́чит",
+       "base": "also, das heißt",
+       "exampleTarget": "Ты не ешь, значит, не голоден.",
+       "exampleBase": "Du isst nicht, also hast du keinen Hunger.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.itak",
+       "target": "итак",
+       "targetAccented": "ита́к",
+       "base": "nun also",
+       "exampleTarget": "Итак, начнём урок.",
+       "exampleBase": "Nun also, beginnen wir den Unterricht.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.v-itoge",
+       "target": "в итоге",
+       "targetAccented": "в ито́ге",
+       "base": "letztendlich",
+       "exampleTarget": "В итоге всё закончилось хорошо.",
+       "exampleBase": "Letztendlich ist alles gut ausgegangen.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.chtoby",
+       "target": "чтобы",
+       "targetAccented": "что́бы",
+       "base": "damit, um zu",
+       "exampleTarget": "Я учу русский, чтобы читать Толстого.",
+       "exampleBase": "Ich lerne Russisch, um Tolstoi zu lesen.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.esli",
+       "target": "если",
+       "targetAccented": "е́сли",
+       "base": "wenn, falls",
+       "exampleTarget": "Если будет хорошая погода, пойдём гулять.",
+       "exampleBase": "Wenn das Wetter gut ist, gehen wir spazieren.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.khotya",
+       "target": "хотя",
+       "targetAccented": "хотя́",
+       "base": "obwohl",
+       "exampleTarget": "Хотя было холодно, мы купались.",
+       "exampleBase": "Obwohl es kalt war, sind wir baden gegangen.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.nesmotrya-na",
+       "target": "несмотря на",
+       "targetAccented": "несмотря́ на",
+       "base": "trotz",
+       "exampleTarget": "Несмотря на дождь, мы гуляли.",
+       "exampleBase": "Trotz des Regens sind wir spazieren gegangen.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.odnako",
+       "target": "однако",
+       "targetAccented": "одна́ко",
+       "base": "jedoch",
+       "exampleTarget": "Однако он не согласился.",
+       "exampleBase": "Jedoch war er nicht einverstanden.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.zato",
+       "target": "зато",
+       "targetAccented": "зато́",
+       "base": "dafür",
+       "exampleTarget": "Квартира маленькая, зато дешёвая.",
+       "exampleBase": "Die Wohnung ist klein, dafür billig.",
+       "pos": "other"
+      }
+     ]
+    },
+    {
+     "id": "connectors.2",
+     "title": "Ordnen und Ergänzen",
+     "words": [
+      {
+       "id": "connectors.vo-pervykh",
+       "target": "во-первых",
+       "targetAccented": "во-пе́рвых",
+       "base": "erstens",
+       "exampleTarget": "Во-первых, у меня нет времени.",
+       "exampleBase": "Erstens habe ich keine Zeit.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.vo-vtorykh",
+       "target": "во-вторых",
+       "targetAccented": "во-вторы́х",
+       "base": "zweitens",
+       "exampleTarget": "Во-вторых, это дорого.",
+       "exampleBase": "Zweitens ist das teuer.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.krome-togo",
+       "target": "кроме того",
+       "targetAccented": "кро́ме того́",
+       "base": "außerdem",
+       "exampleTarget": "Кроме того, я устал.",
+       "exampleBase": "Außerdem bin ich müde.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.k-tomu-zhe",
+       "target": "к тому же",
+       "targetAccented": "к тому́ же",
+       "base": "zudem",
+       "exampleTarget": "К тому же он опоздал.",
+       "exampleBase": "Zudem kam er zu spät.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.to-est",
+       "target": "то есть",
+       "base": "das heißt",
+       "exampleTarget": "Я приеду в пятницу, то есть через три дня.",
+       "exampleBase": "Ich komme am Freitag, das heißt in drei Tagen.",
+       "pos": "noun"
+      },
+      {
+       "id": "connectors.naoborot",
+       "target": "наоборот",
+       "targetAccented": "наоборо́т",
+       "base": "im Gegenteil",
+       "exampleTarget": "Мне не скучно, наоборот, очень интересно.",
+       "exampleBase": "Mir ist nicht langweilig, im Gegenteil, es ist sehr interessant.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.vmesto",
+       "target": "вместо",
+       "targetAccented": "вме́сто",
+       "base": "statt",
+       "exampleTarget": "Вместо чая я выпил кофе.",
+       "exampleBase": "Statt Tee habe ich Kaffee getrunken.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.krome",
+       "target": "кроме",
+       "targetAccented": "кро́ме",
+       "base": "außer",
+       "exampleTarget": "Все пришли, кроме Ивана.",
+       "exampleBase": "Alle sind gekommen, außer Iwan.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.libo",
+       "target": "либо",
+       "targetAccented": "ли́бо",
+       "base": "entweder … oder",
+       "exampleTarget": "Либо ты идёшь, либо остаёшься.",
+       "exampleBase": "Entweder du gehst, oder du bleibst.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.ni-ni",
+       "target": "ни … ни",
+       "base": "weder … noch",
+       "exampleTarget": "У меня нет ни времени, ни денег.",
+       "exampleBase": "Ich habe weder Zeit noch Geld.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.ne-tolko-no-i",
+       "target": "не только … но и",
+       "targetAccented": "не то́лько … но и",
+       "base": "nicht nur … sondern auch",
+       "exampleTarget": "Он говорит не только по-русски, но и по-немецки.",
+       "exampleBase": "Er spricht nicht nur Russisch, sondern auch Deutsch.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.po-moemu",
+       "target": "по-моему",
+       "targetAccented": "по-мо́ему",
+       "base": "meiner Meinung nach",
+       "exampleTarget": "По-моему, это отличный фильм.",
+       "exampleBase": "Meiner Meinung nach ist das ein toller Film.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.kstati",
+       "target": "кстати",
+       "targetAccented": "кста́ти",
+       "base": "übrigens",
+       "exampleTarget": "Кстати, ты видел Машу?",
+       "exampleBase": "Übrigens, hast du Mascha gesehen?",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.vo-vsyakom-sluchae",
+       "target": "во всяком случае",
+       "targetAccented": "во вся́ком слу́чае",
+       "base": "jedenfalls",
+       "exampleTarget": "Во всяком случае, я попробую.",
+       "exampleBase": "Jedenfalls werde ich es versuchen.",
+       "pos": "other"
+      },
+      {
+       "id": "connectors.v-obshchem",
+       "target": "в общем",
+       "targetAccented": "в о́бщем",
+       "base": "im Großen und Ganzen",
+       "exampleTarget": "В общем, поездка была хорошая.",
+       "exampleBase": "Im Großen und Ganzen war die Reise gut.",
+       "pos": "other"
       }
      ]
     }

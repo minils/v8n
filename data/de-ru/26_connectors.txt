@@ -1,0 +1,39 @@
+@course connectors
+@level advanced
+@title Satzverbinder
+@icon 🔗
+@description Konjunktionen und Wendungen für längere Sätze
+
+## Begründen und Folgern
+потому что | weil | Я не пришёл, потому что болел. | Ich bin nicht gekommen, weil ich krank war.
+поэтому | deshalb | Шёл дождь, поэтому мы остались дома. | Es regnete, deshalb sind wir zu Hause geblieben.
+так как | da | Так как было поздно, мы взяли такси. | Da es spät war, haben wir ein Taxi genommen.
+поскольку | da, insofern | Поскольку он болен, встреча отменяется. | Da er krank ist, fällt das Treffen aus.
+благодаря | dank | Благодаря тебе я сдал экзамен. | Dank dir habe ich die Prüfung bestanden.
+из-за | wegen | Из-за снега поезд опоздал. | Wegen des Schnees hatte der Zug Verspätung.
+зна'чит | also, das heißt | Ты не ешь, значит, не голоден. | Du isst nicht, also hast du keinen Hunger.
+итак | nun also | Итак, начнём урок. | Nun also, beginnen wir den Unterricht.
+в ито'ге | letztendlich | В итоге всё закончилось хорошо. | Letztendlich ist alles gut ausgegangen.
+чтобы | damit, um zu | Я учу русский, чтобы читать Толстого. | Ich lerne Russisch, um Tolstoi zu lesen.
+если | wenn, falls | Если будет хорошая погода, пойдём гулять. | Wenn das Wetter gut ist, gehen wir spazieren.
+хотя | obwohl | Хотя было холодно, мы купались. | Obwohl es kalt war, sind wir baden gegangen.
+несмотря на | trotz | Несмотря на дождь, мы гуляли. | Trotz des Regens sind wir spazieren gegangen.
+однако | jedoch | Однако он не согласился. | Jedoch war er nicht einverstanden.
+зато | dafür | Квартира маленькая, зато дешёвая. | Die Wohnung ist klein, dafür billig.
+
+## Ordnen und Ergänzen
+во-первых | erstens | Во-первых, у меня нет времени. | Erstens habe ich keine Zeit.
+во-вторых | zweitens | Во-вторых, это дорого. | Zweitens ist das teuer.
+кро'ме того' | außerdem | Кроме того, я устал. | Außerdem bin ich müde.
+к тому' же | zudem | К тому же он опоздал. | Zudem kam er zu spät.
+то есть | das heißt | Я приеду в пятницу, то есть через три дня. | Ich komme am Freitag, das heißt in drei Tagen.
+наоборот | im Gegenteil | Мне не скучно, наоборот, очень интересно. | Mir ist nicht langweilig, im Gegenteil, es ist sehr interessant.
+вместо | statt | Вместо чая я выпил кофе. | Statt Tee habe ich Kaffee getrunken.
+кроме | außer | Все пришли, кроме Ивана. | Alle sind gekommen, außer Iwan.
+либо | entweder … oder | Либо ты идёшь, либо остаёшься. | Entweder du gehst, oder du bleibst.
+ни … ни | weder … noch | У меня нет ни времени, ни денег. | Ich habe weder Zeit noch Geld.
+не только … но и | nicht nur … sondern auch | Он говорит не только по-русски, но и по-немецки. | Er spricht nicht nur Russisch, sondern auch Deutsch.
+по-моему | meiner Meinung nach | По-моему, это отличный фильм. | Meiner Meinung nach ist das ein toller Film.
+кстати | übrigens | Кстати, ты видел Машу? | Übrigens, hast du Mascha gesehen?
+во вся'ком слу'чае | jedenfalls | Во всяком случае, я попробую. | Jedenfalls werde ich es versuchen.
+в о'бщем | im Großen und Ganzen | В общем, поездка была хорошая. | Im Großen und Ganzen war die Reise gut.

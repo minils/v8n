@@ -1,0 +1,39 @@
+@course science
+@level advanced
+@title Wissenschaft und Bildung
+@icon 🔬
+@description Studium, Forschung und Technik
+
+## Studium und Forschung
+наука | die Wissenschaft | Он посвятил жизнь науке. | Er hat sein Leben der Wissenschaft gewidmet.
+учёный | der Wissenschaftler | Учёные открыли новую звезду. | Wissenschaftler haben einen neuen Stern entdeckt.
+исследование | die Forschung | Исследование продолжалось три года. | Die Forschung dauerte drei Jahre.
+открытие | die Entdeckung | Это важное открытие для медицины. | Das ist eine wichtige Entdeckung für die Medizin.
+теория | die Theorie | Теория пока не доказана. | Die Theorie ist noch nicht bewiesen.
+эксперимент | das Experiment | Мы провели эксперимент в лаборатории. | Wir haben ein Experiment im Labor durchgeführt.
+факт | die Tatsache | Это известный факт. | Das ist eine bekannte Tatsache.
+доказательство | der Beweis | У полиции нет доказательств. | Die Polizei hat keine Beweise.
+предмет | das Schulfach | Мой любимый предмет — математика. | Mein Lieblingsfach ist Mathematik.
+факультет | die Fakultät | Она учится на филологическом факультете. | Sie studiert an der philologischen Fakultät.
+лекция | die Vorlesung | Лекция начинается в девять. | Die Vorlesung beginnt um neun.
+экзамен | die Prüfung | Я сдал экзамен на отлично. | Ich habe die Prüfung mit Bestnote bestanden.
+оценка | die Note | Какую оценку ты получил? | Welche Note hast du bekommen?
+знать наизусть | auswendig können | Я знаю это стихотворение наизусть. | Ich kann dieses Gedicht auswendig.
+изучать | studieren, erforschen | Он изучает историю Древнего Рима. | Er erforscht die Geschichte des alten Roms.
+
+## Technik
+техника | die Technik | Современная техника облегчает жизнь. | Moderne Technik erleichtert das Leben.
+технология | die Technologie | Новые технологии меняют мир. | Neue Technologien verändern die Welt.
+устройство | das Gerät | Это устройство работает от батареек. | Dieses Gerät läuft mit Batterien.
+система | das System | Система работает без ошибок. | Das System läuft fehlerfrei.
+программа | das Programm | Установи эту программу. | Installiere dieses Programm.
+сеть | das Netz | В горах нет сети. | In den Bergen gibt es kein Netz.
+сайт | die Webseite | Информация есть на нашем сайте. | Die Informationen stehen auf unserer Webseite.
+данные | die Daten | Все данные сохранены. | Alle Daten sind gespeichert.
+экран | der Bildschirm | У телефона большой экран. | Das Handy hat einen großen Bildschirm.
+энергия | die Energie | Солнечная энергия дешевле нефти. | Sonnenenergie ist billiger als Öl.
+изобретение | die Erfindung | Колесо — великое изобретение. | Das Rad ist eine großartige Erfindung.
+скорость | die Geschwindigkeit | Поезд едет с большой скоростью. | Der Zug fährt mit hoher Geschwindigkeit.
+способ | die Methode, die Art | Это самый простой способ. | Das ist die einfachste Methode.
+скачать | herunterladen | Скачай приложение на телефон. | Lade die App aufs Handy herunter.
+сохранить | speichern | Не забудь сохранить файл. | Vergiss nicht, die Datei zu speichern.

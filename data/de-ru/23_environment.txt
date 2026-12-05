@@ -1,0 +1,39 @@
+@course environment
+@level advanced
+@title Umwelt und Klima
+@icon 🌍
+@description Umwelt, Klima und Naturereignisse
+
+## Umwelt
+природа | die Natur | Мы должны беречь природу. | Wir müssen die Natur schützen.
+окружа'ющая среда' | die Umwelt | Заводы загрязняют окружающую среду. | Fabriken verschmutzen die Umwelt.
+климат | das Klima | Климат на юге мягкий. | Das Klima im Süden ist mild.
+загрязнение | die Verschmutzung | Загрязнение воздуха — большая проблема. | Luftverschmutzung ist ein großes Problem.
+мусор | der Müll | Не бросай мусор на землю! | Wirf keinen Müll auf den Boden!
+отходы | die Abfälle | Отходы нужно сортировать. | Abfälle muss man trennen.
+пластик | das Plastik | В океане много пластика. | Im Ozean gibt es viel Plastik.
+нефть | das Erdöl | Россия продаёт нефть и газ. | Russland verkauft Erdöl und Gas.
+газ | das Gas | Цены на газ выросли. | Die Gaspreise sind gestiegen.
+ресу'рсы | die Ressourcen | Природные ресурсы ограничены. | Natürliche Ressourcen sind begrenzt.
+переработка | das Recycling | Переработка мусора помогает природе. | Das Recycling von Müll hilft der Natur.
+защита | der Schutz | Защита животных очень важна. | Tierschutz ist sehr wichtig.
+беречь | schonen, schützen | Берегите воду! | Spart Wasser!
+выбрасывать | wegwerfen | Не выбрасывай старые вещи. | Wirf alte Sachen nicht weg.
+загрязнять | verschmutzen | Машины загрязняют воздух. | Autos verschmutzen die Luft.
+
+## Wetter und Naturereignisse
+прогно'з пого'ды | die Wettervorhersage | Прогноз погоды обещает дождь. | Die Wettervorhersage sagt Regen voraus.
+влажность | die Feuchtigkeit | Сегодня высокая влажность воздуха. | Heute ist die Luftfeuchtigkeit hoch.
+жара | die Hitze | Летом в городе страшная жара. | Im Sommer herrscht in der Stadt eine schreckliche Hitze.
+мороз | der Frost | На улице сильный мороз. | Draußen herrscht starker Frost.
+молния | der Blitz | В дерево ударила молния. | Der Blitz hat in einen Baum eingeschlagen.
+буря | der Sturm | Буря сломала много деревьев. | Der Sturm hat viele Bäume umgeknickt.
+туман | der Nebel | Утром был густой туман. | Am Morgen war dichter Nebel.
+наводнение | die Überschwemmung | После дождей началось наводнение. | Nach dem Regen begann eine Überschwemmung.
+землетрясение | das Erdbeben | Землетрясение разрушило город. | Das Erdbeben hat die Stadt zerstört.
+пожар | der Brand | В лесу начался пожар. | Im Wald ist ein Brand ausgebrochen.
+засуха | die Dürre | Засуха уничтожила урожай. | Die Dürre hat die Ernte vernichtet.
+урожай | die Ernte | В этом году хороший урожай. | Dieses Jahr gibt es eine gute Ernte.
+поверхность | die Oberfläche | Две трети поверхности Земли — вода. | Zwei Drittel der Erdoberfläche sind Wasser.
+планета | der Planet | Мы должны беречь нашу планету. | Wir müssen unseren Planeten schützen.
+воздух | die Luft | В деревне чистый воздух. | Auf dem Land ist die Luft sauber.

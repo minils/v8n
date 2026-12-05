@@ -17,6 +17,8 @@ data class CourseSet(
     val baseLanguageName: String,
     val targetLanguageName: String,
     val attribution: String = "",
+    /** Difficulty levels, easiest first. Older datasets have none. */
+    val levels: List<Level> = emptyList(),
     val courses: List<Course>,
 ) {
     /** All lessons of all courses, in display order. */
@@ -31,7 +33,24 @@ data class CourseSet(
 
     fun courseOfLesson(lessonId: String): Course? =
         courses.firstOrNull { c -> c.lessons.any { it.id == lessonId } }
+
+    /**
+     * Courses grouped by level in level order. Courses with an unknown or missing level
+     * end up in a group whose level is null.
+     */
+    fun coursesByLevel(): List<Pair<Level?, List<Course>>> {
+        val known = levels.map { level -> level to courses.filter { it.level == level.id } }
+        val ids = levels.map { it.id }.toSet()
+        val rest = courses.filter { it.level !in ids }
+        return (known + listOf(null to rest)).filter { it.second.isNotEmpty() }
+    }
 }
+
+@Serializable
+data class Level(
+    val id: String,
+    val title: String,
+)
 
 @Serializable
 data class Course(
@@ -39,6 +58,8 @@ data class Course(
     val title: String,
     val icon: String,
     val description: String = "",
+    /** Id of the course's [Level]. */
+    val level: String = "",
     val lessons: List<Lesson>,
 )
 

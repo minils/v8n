@@ -47,6 +47,27 @@ class DatasetTest {
     }
 
     @Test
+    fun everyCourseBelongsToADeclaredLevel() {
+        for (set in allSets()) {
+            assertTrue("no levels declared", set.levels.isNotEmpty())
+            val ids = set.levels.map { it.id }.toSet()
+            for (course in set.courses) assertTrue(course.id, course.level in ids)
+            val grouped = set.coursesByLevel()
+            assertEquals(set.levels.map { it.id }, grouped.map { it.first?.id })
+            assertEquals(set.courses.size, grouped.sumOf { it.second.size })
+        }
+    }
+
+    @Test
+    fun targetWordsAreUniqueAcrossLevels() {
+        for (set in allSets()) {
+            val targets = set.allWords.map { it.target.lowercase() }
+            val dupes = targets.groupingBy { it }.eachCount().filterValues { it > 1 }.keys
+            assertTrue("duplicates: $dupes", dupes.isEmpty())
+        }
+    }
+
+    @Test
     fun accentedSpellingMatchesPlainSpelling() {
         for (set in allSets()) {
             for (w in set.allWords) {
