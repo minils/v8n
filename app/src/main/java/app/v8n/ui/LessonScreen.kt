@@ -64,11 +64,12 @@ import app.v8n.lesson.Phase
 import app.v8n.lesson.QuizSession
 import app.v8n.lesson.QuizState
 import app.v8n.lesson.Segment
+import app.v8n.tts.VoiceStatus
 
 @Composable
 fun LessonScreen(
     session: LessonSession,
-    voiceAvailable: Boolean?,
+    voiceStatus: VoiceStatus?,
     targetLanguageName: String,
     mistakeCount: Int,
     hasNextLesson: Boolean,
@@ -96,8 +97,8 @@ fun LessonScreen(
                     Tab(selected = selected == 2, enabled = phase == Phase.RESULT, onClick = {}, text = { Text(stringResource(R.string.phase_result)) })
                 }
             }
-            if (voiceAvailable == false) {
-                VoiceMissingCard(targetLanguageName, onRecheckVoice, Modifier.padding(16.dp))
+            if (voiceStatus != null && !voiceStatus.targetAvailable) {
+                VoiceMissingCard(targetLanguageName, voiceStatus.engine?.label, onRecheckVoice, null, Modifier.padding(16.dp))
             }
             when (phase) {
                 Phase.LISTEN -> session.player?.let { ListenContent(it, onStartQuiz = session::startQuiz) }

@@ -50,7 +50,13 @@ fun BackTopBar(
 
 /** Warning shown when the device has no text-to-speech voice for the target language. */
 @Composable
-fun VoiceMissingCard(languageName: String, onRecheck: () -> Unit, modifier: Modifier = Modifier) {
+fun VoiceMissingCard(
+    languageName: String,
+    engineLabel: String?,
+    onRecheck: () -> Unit,
+    onOpenSettings: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -68,8 +74,15 @@ fun VoiceMissingCard(languageName: String, onRecheck: () -> Unit, modifier: Modi
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }
-            Text(stringResource(R.string.voice_missing_text), style = MaterialTheme.typography.bodyMedium)
-            Row {
+            Text(
+                if (engineLabel != null) stringResource(R.string.voice_missing_engine, engineLabel)
+                else stringResource(R.string.voice_missing_text),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            androidx.compose.foundation.layout.FlowRow {
+                if (onOpenSettings != null) {
+                    TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.settings)) }
+                }
                 TextButton(onClick = { openTtsInstall(context) }) { Text(stringResource(R.string.voice_install)) }
                 TextButton(onClick = onRecheck) { Text(stringResource(R.string.voice_recheck)) }
             }

@@ -16,6 +16,8 @@ data class Settings(
     val autoSpeakExample: Boolean = true,
     /** Selected language pair, e.g. "de-ru". */
     val pair: String = "de-ru",
+    /** Package of the text-to-speech engine; empty = choose automatically. */
+    val ttsEngine: String = "",
 )
 
 class SettingsStore(context: Context) {
@@ -32,6 +34,7 @@ class SettingsStore(context: Context) {
             .putBoolean(KEY_AUTO_QUESTION, new.autoSpeakQuestion)
             .putBoolean(KEY_AUTO_EXAMPLE, new.autoSpeakExample)
             .putString(KEY_PAIR, new.pair)
+            .putString(KEY_ENGINE, new.ttsEngine)
             .apply()
     }
 
@@ -43,6 +46,7 @@ class SettingsStore(context: Context) {
             autoSpeakQuestion = prefs.getBoolean(KEY_AUTO_QUESTION, d.autoSpeakQuestion),
             autoSpeakExample = prefs.getBoolean(KEY_AUTO_EXAMPLE, d.autoSpeakExample),
             pair = prefs.getString(KEY_PAIR, d.pair) ?: d.pair,
+            ttsEngine = prefs.getString(KEY_ENGINE, d.ttsEngine) ?: d.ttsEngine,
         )
     }
 
@@ -52,5 +56,6 @@ class SettingsStore(context: Context) {
         const val KEY_AUTO_QUESTION = "auto_speak_question"
         const val KEY_AUTO_EXAMPLE = "auto_speak_example"
         const val KEY_PAIR = "pair"
+        const val KEY_ENGINE = "tts_engine"
     }
 }

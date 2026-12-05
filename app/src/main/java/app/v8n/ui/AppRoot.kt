@@ -18,7 +18,7 @@ fun AppRoot(vm: AppViewModel) {
     val progress by vm.progress.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val session by vm.session.collectAsStateWithLifecycle()
-    val voiceAvailable by vm.targetVoiceAvailable.collectAsStateWithLifecycle()
+    val voiceStatus by vm.voiceStatus.collectAsStateWithLifecycle()
 
     BackHandler(enabled = stack.size > 1) { vm.back() }
 
@@ -31,7 +31,7 @@ fun AppRoot(vm: AppViewModel) {
             Screen.Home -> HomeScreen(
                 courseSet = courseSet,
                 progress = progress,
-                voiceAvailable = voiceAvailable,
+                voiceStatus = voiceStatus,
                 onRecheckVoice = vm::checkVoices,
                 onOpenCourse = { vm.open(Screen.Course(it)) },
                 onOpenReview = vm::openReview,
@@ -52,7 +52,7 @@ fun AppRoot(vm: AppViewModel) {
                     val nextLesson = lessonId?.let { vm.nextLessonId(it) }
                     LessonScreen(
                         session = current,
-                        voiceAvailable = voiceAvailable,
+                        voiceStatus = voiceStatus,
                         targetLanguageName = courseSet.targetLanguageName,
                         mistakeCount = progress.mistakes.size,
                         hasNextLesson = nextLesson != null,
@@ -69,6 +69,7 @@ fun AppRoot(vm: AppViewModel) {
                 settings = settings,
                 courseSet = courseSet,
                 availablePairs = vm.availablePairs,
+                voiceStatus = voiceStatus,
                 onUpdate = vm::updateSettings,
                 onTestVoice = vm::previewSpeech,
                 onResetProgress = vm::resetProgress,

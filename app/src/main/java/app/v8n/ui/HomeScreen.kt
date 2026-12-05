@@ -41,13 +41,14 @@ import app.v8n.R
 import app.v8n.data.Course
 import app.v8n.data.CourseSet
 import app.v8n.data.Progress
+import app.v8n.tts.VoiceStatus
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     courseSet: CourseSet,
     progress: Progress,
-    voiceAvailable: Boolean?,
+    voiceStatus: VoiceStatus?,
     onRecheckVoice: () -> Unit,
     onOpenCourse: (String) -> Unit,
     onOpenReview: () -> Unit,
@@ -79,8 +80,10 @@ fun HomeScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (voiceAvailable == false) {
-                item { VoiceMissingCard(courseSet.targetLanguageName, onRecheckVoice) }
+            if (voiceStatus != null && !voiceStatus.targetAvailable) {
+                item {
+                    VoiceMissingCard(courseSet.targetLanguageName, voiceStatus.engine?.label, onRecheckVoice, onOpenSettings)
+                }
             }
             item { ReviewCard(progress.mistakes.size, onOpenReview) }
             item {

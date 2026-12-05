@@ -36,6 +36,7 @@ import app.v8n.BuildConfig
 import app.v8n.R
 import app.v8n.data.CourseSet
 import app.v8n.data.Settings
+import app.v8n.tts.VoiceStatus
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -44,6 +45,7 @@ fun SettingsScreen(
     settings: Settings,
     courseSet: CourseSet,
     availablePairs: List<String>,
+    voiceStatus: VoiceStatus?,
     onUpdate: ((Settings) -> Settings) -> Unit,
     onTestVoice: () -> Unit,
     onResetProgress: () -> Unit,
@@ -83,6 +85,31 @@ fun SettingsScreen(
             }
             SwitchRow(stringResource(R.string.settings_auto_example), settings.autoSpeakExample) { checked ->
                 onUpdate { it.copy(autoSpeakExample = checked) }
+            }
+
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            SectionTitle(stringResource(R.string.settings_engine))
+            Text(
+                when {
+                    voiceStatus?.engine == null -> stringResource(R.string.settings_engine_none)
+                    voiceStatus.targetAvailable ->
+                        stringResource(R.string.settings_engine_ok, voiceStatus.engine.label, courseSet.targetLanguageName)
+                    else -> stringResource(R.string.settings_engine_missing, voiceStatus.engine.label, courseSet.targetLanguageName)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (voiceStatus?.targetAvailable == false) MaterialTheme.colorScheme.error
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val engineOptions = listOf("" to stringResource(R.string.settings_engine_auto)) +
+                voiceStatus?.engines.orEmpty().map { it.packageName to it.label }
+            engineOptions.forEach { (pkg, label) ->
+                Row(
+                    Modifier.fillMaxWidth().clickable { onUpdate { it.copy(ttsEngine = pkg) } },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = settings.ttsEngine == pkg, onClick = { onUpdate { it.copy(ttsEngine = pkg) } })
+                    Text(label)
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = onTestVoice) { Text(stringResource(R.string.settings_test_voice)) }

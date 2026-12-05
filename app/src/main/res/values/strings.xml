@@ -21,6 +21,7 @@
     <string name="voice_missing_text">Install the voice data in your text-to-speech settings so the lessons can be read aloud.</string>
     <string name="voice_install">Install voice</string>
     <string name="voice_recheck">Check again</string>
+    <string name="voice_missing_engine">The speech engine “%1$s” has no voice for this language. Choose another engine in the settings or install the voice.</string>
 
     <!-- Course -->
     <string name="lesson_number">Lesson %d</string>
@@ -75,6 +76,11 @@
     <string name="settings_auto_example">Read the example sentence after answering</string>
     <string name="settings_test_voice">Test voice</string>
     <string name="settings_tts_system">Text-to-speech settings</string>
+    <string name="settings_engine">Speech engine</string>
+    <string name="settings_engine_auto">Automatic (recommended)</string>
+    <string name="settings_engine_ok">In use: %1$s · voice for %2$s available</string>
+    <string name="settings_engine_missing">In use: %1$s · no voice for %2$s</string>
+    <string name="settings_engine_none">No speech engine found</string>
     <string name="settings_language">Language course</string>
     <string name="settings_progress">Progress</string>
     <string name="settings_reset">Reset progress</string>

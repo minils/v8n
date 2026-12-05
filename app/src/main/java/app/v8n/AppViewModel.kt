@@ -12,6 +12,7 @@ import app.v8n.data.SettingsStore
 import app.v8n.data.Word
 import app.v8n.lesson.LessonSession
 import app.v8n.tts.Speaker
+import app.v8n.tts.VoiceStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -53,9 +54,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val _session = MutableStateFlow<LessonSession?>(null)
     val session: StateFlow<LessonSession?> = _session.asStateFlow()
 
-    /** Null while unknown, false if the device has no voice for the target language. */
-    private val _targetVoiceAvailable = MutableStateFlow<Boolean?>(null)
-    val targetVoiceAvailable: StateFlow<Boolean?> = _targetVoiceAvailable.asStateFlow()
+    /** Chosen text-to-speech engine and whether it can speak the target language; null while unknown. */
+    val voiceStatus: StateFlow<VoiceStatus?> = speaker.status
+
+    private var voiceJob: Job? = null
 
     val targetLocale: Locale get() = Locale.forLanguageTag(courseSet.value.targetLanguage)
     val baseLocale: Locale get() = Locale.forLanguageTag(courseSet.value.baseLanguage)
@@ -77,9 +79,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** (Re)selects the speech engine; call after voices or engines may have changed. */
     fun checkVoices() {
-        viewModelScope.launch {
-            _targetVoiceAvailable.value = speaker.isLanguageAvailable(targetLocale)
+        if (voiceJob?.isActive == true) return
+        voiceJob = viewModelScope.launch {
+            val status = speaker.prepare(targetLocale, settings.value.ttsEngine)
+            if (!status.targetAvailable) {
+                // Some engines report their voices only a moment after start-up.
+                kotlinx.coroutines.delay(VOICE_RECHECK_DELAY_MS)
+                speaker.prepare(targetLocale, settings.value.ttsEngine)
+            }
         }
     }
 
@@ -186,7 +195,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updateSettings(transform: (Settings) -> Settings) {
         val oldPair = settings.value.pair
+        val oldEngine = settings.value.ttsEngine
         settingsStore.update(transform)
+        if (settings.value.ttsEngine != oldEngine) {
+            voiceJob?.cancel()
+            checkVoices()
+        }
         val newPair = settings.value.pair
         if (newPair != oldPair && newPair in availablePairs) {
             _courseSet.value = loadPair(newPair)
@@ -214,5 +228,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         const val REVIEW_SIZE = 10
+        const val VOICE_RECHECK_DELAY_MS = 1500L
     }
 }

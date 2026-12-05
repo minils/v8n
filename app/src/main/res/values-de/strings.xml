@@ -19,6 +19,7 @@
     <string name="voice_missing_text">Installiere die Sprachdaten in den Einstellungen der Sprachausgabe, damit die Lektionen vorgelesen werden können.</string>
     <string name="voice_install">Stimme installieren</string>
     <string name="voice_recheck">Erneut prüfen</string>
+    <string name="voice_missing_engine">Die Sprachausgabe „%1$s“ hat keine Stimme für diese Sprache. Wähle in den Einstellungen eine andere Sprachausgabe oder installiere die Stimme.</string>
 
     <!-- Course -->
     <string name="lesson_number">Lektion %d</string>
@@ -73,6 +74,11 @@
     <string name="settings_auto_example">Beispielsatz nach der Antwort vorlesen</string>
     <string name="settings_test_voice">Stimme testen</string>
     <string name="settings_tts_system">Einstellungen der Sprachausgabe</string>
+    <string name="settings_engine">Sprachausgabe-Engine</string>
+    <string name="settings_engine_auto">Automatisch (empfohlen)</string>
+    <string name="settings_engine_ok">Verwendet: %1$s · Stimme für %2$s vorhanden</string>
+    <string name="settings_engine_missing">Verwendet: %1$s · keine Stimme für %2$s</string>
+    <string name="settings_engine_none">Keine Sprachausgabe gefunden</string>
     <string name="settings_language">Sprachkurs</string>
     <string name="settings_progress">Fortschritt</string>
     <string name="settings_reset">Fortschritt zurücksetzen</string>
