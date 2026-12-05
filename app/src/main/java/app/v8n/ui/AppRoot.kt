@@ -5,8 +5,15 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.v8n.AppViewModel
 import app.v8n.Screen
@@ -19,11 +26,45 @@ fun AppRoot(vm: AppViewModel) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val session by vm.session.collectAsStateWithLifecycle()
     val voiceStatus by vm.voiceStatus.collectAsStateWithLifecycle()
+    val nowPlaying by vm.nowPlaying.collectAsStateWithLifecycle()
 
     BackHandler(enabled = stack.size > 1) { vm.back() }
 
+    // Lesson screens have their own player controls; elsewhere a mini player shows background audio.
+    val top = stack.last()
+    val miniPlayer = nowPlaying.takeIf { top !is Screen.Lesson && top !is Screen.Review }
+
+    Column(Modifier.fillMaxSize()) {
+        Box(
+            Modifier
+                .weight(1f)
+                .then(if (miniPlayer != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier),
+        ) {
+            Screens(vm, stack.last(), courseSet, progress, settings, session, voiceStatus)
+        }
+        if (miniPlayer != null) {
+            NowPlayingBar(
+                player = miniPlayer,
+                onOpen = vm::showPlaying,
+                onTogglePlay = vm::toggleNowPlaying,
+                onClose = vm::stopNowPlaying,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Screens(
+    vm: AppViewModel,
+    current: Screen,
+    courseSet: app.v8n.data.CourseSet,
+    progress: app.v8n.data.Progress,
+    settings: app.v8n.data.Settings,
+    session: app.v8n.lesson.LessonSession?,
+    voiceStatus: app.v8n.tts.VoiceStatus?,
+) {
     AnimatedContent(
-        targetState = stack.last(),
+        targetState = current,
         transitionSpec = { fadeIn() togetherWith fadeOut() },
         label = "screen",
     ) { screen ->

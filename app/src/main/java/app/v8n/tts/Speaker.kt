@@ -1,6 +1,7 @@
 package app.v8n.tts
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
@@ -146,6 +147,13 @@ class Speaker(context: Context) {
             return null
         }
         instance.setOnUtteranceProgressListener(listener)
+        // Lessons are media playback: route them like music (car, Bluetooth, media volume).
+        instance.setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build(),
+        )
         return instance
     }
 

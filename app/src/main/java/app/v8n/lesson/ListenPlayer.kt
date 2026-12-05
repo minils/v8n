@@ -2,6 +2,7 @@ package app.v8n.lesson
 
 import app.v8n.data.Settings
 import app.v8n.data.Word
+import app.v8n.playback.Playlist
 import app.v8n.tts.Speaker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -29,15 +30,21 @@ data class ListenState(
 /**
  * Plays the audio part of a lesson with text-to-speech: for every word the target word,
  * its translation, the target example sentence and its translation.
+ *
+ * [onPlay] is called whenever playback starts, [onFinished] after the last word.
  */
 class ListenPlayer(
-    val words: List<Word>,
+    val playlist: Playlist,
     private val scope: CoroutineScope,
     private val speaker: Speaker,
     private val targetLocale: Locale,
     private val baseLocale: Locale,
     private val settings: () -> Settings,
+    private val onPlay: (ListenPlayer) -> Unit = {},
+    private val onFinished: (ListenPlayer) -> Unit = {},
 ) {
+    val words: List<Word> get() = playlist.words
+
     private val _state = MutableStateFlow(ListenState())
     val state: StateFlow<ListenState> = _state.asStateFlow()
 
@@ -50,6 +57,7 @@ class ListenPlayer(
 
     fun play() {
         if (job?.isActive == true) return
+        onPlay(this)
         val startIndex = if (_state.value.atEnd) 0 else _state.value.index
         val gen = ++generation
         job = scope.launch {
@@ -62,6 +70,7 @@ class ListenPlayer(
                     i++
                 }
                 _state.update { it.copy(finished = true, atEnd = true, index = words.lastIndex) }
+                onFinished(this@ListenPlayer)
             } finally {
                 // A cancelled run must not overwrite the state of a newer run.
                 if (gen == generation) _state.update { it.copy(playing = false, segment = null) }

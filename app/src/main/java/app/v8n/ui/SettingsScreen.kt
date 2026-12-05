@@ -86,6 +86,9 @@ fun SettingsScreen(
             SwitchRow(stringResource(R.string.settings_auto_example), settings.autoSpeakExample) { checked ->
                 onUpdate { it.copy(autoSpeakExample = checked) }
             }
+            SwitchRow(stringResource(R.string.settings_continue_playback), settings.continuePlayback) { checked ->
+                onUpdate { it.copy(continuePlayback = checked) }
+            }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             SectionTitle(stringResource(R.string.settings_engine))

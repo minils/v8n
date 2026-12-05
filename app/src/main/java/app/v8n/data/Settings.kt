@@ -18,6 +18,8 @@ data class Settings(
     val pair: String = "de-ru",
     /** Package of the text-to-speech engine; empty = choose automatically. */
     val ttsEngine: String = "",
+    /** In the background (notification, Android Auto) continue with the next lesson at the end. */
+    val continuePlayback: Boolean = true,
 )
 
 class SettingsStore(context: Context) {
@@ -35,6 +37,7 @@ class SettingsStore(context: Context) {
             .putBoolean(KEY_AUTO_EXAMPLE, new.autoSpeakExample)
             .putString(KEY_PAIR, new.pair)
             .putString(KEY_ENGINE, new.ttsEngine)
+            .putBoolean(KEY_CONTINUE, new.continuePlayback)
             .apply()
     }
 
@@ -47,6 +50,7 @@ class SettingsStore(context: Context) {
             autoSpeakExample = prefs.getBoolean(KEY_AUTO_EXAMPLE, d.autoSpeakExample),
             pair = prefs.getString(KEY_PAIR, d.pair) ?: d.pair,
             ttsEngine = prefs.getString(KEY_ENGINE, d.ttsEngine) ?: d.ttsEngine,
+            continuePlayback = prefs.getBoolean(KEY_CONTINUE, d.continuePlayback),
         )
     }
 
@@ -57,5 +61,6 @@ class SettingsStore(context: Context) {
         const val KEY_AUTO_EXAMPLE = "auto_speak_example"
         const val KEY_PAIR = "pair"
         const val KEY_ENGINE = "tts_engine"
+        const val KEY_CONTINUE = "continue_playback"
     }
 }

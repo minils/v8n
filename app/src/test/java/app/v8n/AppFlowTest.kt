@@ -5,10 +5,13 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -26,7 +29,10 @@ import java.io.File
 @Config(sdk = [35], qualifiers = "de-w411dp-h891dp-xxhdpi")
 class AppFlowTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    val serviceRule = PlaybackServiceRule()
+
+    @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
 
     private val outDir = File("build/screenshots").apply { mkdirs() }
@@ -84,5 +90,26 @@ class AppFlowTest {
         shot("09_home_after")
         rule.runOnIdle { vm.open(Screen.Settings) }
         shot("10_settings")
+    }
+
+    @Test
+    fun lessonAudioKeepsPlayingInMiniPlayer() {
+        clickText("Essen und Trinken")
+        clickText("Obst und Gemüse")
+        val vm = androidx.lifecycle.ViewModelProvider(rule.activity)[AppViewModel::class.java]
+        clickNode(rule.onNodeWithContentDescription("Abspielen"))
+        val player = vm.nowPlaying.value!!
+        assertTrue(player.state.value.playing)
+        assertEquals("lesson:food.2", player.playlist.id)
+
+        // Leaving the lesson does not stop the audio; a mini player shows it instead.
+        rule.runOnIdle { vm.back() }
+        rule.runOnIdle { vm.back() }
+        rule.onNodeWithContentDescription("Pause").assertExists()
+        shot("11_mini_player")
+
+        clickNode(rule.onNodeWithContentDescription("Beenden und schließen"))
+        rule.runOnIdle { assertNull(vm.nowPlaying.value) }
+        assertTrue(!player.state.value.playing)
     }
 }

@@ -13,8 +13,8 @@ android {
         applicationId = "app.v8n"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.3.0"
     }
 
     buildTypes {
@@ -35,6 +35,8 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all { test ->
+            // A fresh JVM per test class: Media3 and Robolectric keep process-wide state.
+            test.forkEvery = 1
             // Let Gradle fetch Robolectric's Android runtime instead of Robolectric's own downloader.
             test.doFirst {
                 val jar = robolectricRuntime.singleFile
@@ -71,6 +73,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.media3.session)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     debugImplementation(libs.androidx.compose.ui.test.manifest)

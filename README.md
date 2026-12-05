@@ -19,6 +19,12 @@ the data model and build tooling are language-agnostic so more pairs can be adde
      the example sentence is shown (and read aloud).
 - **Mistakes are remembered** and can be practised in **short exercises** (up to 10
   words). A word leaves the list after two correct answers in a row.
+- **Background playback:** lesson audio keeps playing when the app is closed or the screen
+  is off. A media notification (and the lock screen) shows the current word with
+  play/pause and skip to the next/previous word; inside the app a mini player shows it.
+  Optionally playback continues with the next lesson.
+- **Android Auto:** lessons can be browsed (levels → courses → lessons) and played in the car,
+  including the mistakes ("Üben" tab) and voice search ("play fruit and vegetables on v8n").
 - Stress marks on Russian words, light/dark theme, adjustable speech rate and pauses.
 
 The app works offline. It needs a TTS voice for Russian; if none is installed it shows
@@ -74,6 +80,22 @@ python3 tools/suggest_words.py --openrussian /tmp/openrussian --from 1 --to 3000
    the settings when there is more than one. "target" is always the language being learned,
    "base" the learner's language; TTS locales come from the JSON.
 
+## Background playback and Android Auto
+
+`playback/` turns the text-to-speech lesson player into a Media3 media session:
+
+- `LessonAudio` (app-wide, in `AppGraph`) owns the active `ListenPlayer`; lesson screens,
+  the mini player and the session all control the same instance.
+- `TtsSessionPlayer` is a `SimpleBasePlayer` that mirrors it: every word is one media item,
+  so "next"/"previous" skip words. Speech has no timeline, so there is no seek bar.
+- `PlaybackService` is a `MediaLibraryService`: notification, foreground service while
+  playing, playback resumption, and the browse tree from `MediaTree` for Android Auto.
+- `PlaybackGuard` handles audio focus (pauses for navigation prompts and calls, resumes
+  afterwards), unplugged headphones, and holds a wake lock while speaking.
+
+Android Auto only shows sideloaded apps after enabling *Unknown sources* in Android Auto's
+developer settings (tap the version number in Android Auto's settings ten times).
+
 ## Building
 
 Requirements: JDK 17+ and the Android SDK (platform 36, build-tools 35+).
@@ -94,6 +116,7 @@ app/src/main/java/app/v8n/
   quiz/     question and distractor generation
   tts/      coroutine wrapper around Android TextToSpeech
   lesson/   listen player, quiz and lesson session state
+  playback/ media session service, Android Auto library, audio focus
   ui/       Jetpack Compose screens
 data/       course sources
 tools/      dataset generator, frequency list download, word suggestions

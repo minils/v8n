@@ -31,15 +31,15 @@ class LessonSession(
     private val scope: CoroutineScope,
     private val speaker: Speaker,
     private val targetLocale: Locale,
-    baseLocale: Locale,
     private val settings: () -> Settings,
+    /** Listening part of a lesson; null for reviews. Shared with the app-wide lesson audio. */
+    val player: ListenPlayer?,
+    /** Pauses whatever lesson audio is playing, so it does not talk over the quiz. */
+    private val pauseAudio: () -> Unit,
     private val onAnswer: (Word, Boolean) -> Unit,
     private val onQuizFinished: (LessonSession, QuizState) -> Unit,
 ) {
     enum class Kind { LESSON, REVIEW }
-
-    val player: ListenPlayer? =
-        if (kind == Kind.LESSON) ListenPlayer(words, scope, speaker, targetLocale, baseLocale, settings) else null
 
     private val _phase = MutableStateFlow(if (kind == Kind.LESSON) Phase.LISTEN else Phase.QUIZ)
     val phase: StateFlow<Phase> = _phase.asStateFlow()
@@ -55,6 +55,7 @@ class LessonSession(
     }
 
     fun startQuiz() {
+        pauseAudio()
         player?.pause()
         _quiz.value?.stopSpeech()
         val neighbours = if (kind == Kind.LESSON) words else emptyList()
@@ -84,10 +85,12 @@ class LessonSession(
         _phase.value = Phase.LISTEN
     }
 
+    /**
+     * Ends the session. A playing lesson keeps playing in the background (notification,
+     * mini player); only the quiz is silenced.
+     */
     fun close() {
-        player?.pause()
         _quiz.value?.stopSpeech()
-        speaker.stop()
         scope.cancel()
     }
 }
