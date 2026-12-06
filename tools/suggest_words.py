@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 minils
+# SPDX-License-Identifier: Apache-2.0
 """Suggest frequent Russian words that are not part of the course sources yet.
 
 Combines the Russian National Corpus frequency list (see tools/fetch_frequency.py) with

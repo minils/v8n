@@ -149,3 +149,16 @@ app/src/main/java/de/minils/v8y/
 data/       course sources
 tools/      dataset generator, frequency list download, word suggestions
 ```
+
+## Licence
+
+- **Code**: the app and the tools are licensed under the [Apache License 2.0](LICENSE),
+  Copyright 2026 minils. See [NOTICE](NOTICE). Source files carry an
+  `SPDX-License-Identifier: Apache-2.0` header.
+- **Course data**: the course sources in `data/` and the generated files in
+  `app/src/main/assets/courses/` are licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because they contain
+  material from OpenRussian.org and Wiktionary (both CC BY-SA). See [data/LICENSE](data/LICENSE).
+- The licence texts are bundled into the APK and shown under *Settings → About → Licences*.
+- Contributions are accepted under the same licences (Apache 2.0 for code, CC BY-SA 4.0 for
+  course data).

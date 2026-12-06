@@ -89,6 +89,11 @@
     <string name="delete">Löschen</string>
     <string name="settings_about">Über</string>
     <string name="settings_about_text">V8Y %1$s · %2$d Kurse, %3$d Lektionen, %4$d Wörter.</string>
+    <string name="settings_license">V8Y ist freie Software unter der Apache License 2.0. Die Kursdaten stehen unter CC BY-SA 4.0.</string>
+    <string name="settings_licenses">Lizenzen</string>
+    <string name="licenses_title">Lizenzen</string>
+    <string name="licenses_libraries">V8Y verwendet AndroidX, Jetpack Compose, Media3 und kotlinx.serialization, alle unter der Apache License 2.0.</string>
+    <string name="close">Schließen</string>
     <string name="now_playing_word">%1$d/%2$d · %3$s – %4$s</string>
     <string name="now_playing_close">Beenden und schließen</string>
     <string name="settings_continue_playback">Im Hintergrund (Benachrichtigung, Android Auto) mit der nächsten Lektion weitermachen</string>

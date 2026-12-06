@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 minils
+// SPDX-License-Identifier: Apache-2.0
+
 package de.minils.v8y.ui
 
 import android.net.Uri
@@ -70,6 +73,7 @@ fun SettingsScreen(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var confirmReset by remember { mutableStateOf(false) }
+    var showLicenses by remember { mutableStateOf(false) }
     val resetDone = stringResource(R.string.settings_reset_done)
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -199,6 +203,8 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Text(stringResource(R.string.settings_license), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = { showLicenses = true }) { Text(stringResource(R.string.settings_licenses)) }
         }
     }
 
@@ -221,6 +227,8 @@ fun SettingsScreen(
             },
         )
     }
+
+    if (showLicenses) LicensesDialog(onDismiss = { showLicenses = false })
 
     if (confirmReset) {
         AlertDialog(

@@ -1,0 +1,18 @@
+V8Y
+Copyright 2026 minils
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The course data (data/ and app/src/main/assets/courses/) is licensed separately
+under the Creative Commons Attribution-ShareAlike 4.0 International License
+(CC BY-SA 4.0), see data/LICENSE. It contains material from:
+
+  - OpenRussian.org dictionary (https://github.com/Badestrand/russian-dictionary),
+    CC BY-SA 4.0: stress marks and translation checks.
+  - Wiktionary, "Frequency dictionary of the modern Russian language (the Russian
+    National Corpus)" by O. Lyashevskaya and S. Sharov
+    (https://en.wiktionary.org/wiki/Appendix:Frequency_dictionary_of_the_modern_Russian_language_(the_Russian_National_Corpus)),
+    CC BY-SA: selection of the advanced words.
+
+The app uses AndroidX, Jetpack Compose, Media3 and kotlinx.serialization, all
+licensed under the Apache License, Version 2.0.

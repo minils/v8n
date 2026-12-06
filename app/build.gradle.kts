@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 minils
+// SPDX-License-Identifier: Apache-2.0
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -13,8 +16,8 @@ android {
         applicationId = "de.minils.v8y"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.5.0"
+        versionCode = 8
+        versionName = "0.5.1"
     }
 
     buildTypes {
@@ -59,6 +62,48 @@ kotlin {
 }
 
 val robolectricRuntime: Configuration by configurations.creating
+
+/** Copies the licence files of the repository into the APK, so the app can show them. */
+abstract class LicenseAssetsTask : DefaultTask() {
+    @get:InputFile
+    abstract val license: RegularFileProperty
+
+    @get:InputFile
+    abstract val notice: RegularFileProperty
+
+    @get:InputFile
+    abstract val dataLicense: RegularFileProperty
+
+    @get:InputFile
+    abstract val ccBySa: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val dir = outputDir.get().asFile.resolve("licenses")
+        dir.deleteRecursively()
+        dir.mkdirs()
+        license.get().asFile.copyTo(dir.resolve("LICENSE.txt"))
+        notice.get().asFile.copyTo(dir.resolve("NOTICE.txt"))
+        dataLicense.get().asFile.copyTo(dir.resolve("DATA_LICENSE.txt"))
+        ccBySa.get().asFile.copyTo(dir.resolve("CC-BY-SA-4.0.txt"))
+    }
+}
+
+val licenseAssets = tasks.register<LicenseAssetsTask>("licenseAssets") {
+    license.set(rootProject.layout.projectDirectory.file("LICENSE"))
+    notice.set(rootProject.layout.projectDirectory.file("NOTICE"))
+    dataLicense.set(rootProject.layout.projectDirectory.file("data/LICENSE"))
+    ccBySa.set(rootProject.layout.projectDirectory.file("data/CC-BY-SA-4.0.txt"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(licenseAssets, LicenseAssetsTask::outputDir)
+    }
+}
 
 dependencies {
     robolectricRuntime(libs.robolectric.android.all)

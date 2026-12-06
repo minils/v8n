@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 minils
+# SPDX-License-Identifier: Apache-2.0
 """Download the Russian National Corpus lemma frequency list from English Wiktionary.
 
 Source: "Appendix:Frequency dictionary of the modern Russian language (the Russian National

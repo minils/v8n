@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 minils
+// SPDX-License-Identifier: Apache-2.0
+
 pluginManagement {
     repositories {
         google()

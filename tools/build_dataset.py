@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 minils
+# SPDX-License-Identifier: Apache-2.0
 """Validate the course sources in data/<pair>/ and generate the app asset JSON.
 
 Usage:
@@ -301,7 +303,8 @@ def build(pair: str, openrussian: Path | None) -> int:
         "targetLanguageName": cfg["targetName"],
         "attribution": "Word list and example sentences written for V8Y. Advanced words selected "
         "with the Russian National Corpus frequency list (Lyashevskaya & Sharov) from Wiktionary "
-        "(CC BY-SA). Stress marks and translation checks from OpenRussian.org (CC BY-SA 4.0).",
+        "(CC BY-SA). Stress marks and translation checks from OpenRussian.org (CC BY-SA 4.0). "
+        "Course data licensed under CC BY-SA 4.0.",
         "levels": levels,
         "courses": courses,
     }

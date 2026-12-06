@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 minils
+// SPDX-License-Identifier: Apache-2.0
+
 package de.minils.v8y.lesson
 
 import de.minils.v8y.data.Course
