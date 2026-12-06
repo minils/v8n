@@ -60,6 +60,12 @@ class PlaybackService : MediaLibraryService() {
                     librarySession.notifyChildrenChanged(MediaTree.PRACTICE, Int.MAX_VALUE, null)
                 }
         }
+        // The whole library changes when a vocabulary is installed, deleted or chosen.
+        scope.launch {
+            graph.courseSet.drop(1).collect {
+                librarySession.notifyChildrenChanged(MediaTree.ROOT, Int.MAX_VALUE, null)
+            }
+        }
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = session

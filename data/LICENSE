@@ -4,7 +4,7 @@ Course data licence
 The course data of V8Y, that is
 
   - the course sources in this directory (data/<pair>/), and
-  - the generated course files in app/src/main/assets/courses/,
+  - the generated vocabulary files in this directory (data/<pair>.json),
 
 is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
 License (CC BY-SA 4.0):

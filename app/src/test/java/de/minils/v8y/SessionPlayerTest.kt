@@ -6,7 +6,6 @@ package de.minils.v8y
 import android.os.Looper
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
-import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import de.minils.v8y.playback.Playlists
 import de.minils.v8y.playback.TtsSessionPlayer
@@ -24,8 +23,8 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class SessionPlayerTest {
 
-    private val graph = ApplicationProvider.getApplicationContext<V8yApp>().graph
-    private val lesson = graph.courseSet.value.allLessons[4]
+    private val graph = installTestVocabulary().graph
+    private val lesson = graph.courseSet.value!!.allLessons[4]
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
@@ -70,7 +69,7 @@ class SessionPlayerTest {
 
     @Test
     fun resumesTheLastLesson() {
-        val audio = graph.audio.load(Playlists.forLesson(graph.courseSet.value, lesson.id)!!, 9)
+        val audio = graph.audio.load(Playlists.forLesson(graph.courseSet.value!!, lesson.id)!!, 9)
         idle()
         graph.audio.clear()
         idle()
@@ -86,7 +85,7 @@ class SessionPlayerTest {
 
     @Test
     fun lessonScreenPlayerBecomesActiveWhenItPlays() {
-        val set = graph.courseSet.value
+        val set = graph.courseSet.value!!
         val first = graph.audio.load(Playlists.forLesson(set, set.allLessons[0].id)!!, 0)
         val second = graph.audio.playerFor(Playlists.forLesson(set, set.allLessons[1].id)!!)
         assertEquals(first, graph.audio.current.value)

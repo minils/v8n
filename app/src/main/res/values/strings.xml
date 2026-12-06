@@ -82,16 +82,15 @@
     <string name="settings_engine_ok">In use: %1$s · voice for %2$s available</string>
     <string name="settings_engine_missing">In use: %1$s · no voice for %2$s</string>
     <string name="settings_engine_none">No speech engine found</string>
-    <string name="settings_language">Language course</string>
-    <string name="settings_progress">Progress</string>
+        <string name="settings_progress">Progress</string>
     <string name="settings_reset">Reset progress</string>
     <string name="settings_reset_confirm">Delete all lesson results and marked words for this course?</string>
     <string name="settings_reset_done">Progress reset</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="settings_about">About</string>
-    <string name="settings_about_text">V8Y %1$s · %2$d courses, %3$d lessons, %4$d words.</string>
-    <string name="settings_license">V8Y is free software under the Apache License 2.0. The course data is licensed under CC BY-SA 4.0.</string>
+    <string name="settings_about_text">V8Y %1$s</string>
+    <string name="settings_license">V8Y is free software under the Apache License 2.0. Vocabularies are loaded separately and are subject to their own licences; the V8Y German–Russian vocabulary is licensed under CC BY-SA 4.0.</string>
     <string name="settings_licenses">Licences</string>
     <string name="licenses_title">Licences</string>
     <string name="licenses_libraries">V8Y uses AndroidX, Jetpack Compose, Media3 and kotlinx.serialization, all under the Apache License 2.0.</string>
@@ -118,4 +117,32 @@
     <string name="backup_error_empty">The file contains no progress for the courses in this app.</string>
     <string name="backup_error_read">The file could not be read.</string>
     <string name="backup_error_write">The file could not be saved.</string>
+
+    <!-- Vocabularies -->
+    <string name="vocabularies">Vocabularies</string>
+    <string name="vocabulary_hint">Vocabularies are JSON files. Load them from the device or from a web address; they are stored in the app and work offline.</string>
+    <string name="vocabulary_none">No vocabulary installed yet.</string>
+    <string name="vocabulary_info">%1$s · %2$d courses · %3$d lessons · %4$d words</string>
+    <string name="vocabulary_from_file">Choose file</string>
+    <string name="vocabulary_from_url">Load from URL</string>
+    <string name="vocabulary_url_title">Load vocabulary from URL</string>
+    <string name="vocabulary_url_label">Address of the JSON file</string>
+    <string name="vocabulary_url_load">Load</string>
+    <string name="vocabulary_loading">Loading vocabulary …</string>
+    <string name="vocabulary_delete">Delete vocabulary</string>
+    <string name="vocabulary_delete_title">Delete “%1$s”?</string>
+    <string name="vocabulary_delete_text">The courses are removed from this device. Your progress is kept and is available again if you load the vocabulary again.</string>
+    <string name="vocabulary_installed">Vocabulary “%1$s” installed.</string>
+    <string name="vocabulary_updated">Vocabulary “%1$s” updated.</string>
+    <string name="vocabulary_deleted">Vocabulary “%1$s” deleted.</string>
+    <string name="vocabulary_error_invalid_json">The file is not a valid JSON file.</string>
+    <string name="vocabulary_error_not_vocabulary">The file is not a V8Y vocabulary.</string>
+    <string name="vocabulary_error_too_new">The vocabulary was made for a newer version of V8Y. Please update the app.</string>
+    <string name="vocabulary_error_empty">The vocabulary contains no words.</string>
+    <string name="vocabulary_error_too_large">The file is too large for a vocabulary.</string>
+    <string name="vocabulary_error_bad_url">Please enter a web address (https://…).</string>
+    <string name="vocabulary_error_download">The file could not be downloaded. Check the address and the internet connection.</string>
+    <string name="vocabulary_error_read">The file could not be read.</string>
+    <string name="home_empty_title">Welcome to V8Y</string>
+    <string name="home_empty_text">To start, load a vocabulary: a JSON file from this device or from the internet.</string>
 </resources>

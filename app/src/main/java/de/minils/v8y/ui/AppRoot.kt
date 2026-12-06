@@ -60,7 +60,7 @@ fun AppRoot(vm: AppViewModel) {
 private fun Screens(
     vm: AppViewModel,
     current: Screen,
-    courseSet: de.minils.v8y.data.CourseSet,
+    courseSet: de.minils.v8y.data.CourseSet?,
     progress: de.minils.v8y.data.Progress,
     settings: de.minils.v8y.data.Settings,
     session: de.minils.v8y.lesson.LessonSession?,
@@ -71,10 +71,15 @@ private fun Screens(
         transitionSpec = { fadeIn() togetherWith fadeOut() },
         label = "screen",
     ) { screen ->
+        val vocabulary by vm.vocabulary.collectAsStateWithLifecycle()
         when (screen) {
             Screen.Home -> HomeScreen(
                 courseSet = courseSet,
                 progress = progress,
+                vocabulary = vocabulary,
+                onInstallFile = vm::installFromFile,
+                onInstallUrl = vm::installFromUrl,
+                onDismissVocabulary = vm::dismissVocabulary,
                 voiceStatus = voiceStatus,
                 onRecheckVoice = vm::checkVoices,
                 onOpenCourse = { vm.open(Screen.Course(it)) },
@@ -83,7 +88,7 @@ private fun Screens(
             )
 
             is Screen.Course -> {
-                val course = courseSet.course(screen.courseId)
+                val course = courseSet?.course(screen.courseId)
                 if (course != null) {
                     CourseScreen(course, progress, onBack = { vm.back() }, onOpenLesson = vm::openLesson)
                 }
@@ -91,7 +96,7 @@ private fun Screens(
 
             is Screen.Lesson, Screen.Review -> {
                 val current = session
-                if (current != null) {
+                if (current != null && courseSet != null) {
                     val lessonId = (screen as? Screen.Lesson)?.lessonId
                     val nextLesson = lessonId?.let { vm.nextLessonId(it) }
                     LessonScreen(
@@ -111,21 +116,27 @@ private fun Screens(
 
             Screen.Settings -> {
                 val backup by vm.backup.collectAsStateWithLifecycle()
+                val installed by vm.installed.collectAsStateWithLifecycle()
                 SettingsScreen(
-                settings = settings,
-                courseSet = courseSet,
-                availablePairs = vm.availablePairs,
-                voiceStatus = voiceStatus,
-                onUpdate = vm::updateSettings,
-                onTestVoice = vm::previewSpeech,
-                onResetProgress = vm::resetProgress,
-                backup = backup,
-                onExport = vm::exportProgress,
-                onImport = vm::readImport,
-                onConfirmImport = vm::confirmImport,
-                onDismissBackup = vm::dismissBackup,
-                onBack = { vm.back() },
-            )
+                    settings = settings,
+                    courseSet = courseSet,
+                    installed = installed,
+                    vocabulary = vocabulary,
+                    onInstallFile = vm::installFromFile,
+                    onInstallUrl = vm::installFromUrl,
+                    onDeleteVocabulary = vm::deleteVocabulary,
+                    onDismissVocabulary = vm::dismissVocabulary,
+                    voiceStatus = voiceStatus,
+                    onUpdate = vm::updateSettings,
+                    onTestVoice = vm::previewSpeech,
+                    onResetProgress = vm::resetProgress,
+                    backup = backup,
+                    onExport = vm::exportProgress,
+                    onImport = vm::readImport,
+                    onConfirmImport = vm::confirmImport,
+                    onDismissBackup = vm::dismissBackup,
+                    onBack = { vm.back() },
+                )
             }
         }
     }

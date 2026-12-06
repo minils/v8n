@@ -26,9 +26,12 @@ import java.time.Duration
 class MediaNotificationTest {
 
     @get:Rule(order = 0)
-    val serviceRule = PlaybackServiceRule()
+    val vocabularyRule = VocabularyRule()
 
     @get:Rule(order = 1)
+    val serviceRule = PlaybackServiceRule()
+
+    @get:Rule(order = 2)
     val rule = createAndroidComposeRule<MainActivity>()
 
     @Test

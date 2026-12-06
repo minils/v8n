@@ -3,7 +3,7 @@ Copyright 2026 minils
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-The course data (data/ and app/src/main/assets/courses/) is licensed separately
+The course data (data/, e.g. the vocabulary file data/de-ru.json) is licensed separately
 under the Creative Commons Attribution-ShareAlike 4.0 International License
 (CC BY-SA 4.0), see data/LICENSE. It contains material from:
 

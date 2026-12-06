@@ -5,20 +5,27 @@ package de.minils.v8y
 
 import android.app.Application
 import android.net.Uri
+import android.provider.OpenableColumns
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.minils.v8y.data.BackupException
+import de.minils.v8y.data.CourseRepository
 import de.minils.v8y.data.CourseSet
+import de.minils.v8y.data.InstalledVocabulary
 import de.minils.v8y.data.PairImport
 import de.minils.v8y.data.Progress
 import de.minils.v8y.data.Settings
+import de.minils.v8y.data.VocabularyDownloader
+import de.minils.v8y.data.VocabularyException
 import de.minils.v8y.data.Word
+import de.minils.v8y.data.readAtMost
 import de.minils.v8y.lesson.LessonSession
 import de.minils.v8y.lesson.ListenPlayer
 import de.minils.v8y.playback.Playlists
 import de.minils.v8y.tts.Speaker
 import de.minils.v8y.tts.VoiceStatus
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -43,6 +50,14 @@ sealed interface BackupState {
     data class Failed(val reason: BackupException.Reason, val export: Boolean) : BackupState
 }
 
+/** State of loading or deleting a vocabulary, shown on the home and settings screens. */
+sealed interface VocabularyState {
+    data object Loading : VocabularyState
+    data class Installed(val vocabulary: InstalledVocabulary, val replaced: Boolean) : VocabularyState
+    data class Deleted(val title: String) : VocabularyState
+    data class Failed(val reason: VocabularyException.Reason) : VocabularyState
+}
+
 sealed interface Screen {
     data object Home : Screen
     data class Course(val courseId: String) : Screen
@@ -58,8 +73,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     val settings: StateFlow<Settings> = graph.settings
     val speaker: Speaker = graph.speaker
-    val availablePairs: List<String> = graph.availablePairs
-    val courseSet: StateFlow<CourseSet> = graph.courseSet
+    val installed: StateFlow<List<InstalledVocabulary>> = graph.installed
+    val courseSet: StateFlow<CourseSet?> = graph.courseSet
     val progress: StateFlow<Progress> = graph.progress
 
     /** Chosen text-to-speech engine and whether it can speak the target language; null while unknown. */
@@ -122,7 +137,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // --- lessons and reviews ------------------------------------------------------
 
     fun openLesson(lessonId: String) {
-        val set = courseSet.value
+        val set = courseSet.value ?: return
         val lesson = set.lesson(lessonId) ?: return
         val course = set.courseOfLesson(lessonId)
         val playlist = Playlists.forLesson(set, lessonId) ?: return
@@ -155,7 +170,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Starts a short exercise with the words that were answered wrongly. */
     fun openReview() {
-        val set = courseSet.value
+        val set = courseSet.value ?: return
         val words = mistakeWords().take(REVIEW_SIZE)
         if (words.isEmpty()) return
         closeSession()
@@ -179,12 +194,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun mistakeWords(): List<Word> {
-        val wordsById = courseSet.value.allWords.associateBy { it.id }
+        val wordsById = courseSet.value?.allWords.orEmpty().associateBy { it.id }
         return progress.value.mistakeIdsByPriority().mapNotNull { wordsById[it] }
     }
 
     fun nextLessonId(lessonId: String): String? {
-        val lessons = courseSet.value.courseOfLesson(lessonId)?.lessons ?: return null
+        val lessons = courseSet.value?.courseOfLesson(lessonId)?.lessons ?: return null
         val idx = lessons.indexOfFirst { it.id == lessonId }
         return lessons.getOrNull(idx + 1)?.id
     }
@@ -247,7 +262,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val text = withContext(Dispatchers.IO) {
                     val resolver = getApplication<Application>().contentResolver
                     val input = resolver.openInputStream(uri) ?: throw IOException("no input stream for $uri")
-                    input.use { stream -> readLimited(stream, MAX_BACKUP_BYTES).toString(Charsets.UTF_8) }
+                    val bytes = input.use { readAtMost(it, MAX_BACKUP_BYTES) }
+                        ?: throw BackupException(BackupException.Reason.INVALID)
+                    bytes.toString(Charsets.UTF_8)
                 }
                 BackupState.ReadyToImport(graph.prepareImport(text))
             } catch (e: BackupException) {
@@ -256,18 +273,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 Log.w(TAG, "Import failed", e)
                 BackupState.Failed(BackupException.Reason.IO, export = false)
             }
-        }
-    }
-
-    /** Reads at most [limit] bytes; a longer stream is not a backup. */
-    private fun readLimited(stream: java.io.InputStream, limit: Int): ByteArray {
-        val out = java.io.ByteArrayOutputStream()
-        val buffer = ByteArray(8192)
-        while (true) {
-            val n = stream.read(buffer)
-            if (n < 0) return out.toByteArray()
-            out.write(buffer, 0, n)
-            if (out.size() > limit) throw BackupException(BackupException.Reason.INVALID)
         }
     }
 
@@ -281,13 +286,89 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _backup.value = null
     }
 
+    // --- vocabularies ---------------------------------------------------------------
+
+    private val _vocabulary = MutableStateFlow<VocabularyState?>(null)
+    val vocabulary: StateFlow<VocabularyState?> = _vocabulary.asStateFlow()
+
+    /** Loads a vocabulary file chosen with the system file picker into the database. */
+    fun installFromFile(uri: Uri) = install {
+        withContext(Dispatchers.IO) {
+            val resolver = getApplication<Application>().contentResolver
+            val text = try {
+                val input = resolver.openInputStream(uri) ?: throw IOException("no input stream for $uri")
+                input.use(CourseRepository::readText)
+            } catch (e: IOException) {
+                throw VocabularyException(VocabularyException.Reason.READ, cause = e)
+            }
+            text to displayName(uri)
+        }
+    }
+
+    /** Downloads the vocabulary file at [url] (as typed by the user) into the database. */
+    fun installFromUrl(url: String) = install {
+        val parsed = VocabularyDownloader.parseUrl(url)
+        withContext(Dispatchers.IO) { VocabularyDownloader.download(parsed) } to parsed.toString()
+    }
+
+    private fun install(read: suspend () -> Pair<String, String>) {
+        if (_vocabulary.value == VocabularyState.Loading) return
+        _vocabulary.value = VocabularyState.Loading
+        viewModelScope.launch {
+            _vocabulary.value = try {
+                val (text, source) = read()
+                val result = graph.installVocabulary(text, source)
+                VocabularyState.Installed(result.vocabulary, result.replaced)
+            } catch (e: VocabularyException) {
+                Log.w(TAG, "Vocabulary not installed", e)
+                VocabularyState.Failed(e.reason)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Vocabulary not installed", e)
+                VocabularyState.Failed(VocabularyException.Reason.READ)
+            }
+        }
+    }
+
+    /** Removes the vocabulary [pair] from the database. */
+    fun deleteVocabulary(pair: String) {
+        val title = installed.value.firstOrNull { it.pair == pair }?.title ?: return
+        viewModelScope.launch {
+            _vocabulary.value = try {
+                graph.deleteVocabulary(pair)
+                VocabularyState.Deleted(title)
+            } catch (e: Exception) {
+                Log.w(TAG, "Vocabulary not deleted", e)
+                VocabularyState.Failed(VocabularyException.Reason.READ)
+            }
+        }
+    }
+
+    fun dismissVocabulary() {
+        if (_vocabulary.value != VocabularyState.Loading) _vocabulary.value = null
+    }
+
+    /** The file name of a picked document, for the list of vocabularies. */
+    private fun displayName(uri: Uri): String {
+        val resolver = getApplication<Application>().contentResolver
+        val name = try {
+            resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) c.getString(0) else null
+            }
+        } catch (_: Exception) {
+            null
+        }
+        return name ?: uri.lastPathSegment ?: uri.toString()
+    }
+
     fun resetProgress() {
         graph.updateProgress { Progress() }
     }
 
     fun previewSpeech() {
         viewModelScope.launch {
-            val word = courseSet.value.allWords.firstOrNull() ?: return@launch
+            val word = courseSet.value?.allWords?.firstOrNull() ?: return@launch
             speaker.speak(word.target, graph.targetLocale, settings.value.speechRate)
         }
     }

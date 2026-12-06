@@ -31,9 +31,12 @@ import java.io.File
 class BackupFlowTest {
 
     @get:Rule(order = 0)
-    val serviceRule = PlaybackServiceRule()
+    val vocabularyRule = VocabularyRule()
 
     @get:Rule(order = 1)
+    val serviceRule = PlaybackServiceRule()
+
+    @get:Rule(order = 2)
     val rule = createAndroidComposeRule<MainActivity>()
 
     private fun shot(name: String) {
@@ -55,7 +58,7 @@ class BackupFlowTest {
     @Test
     fun exportResetAndImportRestoresProgress() {
         val vm = ViewModelProvider(rule.activity)[AppViewModel::class.java]
-        val set = vm.courseSet.value
+        val set = vm.courseSet.value!!
         val progress = Progress()
             .withLessonResult(set.allLessons[2].id, 14, 15, 1_000L)
             .withAnswer(set.allWords[7].id, correct = false, now = 2_000L)

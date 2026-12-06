@@ -8,6 +8,7 @@ import android.content.Context
 import de.minils.v8y.data.BackupException
 import de.minils.v8y.data.CourseRepository
 import de.minils.v8y.data.CourseSet
+import de.minils.v8y.data.InstalledVocabulary
 import de.minils.v8y.data.PairImport
 import de.minils.v8y.data.importablePart
 import de.minils.v8y.data.Progress
@@ -15,6 +16,7 @@ import de.minils.v8y.data.ProgressBackup
 import de.minils.v8y.data.ProgressStore
 import de.minils.v8y.data.Settings
 import de.minils.v8y.data.SettingsStore
+import de.minils.v8y.data.VocabularyDatabase
 import de.minils.v8y.playback.EmojiArtwork
 import de.minils.v8y.playback.LessonAudio
 import de.minils.v8y.playback.LibraryStrings
@@ -32,6 +34,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /** The app's [AppGraph]. */
@@ -51,31 +54,36 @@ class AppGraph(private val app: Application) {
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    private val repository = CourseRepository(app.assets)
+    private val repository = CourseRepository(VocabularyDatabase(app))
     private val settingsStore = SettingsStore(app)
     val settings: StateFlow<Settings> = settingsStore.settings
 
     val speaker = Speaker(app)
 
-    val availablePairs: List<String> = repository.availablePairs()
+    private val _installed = MutableStateFlow(repository.installed())
+
+    /** The vocabularies in the database (settings list). */
+    val installed: StateFlow<List<InstalledVocabulary>> = _installed.asStateFlow()
 
     private val _courseSet = MutableStateFlow(loadPair(settings.value.pair))
-    val courseSet: StateFlow<CourseSet> = _courseSet.asStateFlow()
 
-    private var progressStore = ProgressStore(app.filesDir, courseSet.value.pair, scope)
-    private val _progress = MutableStateFlow(progressStore.progress.value)
+    /** The selected vocabulary; null while none is installed. */
+    val courseSet: StateFlow<CourseSet?> = _courseSet.asStateFlow()
+
+    private var progressStore: ProgressStore? = courseSet.value?.let { ProgressStore(app.filesDir, it.pair, scope) }
+    private val _progress = MutableStateFlow(progressStore?.progress?.value ?: Progress())
     val progress: StateFlow<Progress> = _progress.asStateFlow()
     private var progressJob: Job? = null
 
-    val targetLocale: Locale get() = Locale.forLanguageTag(courseSet.value.targetLanguage)
-    val baseLocale: Locale get() = Locale.forLanguageTag(courseSet.value.baseLanguage)
+    val targetLocale: Locale get() = Locale.forLanguageTag(courseSet.value?.targetLanguage.orEmpty())
+    val baseLocale: Locale get() = Locale.forLanguageTag(courseSet.value?.baseLanguage.orEmpty())
 
     val audio = LessonAudio(
         scope = scope,
         speaker = speaker,
         locales = { targetLocale to baseLocale },
         settings = { settings.value },
-        nextPlaylist = { Playlists.next(courseSet.value, it) },
+        nextPlaylist = { playlist -> courseSet.value?.let { Playlists.next(it, playlist) } },
         prefs = app.getSharedPreferences("playback", Context.MODE_PRIVATE),
     )
 
@@ -91,50 +99,101 @@ class AppGraph(private val app: Application) {
         scope.launch { audio.playing.collect(guard::onPlayingChanged) }
     }
 
-    private fun loadPair(pair: String): CourseSet {
-        val chosen = if (pair in availablePairs) pair else availablePairs.firstOrNull() ?: pair
+    /** The vocabulary [pair] if it is installed, otherwise the first installed one. */
+    private fun loadPair(pair: String): CourseSet? {
+        val pairs = _installed.value.map { it.pair }
+        val chosen = if (pair in pairs) pair else pairs.firstOrNull() ?: return null
         return repository.load(chosen)
+    }
+
+    /** Makes [set] the selected vocabulary, with its progress. */
+    private fun select(set: CourseSet?) {
+        // An updated vocabulary keeps its progress store, which may still be writing.
+        val samePair = set != null && set.pair == _courseSet.value?.pair
+        audio.clear()
+        _courseSet.value = set
+        if (!samePair) {
+            progressStore = set?.let { ProgressStore(app.filesDir, it.pair, scope) }
+            observeProgress()
+        }
+        if (set != null && settings.value.pair != set.pair) settingsStore.update { it.copy(pair = set.pair) }
+        voiceJob?.cancel()
+        checkVoices()
     }
 
     private fun observeProgress() {
         progressJob?.cancel()
+        val store = progressStore
+        if (store == null) {
+            _progress.value = Progress()
+            return
+        }
         progressJob = scope.launch {
-            progressStore.progress.collect { _progress.value = it }
+            store.progress.collect { _progress.value = it }
         }
     }
 
-    fun updateProgress(transform: (Progress) -> Progress) = progressStore.update(transform)
+    /** Changes the progress of the selected vocabulary; does nothing while none is installed. */
+    fun updateProgress(transform: (Progress) -> Progress) {
+        progressStore?.update(transform)
+    }
+
+    // --- vocabularies --------------------------------------------------------------
+
+    /**
+     * Checks the vocabulary file [text], stores it in the database (replacing one with the same
+     * pair) and selects it. [source] is the file name or URL it came from. Throws
+     * [de.minils.v8y.data.VocabularyException] if the file cannot be used.
+     */
+    suspend fun installVocabulary(text: String, source: String): InstallResult {
+        val (set, replaced) = withContext(Dispatchers.IO) {
+            val set = CourseRepository.read(text)
+            set to repository.install(set, source)
+        }
+        val (installed, loaded) = withContext(Dispatchers.IO) { repository.installed() to repository.load(set.pair) }
+        _installed.value = installed
+        select(loaded)
+        return InstallResult(_installed.value.first { it.pair == set.pair }, replaced)
+    }
+
+    /** Removes the vocabulary [pair]. Its progress stays, for when it is installed again. */
+    suspend fun deleteVocabulary(pair: String) {
+        withContext(Dispatchers.IO) { repository.delete(pair) }
+        _installed.value = withContext(Dispatchers.IO) { repository.installed() }
+        if (courseSet.value?.pair == pair) select(loadPair(""))
+    }
 
     // --- export and import ---------------------------------------------------------
 
-    /** The progress of all bundled language pairs as backup JSON. */
+    /** The progress of all installed vocabularies as backup JSON. */
     fun exportProgress(now: Long = System.currentTimeMillis()): String {
-        val current = courseSet.value.pair
-        val pairs = availablePairs.associateWith { pair ->
+        val current = courseSet.value?.pair
+        val pairs = _installed.value.map { it.pair }.associateWith { pair ->
             if (pair == current) progress.value else ProgressStore.read(app.filesDir, pair)
         }
         return ProgressBackup.encode(ProgressBackup.create(BuildConfig.VERSION_NAME, now, pairs))
     }
 
     /**
-     * Checks a backup and returns what would be imported, per bundled language pair.
+     * Checks a backup and returns what would be imported, per installed vocabulary.
      * Throws [BackupException] if the file cannot be used.
      */
     fun prepareImport(text: String): List<PairImport> {
         val backup = ProgressBackup.decode(text)
-        val imports = backup.pairs
-            .filterKeys { it in availablePairs }
-            .map { (pair, progress) -> importablePart(pair, progress, repository.load(pair)) }
+        val imports = backup.pairs.mapNotNull { (pair, progress) ->
+            repository.load(pair)?.let { importablePart(pair, progress, it) }
+        }
         if (imports.isEmpty()) throw BackupException(BackupException.Reason.EMPTY)
         return imports
     }
 
     /** Replaces the progress of the imported language pairs. */
     fun applyImport(imports: List<PairImport>) {
-        val current = courseSet.value.pair
+        val current = courseSet.value?.pair
         for (import in imports) {
-            if (import.pair == current) {
-                progressStore.update { import.progress }
+            val store = progressStore
+            if (import.pair == current && store != null) {
+                store.update { import.progress }
             } else {
                 ProgressStore(app.filesDir, import.pair, scope).update { import.progress }
             }
@@ -144,6 +203,7 @@ class AppGraph(private val app: Application) {
     /** (Re)selects the speech engine; call after voices or engines may have changed. */
     fun checkVoices() {
         if (voiceJob?.isActive == true) return
+        if (courseSet.value == null) return
         voiceJob = scope.launch {
             val status = speaker.prepare(targetLocale, settings.value.ttsEngine)
             if (!status.targetAvailable) {
@@ -163,13 +223,8 @@ class AppGraph(private val app: Application) {
             checkVoices()
         }
         val newPair = settings.value.pair
-        if (newPair != oldPair && newPair in availablePairs) {
-            audio.clear()
-            _courseSet.value = loadPair(newPair)
-            progressStore = ProgressStore(app.filesDir, newPair, scope)
-            observeProgress()
-            voiceJob?.cancel()
-            checkVoices()
+        if (newPair != oldPair && newPair != courseSet.value?.pair) {
+            repository.load(newPair)?.let(::select)
         }
     }
 
@@ -182,10 +237,11 @@ class AppGraph(private val app: Application) {
         words = { n -> app.resources.getQuantityString(R.plurals.word_count, n, n) },
     )
 
-    fun mediaTree() = MediaTree(courseSet.value, progress.value, libraryStrings(), artwork::png, audio.lastPosition()?.first)
+    fun mediaTree() =
+        MediaTree(courseSet.value ?: CourseSet.EMPTY, progress.value, libraryStrings(), artwork::png, audio.lastPosition()?.first)
 
     fun resolvePlaylist(id: String): Playlist? =
-        Playlists.resolve(id, courseSet.value, progress.value, libraryStrings())
+        courseSet.value?.let { Playlists.resolve(id, it, progress.value, libraryStrings()) }
 
     /** Loads the playlist that was played last, if it still exists. */
     fun restoreLastPlaylist() {
@@ -199,3 +255,6 @@ class AppGraph(private val app: Application) {
         const val VOICE_RECHECK_DELAY_MS = 1500L
     }
 }
+
+/** A vocabulary that was just stored; [replaced] if it updated one with the same pair. */
+data class InstallResult(val vocabulary: InstalledVocabulary, val replaced: Boolean)

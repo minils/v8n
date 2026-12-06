@@ -6,7 +6,6 @@ package de.minils.v8y
 import androidx.media3.common.MediaItem
 import androidx.media3.session.MediaConstants
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import de.minils.v8y.data.CourseRepository
 import de.minils.v8y.data.Progress
 import de.minils.v8y.playback.LibraryStrings
 import de.minils.v8y.playback.MediaTree
@@ -19,13 +18,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35])
 class MediaTreeTest {
 
-    private val set = CourseRepository.parse(File("src/main/assets/courses/de-ru.json").readText())
+    private val set = deRu
     private val strings = LibraryStrings("Kurse", "Üben", "Fehlerwörter anhören", { "$it Wörter" })
     private val firstLesson = set.allLessons.first()
 

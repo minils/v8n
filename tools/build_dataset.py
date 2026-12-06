@@ -199,7 +199,7 @@ def accent_phrase(phrase: str, pos: str, lookup) -> tuple[str, list[str]]:
 def build(pair: str, openrussian: Path | None) -> int:
     cfg = PAIRS[pair]
     src_dir = ROOT / "data" / pair
-    out_path = ROOT / "app" / "src" / "main" / "assets" / "courses" / f"{pair}.json"
+    out_path = ROOT / "data" / f"{pair}.json"
 
     previous_accents: dict[str, str] = {}
     if out_path.exists():

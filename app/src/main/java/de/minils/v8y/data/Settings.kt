@@ -17,8 +17,8 @@ data class Settings(
     val autoSpeakQuestion: Boolean = true,
     /** Read the example sentence aloud after a quiz answer. */
     val autoSpeakExample: Boolean = true,
-    /** Selected language pair, e.g. "de-ru". */
-    val pair: String = "de-ru",
+    /** Pair of the selected vocabulary, e.g. "de-ru"; empty = the first installed one. */
+    val pair: String = "",
     /** Package of the text-to-speech engine; empty = choose automatically. */
     val ttsEngine: String = "",
     /** In the background (notification, Android Auto) continue with the next lesson at the end. */

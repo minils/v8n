@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Vocabularies can be downloaded from a URL. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Lets the app discover installed text-to-speech engines on Android 11+. -->
     <queries>

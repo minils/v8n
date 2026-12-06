@@ -42,10 +42,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.minils.v8y.BackupState
+import de.minils.v8y.VocabularyState
 import de.minils.v8y.BuildConfig
 import de.minils.v8y.R
 import de.minils.v8y.data.BackupException
 import de.minils.v8y.data.CourseSet
+import de.minils.v8y.data.InstalledVocabulary
 import de.minils.v8y.data.Settings
 import de.minils.v8y.tts.VoiceStatus
 import kotlinx.coroutines.launch
@@ -56,8 +58,13 @@ import kotlin.math.roundToInt
 @Composable
 fun SettingsScreen(
     settings: Settings,
-    courseSet: CourseSet,
-    availablePairs: List<String>,
+    courseSet: CourseSet?,
+    installed: List<InstalledVocabulary>,
+    vocabulary: VocabularyState?,
+    onInstallFile: (Uri) -> Unit,
+    onInstallUrl: (String) -> Unit,
+    onDeleteVocabulary: (String) -> Unit,
+    onDismissVocabulary: () -> Unit,
     voiceStatus: VoiceStatus?,
     onUpdate: ((Settings) -> Settings) -> Unit,
     onTestVoice: () -> Unit,
@@ -91,6 +98,7 @@ fun SettingsScreen(
             onDismissBackup()
         }
     }
+    VocabularyMessages(vocabulary, snackbar, onDismissVocabulary)
 
     Scaffold(
         topBar = { BackTopBar(stringResource(R.string.settings), onBack) },
@@ -100,6 +108,21 @@ fun SettingsScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            SectionTitle(stringResource(R.string.vocabularies))
+            Text(
+                stringResource(R.string.vocabulary_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            VocabularyList(
+                installed = installed,
+                selectedPair = courseSet?.pair,
+                onSelect = { pair -> onUpdate { it.copy(pair = pair) } },
+                onDelete = onDeleteVocabulary,
+            )
+            VocabularyActions(vocabulary, onInstallFile, onInstallUrl)
+
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
             SectionTitle(stringResource(R.string.settings_speech))
             Text(stringResource(R.string.settings_rate, settings.speechRate))
             Slider(
@@ -127,17 +150,19 @@ fun SettingsScreen(
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             SectionTitle(stringResource(R.string.settings_engine))
-            Text(
-                when {
-                    voiceStatus?.engine == null -> stringResource(R.string.settings_engine_none)
-                    voiceStatus.targetAvailable ->
-                        stringResource(R.string.settings_engine_ok, voiceStatus.engine.label, courseSet.targetLanguageName)
-                    else -> stringResource(R.string.settings_engine_missing, voiceStatus.engine.label, courseSet.targetLanguageName)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = if (voiceStatus?.targetAvailable == false) MaterialTheme.colorScheme.error
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (courseSet != null) {
+                Text(
+                    when {
+                        voiceStatus?.engine == null -> stringResource(R.string.settings_engine_none)
+                        voiceStatus.targetAvailable ->
+                            stringResource(R.string.settings_engine_ok, voiceStatus.engine.label, courseSet.targetLanguageName)
+                        else -> stringResource(R.string.settings_engine_missing, voiceStatus.engine.label, courseSet.targetLanguageName)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (voiceStatus?.targetAvailable == false) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             val engineOptions = listOf("" to stringResource(R.string.settings_engine_auto)) +
                 voiceStatus?.engines.orEmpty().map { it.packageName to it.label }
             engineOptions.forEach { (pkg, label) ->
@@ -150,22 +175,10 @@ fun SettingsScreen(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onTestVoice) { Text(stringResource(R.string.settings_test_voice)) }
-                OutlinedButton(onClick = { openTtsSettings(context) }) { Text(stringResource(R.string.settings_tts_system)) }
-            }
-
-            if (availablePairs.size > 1) {
-                HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                SectionTitle(stringResource(R.string.settings_language))
-                availablePairs.forEach { pair ->
-                    Row(
-                        Modifier.fillMaxWidth().clickable { onUpdate { it.copy(pair = pair) } },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = pair == courseSet.pair, onClick = { onUpdate { it.copy(pair = pair) } })
-                        Text(pair)
-                    }
+                OutlinedButton(onClick = onTestVoice, enabled = courseSet != null) {
+                    Text(stringResource(R.string.settings_test_voice))
                 }
+                OutlinedButton(onClick = { openTtsSettings(context) }) { Text(stringResource(R.string.settings_tts_system)) }
             }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -182,23 +195,18 @@ fun SettingsScreen(
                 OutlinedButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/*", "application/octet-stream")) }) {
                     Text(stringResource(R.string.backup_import))
                 }
-                OutlinedButton(onClick = { confirmReset = true }) { Text(stringResource(R.string.settings_reset)) }
+                OutlinedButton(onClick = { confirmReset = true }, enabled = courseSet != null) {
+                    Text(stringResource(R.string.settings_reset))
+                }
             }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             SectionTitle(stringResource(R.string.settings_about))
-            Text(
-                stringResource(
-                    R.string.settings_about_text,
-                    BuildConfig.VERSION_NAME,
-                    courseSet.courses.size,
-                    courseSet.allLessons.size,
-                    courseSet.allWords.size,
-                ),
-            )
-            if (courseSet.attribution.isNotEmpty()) {
+            Text(stringResource(R.string.settings_about_text, BuildConfig.VERSION_NAME))
+            val attribution = courseSet?.attribution.orEmpty()
+            if (attribution.isNotEmpty()) {
                 Text(
-                    courseSet.attribution,
+                    attribution,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

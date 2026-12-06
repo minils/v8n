@@ -25,7 +25,10 @@ import java.time.Duration
 @Config(sdk = [35], qualifiers = "de")
 class AutoBrowseTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    val vocabularyRule = VocabularyRule()
+
+    @get:Rule(order = 1)
     val serviceRule = PlaybackServiceRule()
 
     private val app = ApplicationProvider.getApplicationContext<V8yApp>()

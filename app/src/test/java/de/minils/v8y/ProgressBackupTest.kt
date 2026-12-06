@@ -4,7 +4,6 @@
 package de.minils.v8y
 
 import de.minils.v8y.data.BackupException
-import de.minils.v8y.data.CourseRepository
 import de.minils.v8y.data.Progress
 import de.minils.v8y.data.ProgressBackup
 import de.minils.v8y.data.importablePart
@@ -12,11 +11,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
-import java.io.File
 
 class ProgressBackupTest {
 
-    private val set = CourseRepository.parse(File("src/main/assets/courses/de-ru.json").readText())
+    private val set = deRu
 
     private val progress = Progress()
         .withLessonResult(set.allLessons[0].id, 13, 15, 1_000L)

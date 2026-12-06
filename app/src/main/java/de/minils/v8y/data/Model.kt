@@ -47,6 +47,19 @@ data class CourseSet(
         val rest = courses.filter { it.level !in ids }
         return (known + listOf(null to rest)).filter { it.second.isNotEmpty() }
     }
+
+    companion object {
+        /** No vocabulary: used where something must be shown before one is installed. */
+        val EMPTY = CourseSet(
+            formatVersion = 1,
+            pair = "",
+            baseLanguage = "",
+            targetLanguage = "",
+            baseLanguageName = "",
+            targetLanguageName = "",
+            courses = emptyList(),
+        )
+    }
 }
 
 @Serializable
