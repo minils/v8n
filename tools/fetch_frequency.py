@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "cache" / "ru_frequency_rnc.tsv"
 PAGE = "Appendix:Frequency dictionary of the modern Russian language (the Russian National Corpus)"
 API = "https://en.wiktionary.org/w/api.php"
-USER_AGENT = "v8n-dataset-builder/0.1 (vocabulary trainer dataset tooling)"
+USER_AGENT = "v8y-dataset-builder/0.1 (vocabulary trainer dataset tooling)"
 
 # RNC part-of-speech tags -> the coarse tags used by the dataset.
 POS_MAP = {

@@ -299,7 +299,7 @@ def build(pair: str, openrussian: Path | None) -> int:
         "targetLanguage": cfg["target"],
         "baseLanguageName": cfg["baseName"],
         "targetLanguageName": cfg["targetName"],
-        "attribution": "Word list and example sentences written for v8n. Advanced words selected "
+        "attribution": "Word list and example sentences written for V8Y. Advanced words selected "
         "with the Russian National Corpus frequency list (Lyashevskaya & Sharov) from Wiktionary "
         "(CC BY-SA). Stress marks and translation checks from OpenRussian.org (CC BY-SA 4.0).",
         "levels": levels,

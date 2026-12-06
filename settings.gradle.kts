@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "v8n"
+rootProject.name = "v8y"
 include(":app")

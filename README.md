@@ -1,4 +1,7 @@
-# v8n
+# V8Y
+
+The name is a numeronym of **Vocabulary**: the 8 letters between the V and the Y are
+replaced by an 8.
 
 Android app for learning vocabulary. The first language pair is **German → Russian**;
 the data model and build tooling are language-agnostic so more pairs can be added.
@@ -24,7 +27,7 @@ the data model and build tooling are language-agnostic so more pairs can be adde
   play/pause and skip to the next/previous word; inside the app a mini player shows it.
   Optionally playback continues with the next lesson.
 - **Android Auto:** lessons can be browsed (levels → courses → lessons) and played in the car,
-  including the mistakes ("Üben" tab) and voice search ("play fruit and vegetables on v8n").
+  including the mistakes ("Üben" tab) and voice search ("play fruit and vegetables on V8Y").
 - Stress marks on Russian words, light/dark theme, adjustable speech rate and pauses.
 
 The app works offline. It needs a TTS voice for Russian; if none is installed it shows
@@ -111,7 +114,7 @@ configure a real signing key before publishing.
 ## Project layout
 
 ```
-app/src/main/java/app/v8n/
+app/src/main/java/app/v8y/
   data/     model, JSON loading, progress + settings persistence
   quiz/     question and distractor generation
   tts/      coroutine wrapper around Android TextToSpeech

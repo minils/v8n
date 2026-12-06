@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "app.v8n"
+    namespace = "app.v8y"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.v8n"
+        applicationId = "app.v8y"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.3.0"
+        versionCode = 5
+        versionName = "0.4.0"
     }
 
     buildTypes {
