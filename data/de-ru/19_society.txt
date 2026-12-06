@@ -1,0 +1,39 @@
+@course society
+@level advanced
+@title Gesellschaft und Staat
+@icon 🏛️
+@description Staat, Politik, Geschichte und Zusammenleben
+
+## Staat und Politik
+общество | die Gesellschaft | Современное общество быстро меняется. | Die moderne Gesellschaft verändert sich schnell.
+государство | der Staat | Государство платит пенсии. | Der Staat zahlt die Renten.
+власть | die Macht | Власть меняет людей. | Macht verändert Menschen.
+закон | das Gesetz | Закон один для всех. | Das Gesetz gilt für alle.
+право | das Recht | Каждый имеет право на образование. | Jeder hat ein Recht auf Bildung.
+правительство | die Regierung | Правительство приняло новый закон. | Die Regierung hat ein neues Gesetz verabschiedet.
+президент | der Präsident | Президент выступил по телевизору. | Der Präsident hat im Fernsehen gesprochen.
+выборы | die Wahl | Выборы пройдут в сентябре. | Die Wahl findet im September statt.
+голосовать | wählen, abstimmen | Я всегда голосую. | Ich gehe immer wählen.
+политика | die Politik | Я не интересуюсь политикой. | Ich interessiere mich nicht für Politik.
+партия | die Partei | Какая партия победила? | Welche Partei hat gewonnen?
+гражданин | der Bürger | Он гражданин Германии. | Er ist Bürger Deutschlands.
+свобода | die Freiheit | Свобода слова очень важна. | Meinungsfreiheit ist sehr wichtig.
+безопасность | die Sicherheit | Безопасность детей — главное. | Die Sicherheit der Kinder steht an erster Stelle.
+суд | das Gericht | Дело рассматривает суд. | Das Gericht prüft den Fall.
+
+## Zusammenleben und Geschichte
+народ | das Volk | Русский народ любит праздники. | Das russische Volk liebt Feste.
+население | die Bevölkerung | Население города — миллион человек. | Die Bevölkerung der Stadt beträgt eine Million Menschen.
+пенсия | die Rente | Бабушка получает пенсию. | Die Großmutter bekommt Rente.
+налог | die Steuer | Все должны платить налоги. | Alle müssen Steuern zahlen.
+армия | die Armee | Он служил в армии два года. | Er hat zwei Jahre in der Armee gedient.
+война | der Krieg | Война — это всегда трагедия. | Krieg ist immer eine Tragödie.
+религия | die Religion | В России много религий. | In Russland gibt es viele Religionen.
+традиция | die Tradition | Это старая русская традиция. | Das ist eine alte russische Tradition.
+праздник | das Fest, der Feiertag | Новый год — мой любимый праздник. | Neujahr ist mein Lieblingsfest.
+история | die Geschichte | Я интересуюсь историей России. | Ich interessiere mich für die Geschichte Russlands.
+будущее | die Zukunft | Никто не знает будущее. | Niemand kennt die Zukunft.
+прошлое | die Vergangenheit | Не надо жить прошлым. | Man sollte nicht in der Vergangenheit leben.
+образование | die Bildung | Образование в Германии бесплатное. | Bildung ist in Deutschland kostenlos.
+иностранец | der Ausländer | В Москве много иностранцев. | In Moskau gibt es viele Ausländer.
+родина | die Heimat | Я скучаю по родине. | Ich vermisse meine Heimat.

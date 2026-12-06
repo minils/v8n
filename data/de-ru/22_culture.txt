@@ -1,0 +1,39 @@
+@course culture
+@level advanced
+@title Kultur und Medien
+@icon 🎭
+@description Kunst, Literatur, Theater und Medien
+
+## Kunst und Literatur
+культура | die Kultur | Я интересуюсь русской культурой. | Ich interessiere mich für die russische Kultur.
+искусство | die Kunst | Современное искусство не всем понятно. | Moderne Kunst versteht nicht jeder.
+художник | der Maler | Шагал — известный художник. | Chagall ist ein bekannter Maler.
+картина | das Gemälde | В музее висит его картина. | Im Museum hängt sein Gemälde.
+выставка | die Ausstellung | Мы ходили на выставку. | Wir waren in einer Ausstellung.
+писатель | der Schriftsteller | Толстой — великий русский писатель. | Tolstoi ist ein großer russischer Schriftsteller.
+литература | die Literatur | Я изучаю немецкую литературу. | Ich studiere deutsche Literatur.
+роман | der Roman | Этот роман читается легко. | Dieser Roman liest sich leicht.
+стихи | die Gedichte | Пушкин писал прекрасные стихи. | Puschkin schrieb wunderschöne Gedichte.
+поэт | der Dichter | Ахматова — моя любимая поэтесса. | Achmatowa ist meine Lieblingsdichterin.
+автор | der Autor | Кто автор этой книги? | Wer ist der Autor dieses Buches?
+герой | der Held | Главный герой романа — молодой студент. | Der Held des Romans ist ein junger Student.
+сюжет | die Handlung | Сюжет фильма очень простой. | Die Handlung des Films ist sehr einfach.
+перевод | die Übersetzung | Я читал этот роман в переводе. | Ich habe diesen Roman in Übersetzung gelesen.
+произведение | das Werk | Это лучшее произведение Чехова. | Das ist Tschechows bestes Werk.
+
+## Bühne und Medien
+балет | das Ballett | Мы ходили в Большой театр на балет. | Wir waren im Bolschoi-Theater im Ballett.
+спектакль | die Aufführung | Спектакль длился три часа. | Die Aufführung dauerte drei Stunden.
+сцена | die Bühne | Актёр вышел на сцену. | Der Schauspieler betrat die Bühne.
+актёр | der Schauspieler | Он известный актёр. | Er ist ein bekannter Schauspieler.
+зритель | der Zuschauer | Зрители долго аплодировали. | Die Zuschauer applaudierten lange.
+роль | die Rolle | Она играет главную роль. | Sie spielt die Hauptrolle.
+режиссёр | der Regisseur | Режиссёр снимает новый фильм. | Der Regisseur dreht einen neuen Film.
+оркестр | das Orchester | Оркестр играет Чайковского. | Das Orchester spielt Tschaikowski.
+композитор | der Komponist | Чайковский — великий русский композитор. | Tschaikowski ist ein großer russischer Komponist.
+интервью | das Interview | Актриса дала интервью газете. | Die Schauspielerin gab der Zeitung ein Interview.
+статья | der Artikel | Я прочитал интересную статью. | Ich habe einen interessanten Artikel gelesen.
+журналист | der Journalist | Журналист задаёт министру вопросы. | Der Journalist stellt dem Minister Fragen.
+реклама | die Werbung | По телевизору слишком много рекламы. | Im Fernsehen gibt es zu viel Werbung.
+передача | die Sendung | Это моя любимая передача. | Das ist meine Lieblingssendung.
+сериал | die Serie | Мы смотрим новый сериал. | Wir schauen eine neue Serie.

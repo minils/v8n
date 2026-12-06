@@ -1,0 +1,38 @@
+@course home
+@title Haus und Wohnen
+@icon 🏠
+@description Räume, Möbel und Dinge im Haushalt
+
+## Wohnung und Räume
+дом | das Haus | Наш дом на углу. | Unser Haus ist an der Ecke.
+квартира | die Wohnung | У нас новая квартира. | Wir haben eine neue Wohnung.
+комната | das Zimmer | В квартире три комнаты. | Die Wohnung hat drei Zimmer.
+кухня | die Küche | Мама на кухне. | Mama ist in der Küche.
+спальня | das Schlafzimmer | Спальня очень маленькая. | Das Schlafzimmer ist sehr klein.
+ванная | das Badezimmer | Ванная справа. | Das Badezimmer ist rechts.
+туалет | die Toilette | Где туалет? | Wo ist die Toilette?
+дверь | die Tür | Закрой, пожалуйста, дверь. | Mach bitte die Tür zu.
+окно | das Fenster | Открой окно, здесь жарко. | Mach das Fenster auf, hier ist es heiß.
+стена | die Wand | На стене висит картина. | An der Wand hängt ein Bild.
+пол | der Fußboden | Кошка спит на полу. | Die Katze schläft auf dem Fußboden.
+этаж | das Stockwerk | Я живу на третьем этаже. | Ich wohne im dritten Stock.
+лестница | die Treppe | Лифт не работает, идём по лестнице. | Der Aufzug funktioniert nicht, wir nehmen die Treppe.
+ключ | der Schlüssel | Я потерял ключ. | Ich habe den Schlüssel verloren.
+сад | der Garten | За домом есть сад. | Hinter dem Haus ist ein Garten.
+
+## Möbel und Haushalt
+стол | der Tisch | Ужин на столе. | Das Abendessen steht auf dem Tisch.
+стул | der Stuhl | Возьми стул и садись. | Nimm einen Stuhl und setz dich.
+кровать | das Bett | Кровать очень удобная. | Das Bett ist sehr bequem.
+диван | das Sofa | Папа спит на диване. | Papa schläft auf dem Sofa.
+шкаф | der Schrank | Одежда в шкафу. | Die Kleidung ist im Schrank.
+лампа | die Lampe | Включи лампу. | Mach die Lampe an.
+холодильник | der Kühlschrank | Холодильник пустой. | Der Kühlschrank ist leer.
+плита | der Herd | Суп стоит на плите. | Die Suppe steht auf dem Herd.
+тарелка | der Teller | Положи хлеб на тарелку. | Leg das Brot auf den Teller.
+чашка | die Tasse | Чашку кофе, пожалуйста. | Eine Tasse Kaffee, bitte.
+ложка | der Löffel | Суп едят ложкой. | Suppe isst man mit dem Löffel.
+вилка | die Gabel | У меня нет вилки. | Ich habe keine Gabel.
+нож | das Messer | Этот нож очень острый. | Dieses Messer ist sehr scharf.
+телевизор | der Fernseher | Дети смотрят телевизор. | Die Kinder sehen fern.
+полка | das Regal | Книги стоят на полке. | Die Bücher stehen im Regal.

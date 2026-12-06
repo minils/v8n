@@ -1,0 +1,33 @@
+Course data licence
+===================
+
+The course data of V8Y, that is
+
+  - the course sources in this directory (data/<pair>/), and
+  - the generated course files in app/src/main/assets/courses/,
+
+is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0):
+
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+             (a copy is in data/CC-BY-SA-4.0.txt)
+
+Copyright 2026 minils. The word lists and example sentences were written for V8Y.
+They contain material from the following sources, which are also licensed under
+CC BY-SA:
+
+  - OpenRussian.org dictionary (https://github.com/Badestrand/russian-dictionary),
+    CC BY-SA 4.0: stress marks and translation checks.
+  - Wiktionary, "Frequency dictionary of the modern Russian language (the Russian
+    National Corpus)" by O. Lyashevskaya and S. Sharov
+    (https://en.wiktionary.org/wiki/Appendix:Frequency_dictionary_of_the_modern_Russian_language_(the_Russian_National_Corpus)),
+    CC BY-SA: selection of the advanced words.
+
+If you share the data or material adapted from it, give appropriate credit (for
+example "V8Y course data, CC BY-SA 4.0, based on OpenRussian.org and Wiktionary"),
+link to the licence, indicate changes, and license your adaptations under
+CC BY-SA 4.0 as well.
+
+The program code of V8Y, including the tools in tools/, is licensed under the
+Apache License, Version 2.0 (see LICENSE in the repository root).

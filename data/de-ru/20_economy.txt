@@ -1,0 +1,39 @@
+@course economy
+@level advanced
+@title Wirtschaft und Beruf
+@icon 📈
+@description Wirtschaft, Geld und das Berufsleben
+
+## Wirtschaft und Geld
+экономика | die Wirtschaft | Экономика страны растёт. | Die Wirtschaft des Landes wächst.
+компания | das Unternehmen | Она работает в иностранной компании. | Sie arbeitet in einem ausländischen Unternehmen.
+производство | die Produktion | Производство машин выросло. | Die Autoproduktion ist gestiegen.
+товар | die Ware | Этот товар продаётся везде. | Diese Ware wird überall verkauft.
+услуга | die Dienstleistung | Сколько стоит эта услуга? | Wie viel kostet diese Dienstleistung?
+доход | das Einkommen | У него высокий доход. | Er hat ein hohes Einkommen.
+расхо'ды | die Ausgaben | Расходы на жильё очень большие. | Die Ausgaben für Wohnen sind sehr hoch.
+прибыль | der Gewinn | Фирма получила большую прибыль. | Die Firma hat einen großen Gewinn gemacht.
+кризис | die Krise | Во время кризиса многие потеряли работу. | Während der Krise haben viele ihre Arbeit verloren.
+кредит | der Kredit | Мы взяли кредит на квартиру. | Wir haben einen Kredit für die Wohnung aufgenommen.
+счёт | die Rechnung | Принесите, пожалуйста, счёт. | Bringen Sie bitte die Rechnung.
+рост | das Wachstum | Экономический рост замедлился. | Das Wirtschaftswachstum hat sich verlangsamt.
+развитие | die Entwicklung | Развитие технологий идёт очень быстро. | Die technologische Entwicklung geht sehr schnell voran.
+предприятие | der Betrieb | На предприятии работает тысяча человек. | Im Betrieb arbeiten tausend Menschen.
+завод | die Fabrik | Мой дед всю жизнь работал на заводе. | Mein Großvater hat sein ganzes Leben in der Fabrik gearbeitet.
+
+## Im Berufsleben
+сотрудник | der Mitarbeiter | В нашем отделе десять сотрудников. | In unserer Abteilung gibt es zehn Mitarbeiter.
+руководитель | der Leiter | Руководитель проекта сейчас на встрече. | Der Projektleiter ist gerade in einer Besprechung.
+специалист | der Fachmann | Нам нужен хороший специалист. | Wir brauchen einen guten Fachmann.
+отдел | die Abteilung | Я работаю в отделе продаж. | Ich arbeite in der Vertriebsabteilung.
+договор | der Vertrag | Подпишите договор, пожалуйста. | Unterschreiben Sie bitte den Vertrag.
+документ | das Dokument | Где лежат документы? | Wo liegen die Dokumente?
+заявление | der Antrag | Я написал заявление на отпуск. | Ich habe einen Urlaubsantrag geschrieben.
+срок | die Frist | Срок — до пятницы. | Die Frist läuft bis Freitag.
+задача | die Aufgabe | Это сложная задача. | Das ist eine komplizierte Aufgabe.
+проект | das Projekt | Мы начинаем новый проект. | Wir beginnen ein neues Projekt.
+совещание | die Besprechung | Совещание перенесли на завтра. | Die Besprechung wurde auf morgen verschoben.
+резюме | der Lebenslauf | Отправьте нам ваше резюме. | Schicken Sie uns Ihren Lebenslauf.
+собеседование | das Vorstellungsgespräch | Завтра у меня собеседование. | Morgen habe ich ein Vorstellungsgespräch.
+уволиться | kündigen | Он уволился с работы. | Er hat seine Stelle gekündigt.
+карьера | die Karriere | Она сделала хорошую карьеру. | Sie hat eine gute Karriere gemacht.

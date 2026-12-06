@@ -1,0 +1,38 @@
+@course people
+@title Familie und Menschen
+@icon 👨‍👩‍👧
+@description Familienmitglieder, Freunde und Menschen im Alltag
+
+## Die Familie
+семья | die Familie | У меня большая семья. | Ich habe eine große Familie.
+мама | die Mama | Мама, я дома! | Mama, ich bin zu Hause!
+папа | der Papa | Папа смотрит футбол. | Papa schaut Fußball.
+мать | die Mutter | Моя мать — учительница. | Meine Mutter ist Lehrerin.
+отец | der Vater | Мой отец много работает. | Mein Vater arbeitet viel.
+брат | der Bruder | Мой брат старше меня. | Mein Bruder ist älter als ich.
+сестра | die Schwester | У меня есть младшая сестра. | Ich habe eine jüngere Schwester.
+сын | der Sohn | Их сын учится в школе. | Ihr Sohn geht zur Schule.
+дочь | die Tochter | Наша дочь любит рисовать. | Unsere Tochter malt gern.
+бабушка | die Großmutter | Бабушка живёт в деревне. | Die Großmutter lebt auf dem Land.
+дедушка | der Großvater | Дедушка рассказывает сказку. | Der Großvater erzählt ein Märchen.
+муж | der Ehemann | Мой муж работает в банке. | Mein Mann arbeitet in einer Bank.
+жена | die Ehefrau | Его жена из Германии. | Seine Frau kommt aus Deutschland.
+ребёнок | das Kind | Ребёнок спит. | Das Kind schläft.
+роди'тели | die Eltern | Мои родители скоро приедут. | Meine Eltern kommen bald.
+
+## Menschen um uns
+человек | der Mensch | Он хороший человек. | Er ist ein guter Mensch.
+мужчина | der Mann | Этот мужчина говорит по-немецки. | Dieser Mann spricht Deutsch.
+женщина | die Frau | Женщина покупает цветы. | Die Frau kauft Blumen.
+мальчик | der Junge | Мальчик читает книгу. | Der Junge liest ein Buch.
+девочка | das Mädchen | Девочка поёт песню. | Das Mädchen singt ein Lied.
+друг | der Freund | Мой друг живёт рядом. | Mein Freund wohnt in der Nähe.
+подруга | die Freundin | Я иду в кафе с подругой. | Ich gehe mit einer Freundin ins Café.
+сосед | der Nachbar | Наш сосед очень добрый. | Unser Nachbar ist sehr nett.
+лю'ди | die Leute | На улице много людей. | Auf der Straße sind viele Leute.
+имя | der Name | Как ваше имя? | Wie ist Ihr Name?
+фамилия | der Nachname | Напишите вашу фамилию. | Schreiben Sie Ihren Nachnamen.
+возраст | das Alter | Возраст не важен. | Das Alter ist nicht wichtig.
+гость | der Gast | Сегодня у нас гости. | Heute haben wir Gäste.
+взрослый | der Erwachsene | Билет для взрослого стоит сто рублей. | Eine Karte für einen Erwachsenen kostet hundert Rubel.
+молодой | jung | Он ещё молодой. | Er ist noch jung.

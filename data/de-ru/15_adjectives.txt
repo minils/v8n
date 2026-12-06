@@ -1,0 +1,38 @@
+@course adjectives
+@title Eigenschaften
+@icon ✨
+@description Gegensätze, Gefühle und Charakter
+
+## Gegensätze
+большой | groß | У нас большой дом. | Wir haben ein großes Haus.
+маленький | klein | У меня маленькая собака. | Ich habe einen kleinen Hund.
+новый | neu | У меня новый телефон. | Ich habe ein neues Handy.
+старый | alt | Это старый дом. | Das ist ein altes Haus.
+хороший | gut | Это хороший фильм. | Das ist ein guter Film.
+плохой | schlecht | У него плохое настроение. | Er hat schlechte Laune.
+длинный | lang | Это длинная история. | Das ist eine lange Geschichte.
+короткий | kurz | У неё короткие волосы. | Sie hat kurze Haare.
+высокий | hoch | Это высокое здание. | Das ist ein hohes Gebäude.
+низкий | niedrig | Стол слишком низкий. | Der Tisch ist zu niedrig.
+быстрый | schnell | Это быстрый поезд. | Das ist ein schneller Zug.
+медленный | langsam | Интернет очень медленный. | Das Internet ist sehr langsam.
+лёгкий | leicht | Это лёгкий вопрос. | Das ist eine leichte Frage.
+тяжёлый | schwer | Этот чемодан очень тяжёлый. | Dieser Koffer ist sehr schwer.
+трудный | schwierig | Русский язык трудный? | Ist Russisch schwierig?
+
+## Gefühle und Charakter
+счастливый | glücklich | Она счастливая. | Sie ist glücklich.
+грустный | traurig | Почему ты такой грустный? | Warum bist du so traurig?
+весёлый | fröhlich | У меня весёлый друг. | Ich habe einen fröhlichen Freund.
+добрый | nett | Она очень добрая. | Sie ist sehr nett.
+злой | böse | Злая собака! | Bissiger Hund!
+умный | klug | Он очень умный. | Er ist sehr klug.
+глупый | dumm | Это глупый вопрос. | Das ist eine dumme Frage.
+красивый | schön | Какой красивый парк! | Was für ein schöner Park!
+интересный | interessant | Москва — интересный город. | Moskau ist eine interessante Stadt.
+скучный | langweilig | Урок был скучный. | Der Unterricht war langweilig.
+усталый | müde | У тебя усталый вид. | Du siehst müde aus.
+спокойный | ruhig | Это спокойный район. | Das ist eine ruhige Gegend.
+вежливый | höflich | Будь вежливым! | Sei höflich!
+сильный | stark | Он сильный человек. | Er ist ein starker Mensch.
+слабый | schwach | Чай слишком слабый. | Der Tee ist zu schwach.

@@ -1,0 +1,55 @@
+@course time
+@title Zahlen und Zeit
+@icon 🕒
+@description Zahlen, Wochentage, Monate und Zeitangaben
+
+## Zahlen
+один | eins | У меня один брат. | Ich habe einen Bruder.
+два | zwei | Дайте два билета. | Geben Sie mir zwei Fahrkarten.
+три | drei | Мы ждём уже три часа. | Wir warten schon drei Stunden.
+четыре | vier | В комнате четыре окна. | Im Zimmer sind vier Fenster.
+пять | fünf | Урок начинается в пять. | Der Unterricht beginnt um fünf.
+шесть | sechs | Ему шесть лет. | Er ist sechs Jahre alt.
+семь | sieben | В неделе семь дней. | Eine Woche hat sieben Tage.
+восемь | acht | Восемь плюс два — десять. | Acht plus zwei ist zehn.
+девять | neun | Магазин открыт до девяти. | Der Laden hat bis neun geöffnet.
+десять | zehn | Это стоит десять евро. | Das kostet zehn Euro.
+двадцать | zwanzig | Ей двадцать лет. | Sie ist zwanzig Jahre alt.
+сто | hundert | В книге сто страниц. | Das Buch hat hundert Seiten.
+тысяча | tausend | Билет стоит тысячу рублей. | Die Fahrkarte kostet tausend Rubel.
+ноль | null | Сегодня ноль градусов. | Heute sind es null Grad.
+номер | die Nummer | Какой у тебя номер телефона? | Wie ist deine Telefonnummer?
+
+## Wochentage und Tageszeiten
+понедельник | der Montag | В понедельник я работаю. | Am Montag arbeite ich.
+вторник | der Dienstag | Во вторник у нас урок. | Am Dienstag haben wir Unterricht.
+среда | der Mittwoch | В среду я иду в бассейн. | Am Mittwoch gehe ich ins Schwimmbad.
+четверг | der Donnerstag | В четверг приедет бабушка. | Am Donnerstag kommt die Großmutter.
+пятница | der Freitag | В пятницу мы идём в кино. | Am Freitag gehen wir ins Kino.
+суббота | der Samstag | В субботу я долго сплю. | Am Samstag schlafe ich lange.
+воскресенье | der Sonntag | В воскресенье мы отдыхаем. | Am Sonntag ruhen wir uns aus.
+сегодня | heute | Сегодня хорошая погода. | Heute ist schönes Wetter.
+завтра | morgen | Завтра будет дождь. | Morgen wird es regnen.
+вчера | gestern | Вчера было холодно. | Gestern war es kalt.
+неделя | die Woche | Я был там неделю. | Ich war eine Woche dort.
+день | der Tag | Хорошего дня! | Einen schönen Tag!
+утро | der Morgen | Утром я пью кофе. | Morgens trinke ich Kaffee.
+вечер | der Abend | Вечером мы смотрим фильм. | Abends schauen wir einen Film.
+ночь | die Nacht | Ночью идёт снег. | Nachts schneit es.
+
+## Kalender und Zeitangaben
+час | die Stunde | Фильм идёт два часа. | Der Film dauert zwei Stunden.
+минута | die Minute | Подождите минуту! | Warten Sie eine Minute!
+месяц | der Monat | Я учу русский уже месяц. | Ich lerne schon seit einem Monat Russisch.
+год | das Jahr | С Новым годом! | Frohes neues Jahr!
+время | die Zeit | У меня нет времени. | Ich habe keine Zeit.
+январь | der Januar | В январе очень холодно. | Im Januar ist es sehr kalt.
+март | der März | В марте начинается весна. | Im März beginnt der Frühling.
+май | der Mai | В мае цветут деревья. | Im Mai blühen die Bäume.
+июль | der Juli | В июле мы едем на море. | Im Juli fahren wir ans Meer.
+сентябрь | der September | В сентябре дети идут в школу. | Im September gehen die Kinder zur Schule.
+декабрь | der Dezember | В декабре мы покупаем ёлку. | Im Dezember kaufen wir einen Tannenbaum.
+рано | früh | Я встаю рано. | Ich stehe früh auf.
+поздно | spät | Уже поздно, пора спать. | Es ist schon spät, Zeit zu schlafen.
+сейчас | jetzt | Сейчас я занят. | Jetzt bin ich beschäftigt.
+всегда | immer | Он всегда опаздывает. | Er kommt immer zu spät.

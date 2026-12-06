@@ -1,0 +1,201 @@
+// SPDX-FileCopyrightText: 2026 minils
+// SPDX-License-Identifier: Apache-2.0
+
+package de.minils.v8y
+
+import android.app.Application
+import android.content.Context
+import de.minils.v8y.data.BackupException
+import de.minils.v8y.data.CourseRepository
+import de.minils.v8y.data.CourseSet
+import de.minils.v8y.data.PairImport
+import de.minils.v8y.data.importablePart
+import de.minils.v8y.data.Progress
+import de.minils.v8y.data.ProgressBackup
+import de.minils.v8y.data.ProgressStore
+import de.minils.v8y.data.Settings
+import de.minils.v8y.data.SettingsStore
+import de.minils.v8y.playback.EmojiArtwork
+import de.minils.v8y.playback.LessonAudio
+import de.minils.v8y.playback.LibraryStrings
+import de.minils.v8y.playback.MediaTree
+import de.minils.v8y.playback.PlaybackGuard
+import de.minils.v8y.playback.Playlist
+import de.minils.v8y.playback.Playlists
+import de.minils.v8y.tts.Speaker
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.util.Locale
+
+/** The app's [AppGraph]. */
+val Context.graph: AppGraph get() = (applicationContext as V8yApp).graph
+
+class V8yApp : Application() {
+    val graph: AppGraph by lazy { AppGraph(this) }
+}
+
+/**
+ * Objects that live as long as the app process: data, speech output and the lesson audio.
+ *
+ * Lesson audio must keep playing when the activity is gone (screen off, Android Auto), so it
+ * cannot live in a view model. Everything here is used on the main thread.
+ */
+class AppGraph(private val app: Application) {
+
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    private val repository = CourseRepository(app.assets)
+    private val settingsStore = SettingsStore(app)
+    val settings: StateFlow<Settings> = settingsStore.settings
+
+    val speaker = Speaker(app)
+
+    val availablePairs: List<String> = repository.availablePairs()
+
+    private val _courseSet = MutableStateFlow(loadPair(settings.value.pair))
+    val courseSet: StateFlow<CourseSet> = _courseSet.asStateFlow()
+
+    private var progressStore = ProgressStore(app.filesDir, courseSet.value.pair, scope)
+    private val _progress = MutableStateFlow(progressStore.progress.value)
+    val progress: StateFlow<Progress> = _progress.asStateFlow()
+    private var progressJob: Job? = null
+
+    val targetLocale: Locale get() = Locale.forLanguageTag(courseSet.value.targetLanguage)
+    val baseLocale: Locale get() = Locale.forLanguageTag(courseSet.value.baseLanguage)
+
+    val audio = LessonAudio(
+        scope = scope,
+        speaker = speaker,
+        locales = { targetLocale to baseLocale },
+        settings = { settings.value },
+        nextPlaylist = { Playlists.next(courseSet.value, it) },
+        prefs = app.getSharedPreferences("playback", Context.MODE_PRIVATE),
+    )
+
+    private val guard = PlaybackGuard(app, onPause = { audio.pause() }, onResume = { audio.current.value?.play() })
+
+    private val artwork = EmojiArtwork()
+
+    private var voiceJob: Job? = null
+
+    init {
+        observeProgress()
+        checkVoices()
+        scope.launch { audio.playing.collect(guard::onPlayingChanged) }
+    }
+
+    private fun loadPair(pair: String): CourseSet {
+        val chosen = if (pair in availablePairs) pair else availablePairs.firstOrNull() ?: pair
+        return repository.load(chosen)
+    }
+
+    private fun observeProgress() {
+        progressJob?.cancel()
+        progressJob = scope.launch {
+            progressStore.progress.collect { _progress.value = it }
+        }
+    }
+
+    fun updateProgress(transform: (Progress) -> Progress) = progressStore.update(transform)
+
+    // --- export and import ---------------------------------------------------------
+
+    /** The progress of all bundled language pairs as backup JSON. */
+    fun exportProgress(now: Long = System.currentTimeMillis()): String {
+        val current = courseSet.value.pair
+        val pairs = availablePairs.associateWith { pair ->
+            if (pair == current) progress.value else ProgressStore.read(app.filesDir, pair)
+        }
+        return ProgressBackup.encode(ProgressBackup.create(BuildConfig.VERSION_NAME, now, pairs))
+    }
+
+    /**
+     * Checks a backup and returns what would be imported, per bundled language pair.
+     * Throws [BackupException] if the file cannot be used.
+     */
+    fun prepareImport(text: String): List<PairImport> {
+        val backup = ProgressBackup.decode(text)
+        val imports = backup.pairs
+            .filterKeys { it in availablePairs }
+            .map { (pair, progress) -> importablePart(pair, progress, repository.load(pair)) }
+        if (imports.isEmpty()) throw BackupException(BackupException.Reason.EMPTY)
+        return imports
+    }
+
+    /** Replaces the progress of the imported language pairs. */
+    fun applyImport(imports: List<PairImport>) {
+        val current = courseSet.value.pair
+        for (import in imports) {
+            if (import.pair == current) {
+                progressStore.update { import.progress }
+            } else {
+                ProgressStore(app.filesDir, import.pair, scope).update { import.progress }
+            }
+        }
+    }
+
+    /** (Re)selects the speech engine; call after voices or engines may have changed. */
+    fun checkVoices() {
+        if (voiceJob?.isActive == true) return
+        voiceJob = scope.launch {
+            val status = speaker.prepare(targetLocale, settings.value.ttsEngine)
+            if (!status.targetAvailable) {
+                // Some engines report their voices only a moment after start-up.
+                delay(VOICE_RECHECK_DELAY_MS)
+                speaker.prepare(targetLocale, settings.value.ttsEngine)
+            }
+        }
+    }
+
+    fun updateSettings(transform: (Settings) -> Settings) {
+        val oldPair = settings.value.pair
+        val oldEngine = settings.value.ttsEngine
+        settingsStore.update(transform)
+        if (settings.value.ttsEngine != oldEngine) {
+            voiceJob?.cancel()
+            checkVoices()
+        }
+        val newPair = settings.value.pair
+        if (newPair != oldPair && newPair in availablePairs) {
+            audio.clear()
+            _courseSet.value = loadPair(newPair)
+            progressStore = ProgressStore(app.filesDir, newPair, scope)
+            observeProgress()
+            voiceJob?.cancel()
+            checkVoices()
+        }
+    }
+
+    // --- media library (notification, Android Auto) ----------------------------------
+
+    fun libraryStrings() = LibraryStrings(
+        courses = app.getString(R.string.courses),
+        practice = app.getString(R.string.auto_practice),
+        review = app.getString(R.string.auto_review),
+        words = { n -> app.resources.getQuantityString(R.plurals.word_count, n, n) },
+    )
+
+    fun mediaTree() = MediaTree(courseSet.value, progress.value, libraryStrings(), artwork::png, audio.lastPosition()?.first)
+
+    fun resolvePlaylist(id: String): Playlist? =
+        Playlists.resolve(id, courseSet.value, progress.value, libraryStrings())
+
+    /** Loads the playlist that was played last, if it still exists. */
+    fun restoreLastPlaylist() {
+        if (audio.current.value != null) return
+        val (id, index) = audio.lastPosition() ?: return
+        val playlist = resolvePlaylist(id) ?: return
+        audio.load(playlist, index)
+    }
+
+    private companion object {
+        const val VOICE_RECHECK_DELAY_MS = 1500L
+    }
+}

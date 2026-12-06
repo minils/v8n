@@ -1,0 +1,56 @@
+@course frequent
+@level advanced
+@title Häufige Wörter
+@icon 📊
+@description Sehr häufige Wörter laut Häufigkeitsliste des Russischen Nationalkorpus
+
+## Wichtige Nomen
+жизнь | das Leben | Жизнь в большом городе очень дорогая. | Das Leben in einer Großstadt ist sehr teuer.
+место | der Platz, der Ort | Это место свободно? | Ist dieser Platz frei?
+страна | das Land | Россия — самая большая страна в мире. | Russland ist das größte Land der Welt.
+мир | die Welt | Он хочет увидеть весь мир. | Er möchte die ganze Welt sehen.
+дело | die Angelegenheit | У меня к вам важное дело. | Ich habe eine wichtige Angelegenheit mit Ihnen zu besprechen.
+сторона | die Seite | Магазин на другой стороне улицы. | Das Geschäft ist auf der anderen Straßenseite.
+случай | der Fall | На всякий случай возьми зонт. | Nimm für alle Fälle einen Regenschirm mit.
+сила | die Kraft | У меня больше нет сил. | Ich habe keine Kraft mehr.
+конец | das Ende | В конце фильма все счастливы. | Am Ende des Films sind alle glücklich.
+часть | der Teil | Первая часть книги интереснее второй. | Der erste Teil des Buches ist interessanter als der zweite.
+раз | das Mal | Я был в Москве три раза. | Ich war dreimal in Moskau.
+проблема | das Problem | Это не проблема. | Das ist kein Problem.
+решение | die Entscheidung | Это было трудное решение. | Das war eine schwierige Entscheidung.
+возможность | die Möglichkeit | У нас есть возможность поехать в Сибирь. | Wir haben die Möglichkeit, nach Sibirien zu fahren.
+результат | das Ergebnis | Результат меня удивил. | Das Ergebnis hat mich überrascht.
+
+## Wichtige Adverbien
+уже | schon | Я уже поел. | Ich habe schon gegessen.
+очень | sehr | Это очень важно. | Das ist sehr wichtig.
+тоже | auch | Я тоже хочу пойти. | Ich will auch mitgehen.
+можно | man darf, man kann | Здесь можно курить? | Darf man hier rauchen?
+надо | man muss | Мне надо идти. | Ich muss gehen.
+конечно | natürlich | Конечно, я тебе помогу. | Natürlich helfe ich dir.
+вдруг | plötzlich | Вдруг погас свет. | Plötzlich ging das Licht aus.
+почти | fast | Я почти закончил. | Ich bin fast fertig.
+сразу | sofort | Позвони мне сразу после урока. | Ruf mich sofort nach dem Unterricht an.
+совсем | völlig | Я совсем забыл! | Ich habe es völlig vergessen!
+вообще | überhaupt | Я вообще не люблю кофе. | Ich mag überhaupt keinen Kaffee.
+вместе | zusammen | Давай поужинаем вместе. | Lass uns zusammen zu Abend essen.
+например | zum Beispiel | Я люблю фрукты, например, яблоки. | Ich mag Obst, zum Beispiel Äpfel.
+снова | wieder | Завтра снова будет дождь. | Morgen regnet es wieder.
+наконец | endlich | Наконец наступила весна! | Endlich ist der Frühling da!
+
+## Wie oft und wann?
+иногда | manchmal | Иногда я хожу в бассейн. | Manchmal gehe ich ins Schwimmbad.
+часто | oft | Мы часто встречаемся с друзьями. | Wir treffen uns oft mit Freunden.
+редко | selten | Он редко звонит родителям. | Er ruft selten seine Eltern an.
+обычно | normalerweise | Обычно я встаю в семь. | Normalerweise stehe ich um sieben auf.
+долго | lange | Мы долго ждали автобус. | Wir haben lange auf den Bus gewartet.
+давно | seit Langem | Мы давно не виделись. | Wir haben uns seit Langem nicht gesehen.
+недавно | vor Kurzem | Я недавно переехал. | Ich bin vor Kurzem umgezogen.
+скоро | bald | Скоро Новый год. | Bald ist Neujahr.
+сначала | zuerst | Сначала подумай, потом говори. | Erst denken, dann reden.
+потом | danach, später | Я сделаю это потом. | Ich mache das später.
+однажды | eines Tages | Однажды я встретил его в метро. | Eines Tages traf ich ihn in der U-Bahn.
+особенно | besonders | Я люблю лето, особенно июль. | Ich liebe den Sommer, besonders den Juli.
+действительно | wirklich | Это действительно хорошая идея. | Das ist wirklich eine gute Idee.
+наверное | wahrscheinlich | Наверное, он опоздает. | Wahrscheinlich kommt er zu spät.
+слишком | zu (sehr) | Этот суп слишком горячий. | Diese Suppe ist zu heiß.

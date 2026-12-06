@@ -1,0 +1,56 @@
+@course adjectives-advanced
+@level advanced
+@title Adjektive für Fortgeschrittene
+@icon 🎨
+@description Eigenschaften genauer beschreiben
+
+## Bewerten
+главный | Haupt- | Это главная улица города. | Das ist die Hauptstraße der Stadt.
+важный | wichtig | У меня важная встреча. | Ich habe ein wichtiges Treffen.
+настоящий | echt | Это настоящий друг. | Das ist ein echter Freund.
+известный | bekannt | Это известный ресторан. | Das ist ein bekanntes Restaurant.
+современный | modern | Это современное здание. | Das ist ein modernes Gebäude.
+сложный | kompliziert | Это сложный вопрос. | Das ist eine komplizierte Frage.
+простой | einfach | Рецепт очень простой. | Das Rezept ist sehr einfach.
+серьёзный | ernst | У нас серьёзный разговор. | Wir führen ein ernstes Gespräch.
+странный | seltsam | Какой странный человек! | Was für ein seltsamer Mensch!
+обычный | gewöhnlich | Это был обычный день. | Es war ein gewöhnlicher Tag.
+особый | speziell | У него особый талант. | Er hat ein besonderes Talent.
+необходимый | notwendig | Купи всё необходимое. | Kauf alles Notwendige.
+возможный | möglich | Это вполне возможный вариант. | Das ist eine durchaus mögliche Variante.
+опасный | gefährlich | Это опасный район. | Das ist eine gefährliche Gegend.
+полезный | nützlich | Это полезная информация. | Das ist eine nützliche Information.
+
+## Beschreiben
+огромный | riesig | Москва — огромный город. | Moskau ist eine riesige Stadt.
+глубокий | tief | Это глубокое озеро. | Das ist ein tiefer See.
+широкий | breit | Это широкая река. | Das ist ein breiter Fluss.
+узкий | eng, schmal | Здесь узкие улицы. | Hier sind die Straßen eng.
+тонкий | dünn | Порежь хлеб тонкими кусками. | Schneide das Brot in dünne Scheiben.
+толстый | dick | Он читает толстую книгу. | Er liest ein dickes Buch.
+крепкий | stark, fest | Я люблю крепкий чай. | Ich mag starken Tee.
+гладкий | glatt | Поверхность стола гладкая. | Die Tischoberfläche ist glatt.
+мягкий | weich | Какой мягкий диван! | Was für ein weiches Sofa!
+твёрдый | hart | Это твёрдый сыр. | Das ist ein Hartkäse.
+острый | scharf | Нож очень острый. | Das Messer ist sehr scharf.
+пустой | leer | Холодильник пустой. | Der Kühlschrank ist leer.
+полный | voll | Автобус полный. | Der Bus ist voll.
+тихий | leise, ruhig | Мы живём на тихой улице. | Wir wohnen in einer ruhigen Straße.
+громкий | laut | У него громкий голос. | Er hat eine laute Stimme.
+
+## Charakter
+мудрый | weise | Дедушка — мудрый человек. | Großvater ist ein weiser Mensch.
+наивный | naiv | Не будь таким наивным! | Sei nicht so naiv!
+щедрый | großzügig | Он очень щедрый человек. | Er ist ein sehr großzügiger Mensch.
+строгий | streng | У нас строгий учитель. | Wir haben einen strengen Lehrer.
+грубый | grob, unhöflich | Он был груб с официантом. | Er war unhöflich zum Kellner.
+честный | ehrlich | Он честный человек. | Er ist ein ehrlicher Mensch.
+смелый | mutig | Пожарные — смелые люди. | Feuerwehrleute sind mutige Menschen.
+ленивый | faul | Кот у нас ленивый. | Unser Kater ist faul.
+нервный | nervös | Перед экзаменом я всегда нервничаю. | Vor Prüfungen bin ich immer nervös.
+упрямый | stur | Мой брат очень упрямый. | Mein Bruder ist sehr stur.
+трудолюбивый | fleißig | Она трудолюбивая студентка. | Sie ist eine fleißige Studentin.
+скромный | bescheiden | Он очень скромный. | Er ist sehr bescheiden.
+жадный | geizig | Не будь таким жадным! | Sei nicht so geizig!
+терпеливый | geduldig | Учитель должен быть терпеливым. | Ein Lehrer muss geduldig sein.
+любопытный | neugierig | Дети очень любопытные. | Kinder sind sehr neugierig.

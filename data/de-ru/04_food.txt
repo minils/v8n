@@ -1,0 +1,55 @@
+@course food
+@title Essen und Trinken
+@icon 🍽️
+@description Lebensmittel, Obst und Gemüse, Getränke und Mahlzeiten
+
+## Lebensmittel
+хлеб | das Brot | Я покупаю свежий хлеб. | Ich kaufe frisches Brot.
+масло | die Butter | Хлеб с маслом — это просто и вкусно. | Brot mit Butter ist einfach und lecker.
+сыр | der Käse | Я люблю сыр. | Ich mag Käse.
+мясо | das Fleisch | Он не ест мясо. | Er isst kein Fleisch.
+рыба | der Fisch | На ужин у нас рыба. | Zum Abendessen gibt es Fisch.
+курица | das Hähnchen | Курица с рисом — моё любимое блюдо. | Hähnchen mit Reis ist mein Lieblingsgericht.
+яйцо | das Ei | На завтрак я ем яйцо. | Zum Frühstück esse ich ein Ei.
+рис | der Reis | Рис варится двадцать минут. | Der Reis kocht zwanzig Minuten.
+суп | die Suppe | Бабушка варит суп. | Die Großmutter kocht Suppe.
+соль | das Salz | Передай, пожалуйста, соль. | Gib mir bitte das Salz.
+сахар | der Zucker | Я пью чай без сахара. | Ich trinke Tee ohne Zucker.
+колбаса | die Wurst | На столе лежит колбаса. | Auf dem Tisch liegt Wurst.
+картошка | die Kartoffeln | Мы едим картошку с грибами. | Wir essen Kartoffeln mit Pilzen.
+каша | der Brei | Дети едят кашу на завтрак. | Die Kinder essen Brei zum Frühstück.
+торт | die Torte | Мама купила торт. | Mama hat eine Torte gekauft.
+
+## Obst und Gemüse
+яблоко | der Apfel | Это яблоко очень сладкое. | Dieser Apfel ist sehr süß.
+груша | die Birne | Груша ещё не спелая. | Die Birne ist noch nicht reif.
+банан | die Banane | Ребёнок ест банан. | Das Kind isst eine Banane.
+апельсин | die Orange | Я ем апельсин. | Ich esse eine Orange.
+лимон | die Zitrone | Чай с лимоном, пожалуйста. | Tee mit Zitrone, bitte.
+виноград | die Weintrauben | Виноград очень сладкий. | Die Weintrauben sind sehr süß.
+клубника | die Erdbeeren | Летом мы собираем клубнику. | Im Sommer pflücken wir Erdbeeren.
+помидор | die Tomate | Помидор красный. | Die Tomate ist rot.
+огурец | die Gurke | Я режу огурец для салата. | Ich schneide eine Gurke für den Salat.
+морковь | die Karotte | Морковь полезна для глаз. | Karotten sind gut für die Augen.
+лук | die Zwiebel | Без лука суп невкусный. | Ohne Zwiebeln schmeckt die Suppe nicht.
+капуста | der Kohl | Для борща нужна капуста. | Für Borschtsch braucht man Kohl.
+гриб | der Pilz | В лесу растёт гриб. | Im Wald wächst ein Pilz.
+фру'кты | das Obst | Я покупаю фрукты на рынке. | Ich kaufe Obst auf dem Markt.
+овощи | das Gemüse | Овощи полезны для здоровья. | Gemüse ist gesund.
+
+## Getränke und Mahlzeiten
+вода | das Wasser | Можно стакан воды? | Kann ich ein Glas Wasser haben?
+чай | der Tee | Хочешь чаю? | Möchtest du Tee?
+кофе | der Kaffee | Я пью кофе с молоком. | Ich trinke Kaffee mit Milch.
+молоко | die Milch | Молоко в холодильнике. | Die Milch ist im Kühlschrank.
+сок | der Saft | Я люблю апельсиновый сок. | Ich mag Orangensaft.
+пиво | das Bier | Он заказал пиво. | Er hat ein Bier bestellt.
+вино | der Wein | Это красное вино из Грузии. | Das ist ein Rotwein aus Georgien.
+завтрак | das Frühstück | Завтрак готов! | Das Frühstück ist fertig!
+обед | das Mittagessen | Обед в час дня. | Das Mittagessen ist um ein Uhr.
+ужин | das Abendessen | Что у нас на ужин? | Was gibt es zum Abendessen?
+есть | essen | Я хочу есть. | Ich möchte etwas essen.
+пить | trinken | Что вы будете пить? | Was möchten Sie trinken?
+вкусный | lecker | Суп очень вкусный. | Die Suppe ist sehr lecker.
+голодный | hungrig | Я очень голодный. | Ich bin sehr hungrig.
+стакан | das Glas | Стакан на столе. | Das Glas steht auf dem Tisch.

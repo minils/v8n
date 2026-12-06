@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Zurück</string>
+    <string name="settings">Einstellungen</string>
+
+    <!-- Home -->
+    <string name="courses">Kurse</string>
+    <string name="review_title">Fehler üben</string>
+    <string name="review_none">Keine Fehlerwörter. Sehr gut!</string>
+    <plurals name="review_count">
+        <item quantity="one">%d Wort zum Üben</item>
+        <item quantity="other">%d Wörter zum Üben</item>
+    </plurals>
+    <string name="review_start">Kurzübung starten</string>
+    <string name="course_progress">%1$d von %2$d Lektionen</string>
+    <string name="level_summary">%1$d Wörter · %2$d von %3$d Lektionen erledigt</string>
+
+    <!-- Voice -->
+    <string name="voice_missing_title">Keine Stimme für %1$s</string>
+    <string name="voice_missing_text">Installiere die Sprachdaten in den Einstellungen der Sprachausgabe, damit die Lektionen vorgelesen werden können.</string>
+    <string name="voice_install">Stimme installieren</string>
+    <string name="voice_recheck">Erneut prüfen</string>
+    <string name="voice_missing_engine">Die Sprachausgabe „%1$s“ hat keine Stimme für diese Sprache. Wähle in den Einstellungen eine andere Sprachausgabe oder installiere die Stimme.</string>
+
+    <!-- Course -->
+    <string name="lesson_number">Lektion %d</string>
+    <plurals name="word_count">
+        <item quantity="one">%d Wort</item>
+        <item quantity="other">%d Wörter</item>
+    </plurals>
+    <string name="lesson_best">Bestes Ergebnis: %1$d/%2$d</string>
+
+    <!-- Lesson -->
+    <string name="phase_listen">1 · Hören</string>
+    <string name="phase_quiz">2 · Abfrage</string>
+    <string name="phase_result">Ergebnis</string>
+    <string name="word_of">Wort %1$d von %2$d</string>
+    <string name="play">Abspielen</string>
+    <string name="pause">Pause</string>
+    <string name="previous">Vorheriges Wort</string>
+    <string name="next_word">Nächstes Wort</string>
+    <string name="to_quiz">Weiter zur Abfrage</string>
+    <string name="listen_hint">Hör dir alle Wörter und Beispielsätze an und teste dich danach.</string>
+    <string name="all_words">Alle Wörter</string>
+
+    <!-- Quiz -->
+    <string name="question_of">Frage %1$d von %2$d</string>
+    <string name="choose_translation">Wähle die richtige Übersetzung</string>
+    <string name="speak">Vorlesen</string>
+    <string name="correct">Richtig!</string>
+    <string name="wrong">Leider falsch – richtig ist: %1$s</string>
+    <string name="next">Weiter</string>
+    <string name="finish">Fertig</string>
+    <string name="review_header">Kurzübung</string>
+
+    <!-- Result -->
+    <string name="result_score">%1$d von %2$d richtig</string>
+    <string name="result_perfect">Perfekt! Du kennst alle Wörter.</string>
+    <string name="result_good">Gut gemacht! Übe die markierten Wörter noch einmal.</string>
+    <string name="result_more">Dranbleiben – übe die markierten Wörter und versuche es erneut.</string>
+    <string name="result_wrong_words">Zum Üben markiert</string>
+    <string name="result_review_progress">Wörter verschwinden aus der Übungsliste, wenn du sie %d-mal hintereinander richtig beantwortest.</string>
+    <string name="repeat_lesson">Lektion wiederholen</string>
+    <string name="repeat_quiz">Abfrage wiederholen</string>
+    <string name="next_lesson">Nächste Lektion</string>
+    <string name="back_to_course">Zurück zum Kurs</string>
+    <string name="practise_mistakes">Fehler üben</string>
+    <string name="back_to_home">Zur Übersicht</string>
+
+    <!-- Settings -->
+    <string name="settings_speech">Sprachausgabe</string>
+    <string name="settings_rate">Sprechtempo: %1$.1f×</string>
+    <string name="settings_pause">Pause zwischen den Teilen: %1$.1f s</string>
+    <string name="settings_auto_question">Wort in der Abfrage vorlesen</string>
+    <string name="settings_auto_example">Beispielsatz nach der Antwort vorlesen</string>
+    <string name="settings_test_voice">Stimme testen</string>
+    <string name="settings_tts_system">Einstellungen der Sprachausgabe</string>
+    <string name="settings_engine">Sprachausgabe-Engine</string>
+    <string name="settings_engine_auto">Automatisch (empfohlen)</string>
+    <string name="settings_engine_ok">Verwendet: %1$s · Stimme für %2$s vorhanden</string>
+    <string name="settings_engine_missing">Verwendet: %1$s · keine Stimme für %2$s</string>
+    <string name="settings_engine_none">Keine Sprachausgabe gefunden</string>
+    <string name="settings_language">Sprachkurs</string>
+    <string name="settings_progress">Fortschritt</string>
+    <string name="settings_reset">Fortschritt zurücksetzen</string>
+    <string name="settings_reset_confirm">Alle Lektionsergebnisse und markierten Wörter dieses Kurses löschen?</string>
+    <string name="settings_reset_done">Fortschritt zurückgesetzt</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete">Löschen</string>
+    <string name="settings_about">Über</string>
+    <string name="settings_about_text">V8Y %1$s · %2$d Kurse, %3$d Lektionen, %4$d Wörter.</string>
+    <string name="settings_license">V8Y ist freie Software unter der Apache License 2.0. Die Kursdaten stehen unter CC BY-SA 4.0.</string>
+    <string name="settings_licenses">Lizenzen</string>
+    <string name="licenses_title">Lizenzen</string>
+    <string name="licenses_libraries">V8Y verwendet AndroidX, Jetpack Compose, Media3 und kotlinx.serialization, alle unter der Apache License 2.0.</string>
+    <string name="close">Schließen</string>
+    <string name="now_playing_word">%1$d/%2$d · %3$s – %4$s</string>
+    <string name="now_playing_close">Beenden und schließen</string>
+    <string name="settings_continue_playback">Im Hintergrund (Benachrichtigung, Android Auto) mit der nächsten Lektion weitermachen</string>
+    <string name="auto_practice">Üben</string>
+    <string name="auto_review">Fehlerwörter anhören</string>
+    <string name="backup_hint">Erledigte Lektionen und Fehlerwörter als JSON-Datei sichern, z. B. für ein neues Gerät, oder wieder einlesen.</string>
+    <string name="backup_export">Fortschritt exportieren</string>
+    <string name="backup_import">Fortschritt importieren</string>
+    <string name="backup_file_name">v8y-fortschritt-%1$s.json</string>
+    <string name="backup_exported">Fortschritt exportiert.</string>
+    <string name="backup_imported">Fortschritt importiert.</string>
+    <string name="backup_import_title">Fortschritt importieren?</string>
+    <string name="backup_import_summary">Die Datei enthält %1$d erledigte Lektionen und %2$d Fehlerwörter.</string>
+    <string name="backup_import_skipped">%1$d Einträge gehören zu Lektionen oder Wörtern, die es in dieser Version nicht gibt, und werden übersprungen.</string>
+    <string name="backup_import_replace">Dein aktueller Fortschritt wird dabei ersetzt.</string>
+    <string name="backup_import_confirm">Importieren</string>
+    <string name="backup_error_invalid">Die Datei ist keine gültige JSON-Datei.</string>
+    <string name="backup_error_not_backup">Die Datei ist keine V8Y-Fortschrittsdatei.</string>
+    <string name="backup_error_too_new">Die Datei stammt aus einer neueren V8Y-Version. Bitte aktualisiere die App.</string>
+    <string name="backup_error_empty">Die Datei enthält keinen Fortschritt für die Kurse dieser App.</string>
+    <string name="backup_error_read">Die Datei konnte nicht gelesen werden.</string>
+    <string name="backup_error_write">Die Datei konnte nicht gespeichert werden.</string>
+</resources>

@@ -1,0 +1,38 @@
+@course nature
+@title Natur und Wetter
+@icon 🌦️
+@description Wetter, Jahreszeiten, Landschaft und Tiere
+
+## Wetter und Jahreszeiten
+погода | das Wetter | Какая сегодня погода? | Wie ist das Wetter heute?
+дождь | der Regen | Идёт дождь. | Es regnet.
+снег | der Schnee | Дети любят снег. | Kinder lieben Schnee.
+ветер | der Wind | Сегодня сильный ветер. | Heute weht ein starker Wind.
+облако | die Wolke | На небе ни облака. | Am Himmel ist keine Wolke.
+небо | der Himmel | На небе много звёзд. | Am Himmel sind viele Sterne.
+холодно | kalt | На улице холодно. | Draußen ist es kalt.
+тепло | warm | Сегодня тепло. | Heute ist es warm.
+жарко | heiß | Летом очень жарко. | Im Sommer ist es sehr heiß.
+зима | der Winter | Зима в России долгая. | Der Winter in Russland ist lang.
+весна | der Frühling | Весной всё цветёт. | Im Frühling blüht alles.
+лето | der Sommer | Лето — моё любимое время года. | Der Sommer ist meine liebste Jahreszeit.
+осень | der Herbst | Осенью падают листья. | Im Herbst fallen die Blätter.
+градус | das Grad | Сегодня двадцать градусов. | Heute sind es zwanzig Grad.
+гроза | das Gewitter | Ночью была гроза. | In der Nacht gab es ein Gewitter.
+
+## Landschaft und Tiere
+лес | der Wald | Мы собираем грибы в лесу. | Wir sammeln Pilze im Wald.
+дерево | der Baum | Во дворе растёт старое дерево. | Im Hof wächst ein alter Baum.
+цветок | die Blume | Этот цветок хорошо пахнет. | Diese Blume duftet gut.
+трава | das Gras | Дети сидят на траве. | Die Kinder sitzen im Gras.
+собака | der Hund | Собака лает. | Der Hund bellt.
+кошка | die Katze | У меня есть кошка. | Ich habe eine Katze.
+птица | der Vogel | Птица поёт на дереве. | Ein Vogel singt auf dem Baum.
+лошадь | das Pferd | Лошадь бежит по полю. | Das Pferd läuft über das Feld.
+корова | die Kuh | Корова даёт молоко. | Die Kuh gibt Milch.
+медведь | der Bär | В лесу живёт медведь. | Im Wald lebt ein Bär.
+поле | das Feld | За деревней большое поле. | Hinter dem Dorf ist ein großes Feld.
+деревня | das Dorf | Деревня очень маленькая. | Das Dorf ist sehr klein.
+животное | das Tier | Какое твоё любимое животное? | Was ist dein Lieblingstier?
+земля | die Erde | Земля круглая. | Die Erde ist rund.
+звезда | der Stern | Ночью видно звёзды. | Nachts sieht man die Sterne.

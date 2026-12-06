@@ -1,0 +1,39 @@
+@course mind
+@level advanced
+@title Denken und Sprechen
+@icon 💭
+@description Gedanken, Meinungen und Verben des Denkens und Sagens
+
+## Gedanken und Meinungen
+мысль | der Gedanke | Мне пришла в голову хорошая мысль. | Mir ist ein guter Gedanke gekommen.
+идея | die Idee | Отличная идея! | Tolle Idee!
+мнение | die Meinung | Я хочу знать ваше мнение. | Ich möchte Ihre Meinung wissen.
+взгляд | der Blick | Она бросила на меня быстрый взгляд. | Sie warf mir einen schnellen Blick zu.
+смысл | der Sinn | В этом нет смысла. | Das ergibt keinen Sinn.
+внимание | die Aufmerksamkeit | Спасибо за внимание! | Danke für Ihre Aufmerksamkeit!
+разговор | das Gespräch | У нас был долгий разговор. | Wir hatten ein langes Gespräch.
+понятие | der Begriff | Это понятие трудно объяснить. | Dieser Begriff ist schwer zu erklären.
+знание | das Wissen | Знание языков помогает в работе. | Sprachkenntnisse helfen im Beruf.
+опыт | die Erfahrung | У него большой опыт работы. | Er hat viel Berufserfahrung.
+память | das Gedächtnis | У бабушки хорошая память. | Die Großmutter hat ein gutes Gedächtnis.
+причина | der Grund | Какая причина опоздания? | Was ist der Grund für die Verspätung?
+цель | das Ziel | Моя цель — свободно говорить по-русски. | Mein Ziel ist es, fließend Russisch zu sprechen.
+пример | das Beispiel | Приведите пример. | Nennen Sie ein Beispiel.
+ошибка | der Fehler | Я сделал ошибку. | Ich habe einen Fehler gemacht.
+
+## Denken und Sagen
+считать | meinen, halten für | Я считаю, что это правильно. | Ich halte das für richtig.
+казаться | scheinen | Мне кажется, что будет дождь. | Es scheint mir, dass es regnen wird.
+объяснять | erklären | Учитель хорошо объясняет. | Der Lehrer erklärt gut.
+решать | entscheiden, lösen | Каждый решает сам. | Jeder entscheidet selbst.
+замечать | bemerken | Он ничего не замечает. | Er bemerkt nichts.
+узнавать | erfahren | Я узнаю новости из интернета. | Ich erfahre die Neuigkeiten aus dem Internet.
+вспоминать | zurückdenken an | Я часто вспоминаю детство. | Ich denke oft an meine Kindheit zurück.
+соглашаться | zustimmen | Он никогда не соглашается со мной. | Er stimmt mir nie zu.
+обещать | versprechen | Обещаю, я приду. | Ich verspreche, dass ich komme.
+предлагать | vorschlagen | Я предлагаю пойти в парк. | Ich schlage vor, in den Park zu gehen.
+сообщать | melden, mitteilen | Радио сообщает о пробках. | Das Radio meldet Staus.
+верить | glauben | Я тебе верю. | Ich glaube dir.
+сомневаться | zweifeln | Я сомневаюсь, что он придёт. | Ich bezweifle, dass er kommt.
+ошибаться | sich irren | Все иногда ошибаются. | Jeder irrt sich manchmal.
+спорить | streiten | Мы часто спорим о политике. | Wir streiten oft über Politik.

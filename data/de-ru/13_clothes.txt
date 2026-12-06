@@ -1,0 +1,38 @@
+@course clothes
+@title Kleidung und Farben
+@icon 👕
+@description Kleidungsstücke, Größen und Farben
+
+## Kleidung
+одежда | die Kleidung | Я покупаю новую одежду. | Ich kaufe neue Kleidung.
+рубашка | das Hemd | Эта рубашка мне мала. | Dieses Hemd ist mir zu klein.
+брюки | die Hose | Брюки слишком длинные. | Die Hose ist zu lang.
+платье | das Kleid | Какое красивое платье! | Was für ein schönes Kleid!
+юбка | der Rock | Она носит короткую юбку. | Sie trägt einen kurzen Rock.
+куртка | die Jacke | Надень куртку, холодно. | Zieh eine Jacke an, es ist kalt.
+пальто | der Mantel | Зимой я ношу тёплое пальто. | Im Winter trage ich einen warmen Mantel.
+обувь | die Schuhe | Снимите обувь, пожалуйста. | Ziehen Sie bitte die Schuhe aus.
+сапоги' | die Stiefel | Зимой нужны тёплые сапоги. | Im Winter braucht man warme Stiefel.
+шапка | die Mütze | Без шапки холодно. | Ohne Mütze ist es kalt.
+носки' | die Socken | Где мои носки? | Wo sind meine Socken?
+футболка | das T-Shirt | Летом я ношу футболку. | Im Sommer trage ich ein T-Shirt.
+свитер | der Pullover | Бабушка связала мне свитер. | Die Großmutter hat mir einen Pullover gestrickt.
+размер | die Größe | Какой у вас размер? | Welche Größe haben Sie?
+носить | tragen | Он носит очки. | Er trägt eine Brille.
+
+## Farben
+цвет | die Farbe | Какой твой любимый цвет? | Was ist deine Lieblingsfarbe?
+красный | rot | У меня красная машина. | Ich habe ein rotes Auto.
+синий | blau | Море синее. | Das Meer ist blau.
+голубой | hellblau | Она купила голубое платье. | Sie hat ein hellblaues Kleid gekauft.
+зелёный | grün | Зелёный свет — можно идти. | Grünes Licht – man darf gehen.
+жёлтый | gelb | Банан жёлтый. | Die Banane ist gelb.
+белый | weiß | Снег белый. | Der Schnee ist weiß.
+чёрный | schwarz | Я пью чёрный кофе. | Ich trinke schwarzen Kaffee.
+серый | grau | Сегодня серое небо. | Heute ist der Himmel grau.
+коричневый | braun | У него коричневые ботинки. | Er hat braune Schuhe.
+розовый | rosa | Девочка любит розовый цвет. | Das Mädchen mag die Farbe Rosa.
+оранжевый | orange | Апельсин оранжевый. | Die Orange ist orange.
+фиолетовый | lila | Эти цветы фиолетовые. | Diese Blumen sind lila.
+тёмный | dunkel | У неё тёмные волосы. | Sie hat dunkle Haare.
+светлый | hell | Это светлая комната. | Das ist ein helles Zimmer.
