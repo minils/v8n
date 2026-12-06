@@ -1,10 +1,19 @@
 {
- "formatVersion": 1,
+ "format": "v8y-vocabulary",
+ "formatVersion": 2,
  "pair": "de-ru",
- "baseLanguage": "de",
- "targetLanguage": "ru",
- "baseLanguageName": "Deutsch",
- "targetLanguageName": "Русский",
+ "version": 1,
+ "languages": {
+  "from": {
+   "code": "de",
+   "name": "Deutsch"
+  },
+  "to": {
+   "code": "ru",
+   "name": "Russisch"
+  }
+ },
+ "license": "CC-BY-SA-4.0",
  "attribution": "Word list and example sentences written for V8Y. Advanced words selected with the Russian National Corpus frequency list (Lyashevskaya & Sharov) from Wiktionary (CC BY-SA). Stress marks and translation checks from OpenRussian.org (CC BY-SA 4.0). Course data licensed under CC BY-SA 4.0.",
  "levels": [
   {
@@ -294,6 +303,138 @@
        "pos": "other"
       }
      ]
+    },
+    {
+     "id": "basics.3",
+     "title": "Wessen, welcher, woher?",
+     "words": [
+      {
+       "id": "basics.ono",
+       "target": "оно",
+       "targetAccented": "оно́",
+       "base": "es",
+       "exampleTarget": "Какое красивое море! Оно такое синее.",
+       "exampleBase": "Was für ein schönes Meer! Es ist so blau.",
+       "pos": "other"
+      },
+      {
+       "id": "basics.moy",
+       "target": "мой",
+       "base": "mein",
+       "exampleTarget": "Это мой дом.",
+       "exampleBase": "Das ist mein Haus.",
+       "pos": "adj"
+      },
+      {
+       "id": "basics.tvoy",
+       "target": "твой",
+       "base": "dein",
+       "exampleTarget": "Это твой телефон?",
+       "exampleBase": "Ist das dein Telefon?",
+       "pos": "adj"
+      },
+      {
+       "id": "basics.ego",
+       "target": "его",
+       "targetAccented": "его́",
+       "base": "sein (von ihm)",
+       "exampleTarget": "Это его машина.",
+       "exampleBase": "Das ist sein Auto.",
+       "pos": "other"
+      },
+      {
+       "id": "basics.eyo",
+       "target": "её",
+       "base": "ihr (von ihr)",
+       "exampleTarget": "Её сестра живёт в Москве.",
+       "exampleBase": "Ihre Schwester wohnt in Moskau.",
+       "pos": "other"
+      },
+      {
+       "id": "basics.nash",
+       "target": "наш",
+       "base": "unser",
+       "exampleTarget": "Наш дом рядом с парком.",
+       "exampleBase": "Unser Haus ist neben dem Park.",
+       "pos": "other"
+      },
+      {
+       "id": "basics.vash",
+       "target": "ваш",
+       "base": "euer / Ihr",
+       "exampleTarget": "Ваш паспорт, пожалуйста.",
+       "exampleBase": "Ihren Pass, bitte.",
+       "pos": "other"
+      },
+      {
+       "id": "basics.ikh",
+       "target": "их",
+       "base": "ihr (von ihnen)",
+       "exampleTarget": "Их дети уже взрослые.",
+       "exampleBase": "Ihre Kinder sind schon erwachsen.",
+       "pos": "other"
+      },
+      {
+       "id": "basics.svoy",
+       "target": "свой",
+       "base": "eigener",
+       "exampleTarget": "У каждого свой вкус.",
+       "exampleBase": "Jeder hat seinen eigenen Geschmack.",
+       "pos": "adj"
+      },
+      {
+       "id": "basics.etot",
+       "target": "этот",
+       "targetAccented": "э́тот",
+       "base": "dieser",
+       "exampleTarget": "Этот автобус идёт в центр?",
+       "exampleBase": "Fährt dieser Bus ins Zentrum?",
+       "pos": "other"
+      },
+      {
+       "id": "basics.tot",
+       "target": "тот",
+       "base": "jener",
+       "exampleTarget": "Мне нравится тот дом.",
+       "exampleBase": "Mir gefällt jenes Haus.",
+       "pos": "other"
+      },
+      {
+       "id": "basics.chey",
+       "target": "чей",
+       "base": "wessen",
+       "exampleTarget": "Чей это зонт?",
+       "exampleBase": "Wessen Regenschirm ist das?",
+       "pos": "other"
+      },
+      {
+       "id": "basics.kakoy",
+       "target": "какой",
+       "targetAccented": "како́й",
+       "base": "welcher",
+       "exampleTarget": "Какой твой любимый цвет?",
+       "exampleBase": "Welche ist deine Lieblingsfarbe?",
+       "pos": "adj"
+      },
+      {
+       "id": "basics.otkuda",
+       "target": "откуда",
+       "targetAccented": "отку́да",
+       "base": "woher",
+       "exampleTarget": "Откуда вы?",
+       "exampleBase": "Woher kommen Sie?",
+       "pos": "other"
+      },
+      {
+       "id": "basics.zachem",
+       "target": "зачем",
+       "targetAccented": "заче́м",
+       "base": "wozu",
+       "exampleTarget": "Зачем ты это сделал?",
+       "exampleBase": "Wozu hast du das gemacht?",
+       "pos": "other"
+      }
+     ]
     }
    ]
   },
@@ -574,6 +715,145 @@
        "base": "jung",
        "exampleTarget": "Он ещё молодой.",
        "exampleBase": "Er ist noch jung.",
+       "pos": "adj"
+      }
+     ]
+    },
+    {
+     "id": "people.3",
+     "title": "Verwandte",
+     "words": [
+      {
+       "id": "people.deti",
+       "target": "дети",
+       "targetAccented": "де́ти",
+       "base": "die Kinder",
+       "exampleTarget": "Наши дети ходят в школу.",
+       "exampleBase": "Unsere Kinder gehen zur Schule.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.vnuk",
+       "target": "внук",
+       "base": "der Enkel",
+       "exampleTarget": "Бабушка гуляет с внуком.",
+       "exampleBase": "Die Großmutter geht mit dem Enkel spazieren.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.vnuchka",
+       "target": "внучка",
+       "targetAccented": "вну́чка",
+       "base": "die Enkelin",
+       "exampleTarget": "Внучка часто звонит дедушке.",
+       "exampleBase": "Die Enkelin ruft den Großvater oft an.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.dyadya",
+       "target": "дядя",
+       "targetAccented": "дя́дя",
+       "base": "der Onkel",
+       "exampleTarget": "Мой дядя работает врачом.",
+       "exampleBase": "Mein Onkel arbeitet als Arzt.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.tyotya",
+       "target": "тётя",
+       "base": "die Tante",
+       "exampleTarget": "Тётя прислала нам подарок.",
+       "exampleBase": "Die Tante hat uns ein Geschenk geschickt.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.plemyannik",
+       "target": "племянник",
+       "targetAccented": "племя́нник",
+       "base": "der Neffe",
+       "exampleTarget": "Мой племянник учится в университете.",
+       "exampleBase": "Mein Neffe studiert an der Universität.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.plemyannitsa",
+       "target": "племянница",
+       "targetAccented": "племя́нница",
+       "base": "die Nichte",
+       "exampleTarget": "Племянница приедет к нам летом.",
+       "exampleBase": "Die Nichte kommt im Sommer zu uns.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.dvoyurodnyy-brat",
+       "target": "двоюродный брат",
+       "targetAccented": "двою́родный брат",
+       "base": "der Cousin",
+       "exampleTarget": "Мой двоюродный брат живёт в Сибири.",
+       "exampleBase": "Mein Cousin wohnt in Sibirien.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.dvoyurodnaya-sestra",
+       "target": "двоюродная сестра",
+       "targetAccented": "двою́родная сестра́",
+       "base": "die Cousine",
+       "exampleTarget": "Это моя двоюродная сестра.",
+       "exampleBase": "Das ist meine Cousine.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.rodstvennik",
+       "target": "родственник",
+       "targetAccented": "ро́дственник",
+       "base": "der Verwandte",
+       "exampleTarget": "У нас много родственников.",
+       "exampleBase": "Wir haben viele Verwandte.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.zhenikh",
+       "target": "жених",
+       "targetAccented": "жени́х",
+       "base": "der Bräutigam",
+       "exampleTarget": "Жених очень волнуется.",
+       "exampleBase": "Der Bräutigam ist sehr aufgeregt.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.nevesta",
+       "target": "невеста",
+       "targetAccented": "неве́ста",
+       "base": "die Braut",
+       "exampleTarget": "Невеста в белом платье.",
+       "exampleBase": "Die Braut trägt ein weißes Kleid.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.bliznetsy",
+       "target": "близнецы",
+       "targetAccented": "близнецы́",
+       "base": "die Zwillinge",
+       "exampleTarget": "Мои братья — близнецы.",
+       "exampleBase": "Meine Brüder sind Zwillinge.",
+       "pos": "noun"
+      },
+      {
+       "id": "people.starshiy",
+       "target": "старший",
+       "targetAccented": "ста́рший",
+       "base": "älter",
+       "exampleTarget": "Это мой старший брат.",
+       "exampleBase": "Das ist mein älterer Bruder.",
+       "pos": "adj"
+      },
+      {
+       "id": "people.mladshiy",
+       "target": "младший",
+       "targetAccented": "мла́дший",
+       "base": "jünger",
+       "exampleTarget": "Моя младшая сестра ещё в школе.",
+       "exampleBase": "Meine jüngere Schwester geht noch zur Schule.",
        "pos": "adj"
       }
      ]
@@ -908,56 +1188,58 @@
        "pos": "noun"
       },
       {
-       "id": "time.yanvar",
-       "target": "январь",
-       "targetAccented": "янва́рь",
-       "base": "der Januar",
-       "exampleTarget": "В январе очень холодно.",
-       "exampleBase": "Im Januar ist es sehr kalt.",
+       "id": "time.sekunda",
+       "target": "секунда",
+       "targetAccented": "секу́нда",
+       "base": "die Sekunde",
+       "exampleTarget": "Подожди секунду!",
+       "exampleBase": "Warte eine Sekunde!",
        "pos": "noun"
       },
       {
-       "id": "time.mart",
-       "target": "март",
-       "base": "der März",
-       "exampleTarget": "В марте начинается весна.",
-       "exampleBase": "Im März beginnt der Frühling.",
+       "id": "time.chasy",
+       "target": "часы",
+       "targetAccented": "часы́",
+       "base": "die Uhr",
+       "exampleTarget": "Мои часы спешат.",
+       "exampleBase": "Meine Uhr geht vor.",
        "pos": "noun"
       },
       {
-       "id": "time.may",
-       "target": "май",
-       "base": "der Mai",
-       "exampleTarget": "В мае цветут деревья.",
-       "exampleBase": "Im Mai blühen die Bäume.",
+       "id": "time.polden",
+       "target": "полдень",
+       "targetAccented": "по́лдень",
+       "base": "der Mittag",
+       "exampleTarget": "Встретимся в полдень.",
+       "exampleBase": "Treffen wir uns am Mittag.",
        "pos": "noun"
       },
       {
-       "id": "time.iyul",
-       "target": "июль",
-       "targetAccented": "ию́ль",
-       "base": "der Juli",
-       "exampleTarget": "В июле мы едем на море.",
-       "exampleBase": "Im Juli fahren wir ans Meer.",
+       "id": "time.polnoch",
+       "target": "полночь",
+       "targetAccented": "по́лночь",
+       "base": "die Mitternacht",
+       "exampleTarget": "Магазин открыт до полуночи.",
+       "exampleBase": "Der Laden hat bis Mitternacht geöffnet.",
        "pos": "noun"
       },
       {
-       "id": "time.sentyabr",
-       "target": "сентябрь",
-       "targetAccented": "сентя́брь",
-       "base": "der September",
-       "exampleTarget": "В сентябре дети идут в школу.",
-       "exampleBase": "Im September gehen die Kinder zur Schule.",
-       "pos": "noun"
+       "id": "time.pozavchera",
+       "target": "позавчера",
+       "targetAccented": "позавчера́",
+       "base": "vorgestern",
+       "exampleTarget": "Позавчера был мой день рождения.",
+       "exampleBase": "Vorgestern war mein Geburtstag.",
+       "pos": "other"
       },
       {
-       "id": "time.dekabr",
-       "target": "декабрь",
-       "targetAccented": "дека́брь",
-       "base": "der Dezember",
-       "exampleTarget": "В декабре мы покупаем ёлку.",
-       "exampleBase": "Im Dezember kaufen wir einen Tannenbaum.",
-       "pos": "noun"
+       "id": "time.poslezavtra",
+       "target": "послезавтра",
+       "targetAccented": "послеза́втра",
+       "base": "übermorgen",
+       "exampleTarget": "Послезавтра мы уезжаем.",
+       "exampleBase": "Übermorgen reisen wir ab.",
+       "pos": "other"
       },
       {
        "id": "time.rano",
@@ -994,6 +1276,566 @@
        "exampleTarget": "Он всегда опаздывает.",
        "exampleBase": "Er kommt immer zu spät.",
        "pos": "other"
+      }
+     ]
+    },
+    {
+     "id": "time.4",
+     "title": "Zahlen von 11 bis 80",
+     "words": [
+      {
+       "id": "time.odinnadtsat",
+       "target": "одиннадцать",
+       "targetAccented": "оди́ннадцать",
+       "base": "elf",
+       "exampleTarget": "Сыну одиннадцать лет.",
+       "exampleBase": "Der Sohn ist elf Jahre alt.",
+       "pos": "other"
+      },
+      {
+       "id": "time.dvenadtsat",
+       "target": "двенадцать",
+       "targetAccented": "двена́дцать",
+       "base": "zwölf",
+       "exampleTarget": "В году двенадцать месяцев.",
+       "exampleBase": "Ein Jahr hat zwölf Monate.",
+       "pos": "other"
+      },
+      {
+       "id": "time.trinadtsat",
+       "target": "тринадцать",
+       "targetAccented": "трина́дцать",
+       "base": "dreizehn",
+       "exampleTarget": "В группе тринадцать студентов.",
+       "exampleBase": "In der Gruppe sind dreizehn Studenten.",
+       "pos": "other"
+      },
+      {
+       "id": "time.chetyrnadtsat",
+       "target": "четырнадцать",
+       "targetAccented": "четы́рнадцать",
+       "base": "vierzehn",
+       "exampleTarget": "Поезд уходит в четырнадцать часов.",
+       "exampleBase": "Der Zug fährt um vierzehn Uhr ab.",
+       "pos": "other"
+      },
+      {
+       "id": "time.pyatnadtsat",
+       "target": "пятнадцать",
+       "targetAccented": "пятна́дцать",
+       "base": "fünfzehn",
+       "exampleTarget": "Перерыв длится пятнадцать минут.",
+       "exampleBase": "Die Pause dauert fünfzehn Minuten.",
+       "pos": "other"
+      },
+      {
+       "id": "time.shestnadtsat",
+       "target": "шестнадцать",
+       "targetAccented": "шестна́дцать",
+       "base": "sechzehn",
+       "exampleTarget": "Моей сестре шестнадцать лет.",
+       "exampleBase": "Meine Schwester ist sechzehn Jahre alt.",
+       "pos": "other"
+      },
+      {
+       "id": "time.semnadtsat",
+       "target": "семнадцать",
+       "targetAccented": "семна́дцать",
+       "base": "siebzehn",
+       "exampleTarget": "Автобус номер семнадцать идёт в центр.",
+       "exampleBase": "Der Bus Nummer siebzehn fährt ins Zentrum.",
+       "pos": "other"
+      },
+      {
+       "id": "time.vosemnadtsat",
+       "target": "восемнадцать",
+       "targetAccented": "восемна́дцать",
+       "base": "achtzehn",
+       "exampleTarget": "В восемнадцать лет он начал работать.",
+       "exampleBase": "Mit achtzehn Jahren hat er angefangen zu arbeiten.",
+       "pos": "other"
+      },
+      {
+       "id": "time.devyatnadtsat",
+       "target": "девятнадцать",
+       "targetAccented": "девятна́дцать",
+       "base": "neunzehn",
+       "exampleTarget": "Музей работает до девятнадцати часов.",
+       "exampleBase": "Das Museum ist bis neunzehn Uhr geöffnet.",
+       "pos": "other"
+      },
+      {
+       "id": "time.tridtsat",
+       "target": "тридцать",
+       "targetAccented": "три́дцать",
+       "base": "dreißig",
+       "exampleTarget": "В апреле тридцать дней.",
+       "exampleBase": "Der April hat dreißig Tage.",
+       "pos": "other"
+      },
+      {
+       "id": "time.sorok",
+       "target": "сорок",
+       "targetAccented": "со́рок",
+       "base": "vierzig",
+       "exampleTarget": "Урок длится сорок минут.",
+       "exampleBase": "Die Unterrichtsstunde dauert vierzig Minuten.",
+       "pos": "other"
+      },
+      {
+       "id": "time.pyatdesyat",
+       "target": "пятьдесят",
+       "targetAccented": "пятьдеся́т",
+       "base": "fünfzig",
+       "exampleTarget": "Отцу пятьдесят лет.",
+       "exampleBase": "Der Vater ist fünfzig Jahre alt.",
+       "pos": "other"
+      },
+      {
+       "id": "time.shestdesyat",
+       "target": "шестьдесят",
+       "targetAccented": "шестьдеся́т",
+       "base": "sechzig",
+       "exampleTarget": "В часе шестьдесят минут.",
+       "exampleBase": "Eine Stunde hat sechzig Minuten.",
+       "pos": "other"
+      },
+      {
+       "id": "time.semdesyat",
+       "target": "семьдесят",
+       "targetAccented": "се́мьдесят",
+       "base": "siebzig",
+       "exampleTarget": "Бабушке семьдесят лет.",
+       "exampleBase": "Die Großmutter ist siebzig Jahre alt.",
+       "pos": "other"
+      },
+      {
+       "id": "time.vosemdesyat",
+       "target": "восемьдесят",
+       "targetAccented": "во́семьдесят",
+       "base": "achtzig",
+       "exampleTarget": "Машина едет восемьдесят километров в час.",
+       "exampleBase": "Das Auto fährt achtzig Kilometer pro Stunde.",
+       "pos": "other"
+      }
+     ]
+    },
+    {
+     "id": "time.5",
+     "title": "Hunderter und große Zahlen",
+     "words": [
+      {
+       "id": "time.devyanosto",
+       "target": "девяносто",
+       "targetAccented": "девяно́сто",
+       "base": "neunzig",
+       "exampleTarget": "Дедушке девяносто лет.",
+       "exampleBase": "Der Großvater ist neunzig Jahre alt.",
+       "pos": "other"
+      },
+      {
+       "id": "time.dvesti",
+       "target": "двести",
+       "targetAccented": "две́сти",
+       "base": "zweihundert",
+       "exampleTarget": "Книга стоит двести рублей.",
+       "exampleBase": "Das Buch kostet zweihundert Rubel.",
+       "pos": "other"
+      },
+      {
+       "id": "time.trista",
+       "target": "триста",
+       "targetAccented": "три́ста",
+       "base": "dreihundert",
+       "exampleTarget": "До города триста километров.",
+       "exampleBase": "Bis zur Stadt sind es dreihundert Kilometer.",
+       "pos": "other"
+      },
+      {
+       "id": "time.chetyresta",
+       "target": "четыреста",
+       "targetAccented": "четы́реста",
+       "base": "vierhundert",
+       "exampleTarget": "В школе учатся четыреста детей.",
+       "exampleBase": "In der Schule lernen vierhundert Kinder.",
+       "pos": "other"
+      },
+      {
+       "id": "time.pyatsot",
+       "target": "пятьсот",
+       "targetAccented": "пятьсо́т",
+       "base": "fünfhundert",
+       "exampleTarget": "У меня есть пятьсот рублей.",
+       "exampleBase": "Ich habe fünfhundert Rubel.",
+       "pos": "other"
+      },
+      {
+       "id": "time.shestsot",
+       "target": "шестьсот",
+       "targetAccented": "шестьсо́т",
+       "base": "sechshundert",
+       "exampleTarget": "Этот дом построили шестьсот лет назад.",
+       "exampleBase": "Dieses Haus wurde vor sechshundert Jahren gebaut.",
+       "pos": "other"
+      },
+      {
+       "id": "time.semsot",
+       "target": "семьсот",
+       "targetAccented": "семьсо́т",
+       "base": "siebenhundert",
+       "exampleTarget": "Велосипед стоит семьсот евро.",
+       "exampleBase": "Das Fahrrad kostet siebenhundert Euro.",
+       "pos": "other"
+      },
+      {
+       "id": "time.vosemsot",
+       "target": "восемьсот",
+       "targetAccented": "восемьсо́т",
+       "base": "achthundert",
+       "exampleTarget": "Москве больше восьмисот лет.",
+       "exampleBase": "Moskau ist über achthundert Jahre alt.",
+       "pos": "other"
+      },
+      {
+       "id": "time.devyatsot",
+       "target": "девятьсот",
+       "targetAccented": "девятьсо́т",
+       "base": "neunhundert",
+       "exampleTarget": "Телефон стоит девятьсот евро.",
+       "exampleBase": "Das Handy kostet neunhundert Euro.",
+       "pos": "other"
+      },
+      {
+       "id": "time.million",
+       "target": "миллион",
+       "targetAccented": "миллио́н",
+       "base": "die Million",
+       "exampleTarget": "В городе живёт миллион человек.",
+       "exampleBase": "In der Stadt leben eine Million Menschen.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.polovina",
+       "target": "половина",
+       "targetAccented": "полови́на",
+       "base": "die Hälfte",
+       "exampleTarget": "Половина студентов уже пришла.",
+       "exampleBase": "Die Hälfte der Studenten ist schon da.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.chetvert",
+       "target": "четверть",
+       "targetAccented": "че́тверть",
+       "base": "das Viertel",
+       "exampleTarget": "Сейчас четверть третьего.",
+       "exampleBase": "Es ist jetzt Viertel nach zwei.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.chislo",
+       "target": "число",
+       "targetAccented": "число́",
+       "base": "die Zahl",
+       "exampleTarget": "Назовите любое число.",
+       "exampleBase": "Nennen Sie eine beliebige Zahl.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.tsifra",
+       "target": "цифра",
+       "targetAccented": "ци́фра",
+       "base": "die Ziffer",
+       "exampleTarget": "Напишите эту цифру.",
+       "exampleBase": "Schreiben Sie diese Ziffer.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.minus",
+       "target": "минус",
+       "targetAccented": "ми́нус",
+       "base": "minus",
+       "exampleTarget": "На улице минус пять градусов.",
+       "exampleBase": "Draußen sind es minus fünf Grad.",
+       "pos": "other"
+      }
+     ]
+    },
+    {
+     "id": "time.6",
+     "title": "Ordnungszahlen",
+     "words": [
+      {
+       "id": "time.pervyy",
+       "target": "первый",
+       "targetAccented": "пе́рвый",
+       "base": "erster",
+       "exampleTarget": "Это мой первый урок.",
+       "exampleBase": "Das ist meine erste Unterrichtsstunde.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.vtoroy",
+       "target": "второй",
+       "targetAccented": "второ́й",
+       "base": "zweiter",
+       "exampleTarget": "Мы живём на втором этаже.",
+       "exampleBase": "Wir wohnen im zweiten Stock.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.tretiy",
+       "target": "третий",
+       "targetAccented": "тре́тий",
+       "base": "dritter",
+       "exampleTarget": "Сегодня третий день отпуска.",
+       "exampleBase": "Heute ist der dritte Urlaubstag.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.chetvyortyy",
+       "target": "четвёртый",
+       "base": "vierter",
+       "exampleTarget": "Он сидит в четвёртом ряду.",
+       "exampleBase": "Er sitzt in der vierten Reihe.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.pyatyy",
+       "target": "пятый",
+       "targetAccented": "пя́тый",
+       "base": "fünfter",
+       "exampleTarget": "Мой сын учится в пятом классе.",
+       "exampleBase": "Mein Sohn geht in die fünfte Klasse.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.shestoy",
+       "target": "шестой",
+       "targetAccented": "шесто́й",
+       "base": "sechster",
+       "exampleTarget": "Это уже шестой раз!",
+       "exampleBase": "Das ist schon das sechste Mal!",
+       "pos": "adj"
+      },
+      {
+       "id": "time.sedmoy",
+       "target": "седьмой",
+       "targetAccented": "седьмо́й",
+       "base": "siebter",
+       "exampleTarget": "Я на седьмом небе от счастья.",
+       "exampleBase": "Ich bin im siebten Himmel.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.vosmoy",
+       "target": "восьмой",
+       "targetAccented": "восьмо́й",
+       "base": "achter",
+       "exampleTarget": "Восьмого марта у мамы праздник.",
+       "exampleBase": "Am achten März feiert Mama.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.devyatyy",
+       "target": "девятый",
+       "targetAccented": "девя́тый",
+       "base": "neunter",
+       "exampleTarget": "Это девятая глава книги.",
+       "exampleBase": "Das ist das neunte Kapitel des Buches.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.desyatyy",
+       "target": "десятый",
+       "targetAccented": "деся́тый",
+       "base": "zehnter",
+       "exampleTarget": "Его день рождения десятого мая.",
+       "exampleBase": "Sein Geburtstag ist am zehnten Mai.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.sotyy",
+       "target": "сотый",
+       "targetAccented": "со́тый",
+       "base": "hundertster",
+       "exampleTarget": "Это уже сотый звонок за день!",
+       "exampleBase": "Das ist schon der hundertste Anruf heute!",
+       "pos": "adj"
+      },
+      {
+       "id": "time.posledniy",
+       "target": "последний",
+       "targetAccented": "после́дний",
+       "base": "letzter",
+       "exampleTarget": "Это последний поезд сегодня.",
+       "exampleBase": "Das ist der letzte Zug heute.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.sleduyushchiy",
+       "target": "следующий",
+       "targetAccented": "сле́дующий",
+       "base": "nächster",
+       "exampleTarget": "Выходите на следующей остановке.",
+       "exampleBase": "Steigen Sie an der nächsten Haltestelle aus.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.dvoynoy",
+       "target": "двойной",
+       "targetAccented": "двойно́й",
+       "base": "doppelt",
+       "exampleTarget": "Мне двойной кофе, пожалуйста.",
+       "exampleBase": "Einen doppelten Kaffee, bitte.",
+       "pos": "adj"
+      },
+      {
+       "id": "time.dvazhdy",
+       "target": "дважды",
+       "targetAccented": "два́жды",
+       "base": "zweimal",
+       "exampleTarget": "Я звонил ему дважды.",
+       "exampleBase": "Ich habe ihn zweimal angerufen.",
+       "pos": "other"
+      }
+     ]
+    },
+    {
+     "id": "time.7",
+     "title": "Die Monate",
+     "words": [
+      {
+       "id": "time.yanvar",
+       "target": "январь",
+       "targetAccented": "янва́рь",
+       "base": "der Januar",
+       "exampleTarget": "В январе очень холодно.",
+       "exampleBase": "Im Januar ist es sehr kalt.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.fevral",
+       "target": "февраль",
+       "targetAccented": "февра́ль",
+       "base": "der Februar",
+       "exampleTarget": "В феврале часто идёт снег.",
+       "exampleBase": "Im Februar schneit es oft.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.mart",
+       "target": "март",
+       "base": "der März",
+       "exampleTarget": "В марте начинается весна.",
+       "exampleBase": "Im März beginnt der Frühling.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.aprel",
+       "target": "апрель",
+       "targetAccented": "апре́ль",
+       "base": "der April",
+       "exampleTarget": "В апреле погода меняется каждый день.",
+       "exampleBase": "Im April ändert sich das Wetter jeden Tag.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.may",
+       "target": "май",
+       "base": "der Mai",
+       "exampleTarget": "В мае цветут деревья.",
+       "exampleBase": "Im Mai blühen die Bäume.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.iyun",
+       "target": "июнь",
+       "targetAccented": "ию́нь",
+       "base": "der Juni",
+       "exampleTarget": "В июне начинаются каникулы.",
+       "exampleBase": "Im Juni beginnen die Ferien.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.iyul",
+       "target": "июль",
+       "targetAccented": "ию́ль",
+       "base": "der Juli",
+       "exampleTarget": "В июле мы едем на море.",
+       "exampleBase": "Im Juli fahren wir ans Meer.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.avgust",
+       "target": "август",
+       "targetAccented": "а́вгуст",
+       "base": "der August",
+       "exampleTarget": "В августе мы собираем грибы.",
+       "exampleBase": "Im August sammeln wir Pilze.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.sentyabr",
+       "target": "сентябрь",
+       "targetAccented": "сентя́брь",
+       "base": "der September",
+       "exampleTarget": "В сентябре дети идут в школу.",
+       "exampleBase": "Im September gehen die Kinder zur Schule.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.oktyabr",
+       "target": "октябрь",
+       "targetAccented": "октя́брь",
+       "base": "der Oktober",
+       "exampleTarget": "В октябре листья становятся жёлтыми.",
+       "exampleBase": "Im Oktober werden die Blätter gelb.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.noyabr",
+       "target": "ноябрь",
+       "targetAccented": "ноя́брь",
+       "base": "der November",
+       "exampleTarget": "В ноябре рано темнеет.",
+       "exampleBase": "Im November wird es früh dunkel.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.dekabr",
+       "target": "декабрь",
+       "targetAccented": "дека́брь",
+       "base": "der Dezember",
+       "exampleTarget": "В декабре мы покупаем ёлку.",
+       "exampleBase": "Im Dezember kaufen wir einen Tannenbaum.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.kalendar",
+       "target": "календарь",
+       "targetAccented": "календа́рь",
+       "base": "der Kalender",
+       "exampleTarget": "На стене висит календарь.",
+       "exampleBase": "An der Wand hängt ein Kalender.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.data",
+       "target": "дата",
+       "targetAccented": "да́та",
+       "base": "das Datum",
+       "exampleTarget": "Напишите сегодняшнюю дату.",
+       "exampleBase": "Schreiben Sie das heutige Datum.",
+       "pos": "noun"
+      },
+      {
+       "id": "time.vek",
+       "target": "век",
+       "base": "das Jahrhundert",
+       "exampleTarget": "Мы живём в двадцать первом веке.",
+       "exampleBase": "Wir leben im einundzwanzigsten Jahrhundert.",
+       "pos": "noun"
       }
      ]
     }
@@ -2270,6 +3112,143 @@
        "exampleTarget": "Вокзал далеко?",
        "exampleBase": "Ist der Bahnhof weit?",
        "pos": "other"
+      }
+     ]
+    },
+    {
+     "id": "city.3",
+     "title": "Orientierung",
+     "words": [
+      {
+       "id": "city.zdes",
+       "target": "здесь",
+       "base": "hier",
+       "exampleTarget": "Здесь можно курить?",
+       "exampleBase": "Darf man hier rauchen?",
+       "pos": "other"
+      },
+      {
+       "id": "city.tam",
+       "target": "там",
+       "base": "dort",
+       "exampleTarget": "Там очень красиво.",
+       "exampleBase": "Dort ist es sehr schön.",
+       "pos": "other"
+      },
+      {
+       "id": "city.vverkh",
+       "target": "вверх",
+       "base": "nach oben",
+       "exampleTarget": "Идите вверх по лестнице.",
+       "exampleBase": "Gehen Sie die Treppe nach oben.",
+       "pos": "other"
+      },
+      {
+       "id": "city.vniz",
+       "target": "вниз",
+       "base": "nach unten",
+       "exampleTarget": "Лифт едет вниз.",
+       "exampleBase": "Der Aufzug fährt nach unten.",
+       "pos": "other"
+      },
+      {
+       "id": "city.naverkhu",
+       "target": "наверху",
+       "targetAccented": "наверху́",
+       "base": "oben",
+       "exampleTarget": "Спальня наверху.",
+       "exampleBase": "Das Schlafzimmer ist oben.",
+       "pos": "other"
+      },
+      {
+       "id": "city.vnizu",
+       "target": "внизу",
+       "targetAccented": "внизу́",
+       "base": "unten",
+       "exampleTarget": "Машина ждёт внизу.",
+       "exampleBase": "Das Auto wartet unten.",
+       "pos": "other"
+      },
+      {
+       "id": "city.vperedi",
+       "target": "впереди",
+       "targetAccented": "впереди́",
+       "base": "vorne",
+       "exampleTarget": "Впереди большая пробка.",
+       "exampleBase": "Vorne ist ein großer Stau.",
+       "pos": "other"
+      },
+      {
+       "id": "city.szadi",
+       "target": "сзади",
+       "targetAccented": "сза́ди",
+       "base": "hinten",
+       "exampleTarget": "Дети сидят сзади.",
+       "exampleBase": "Die Kinder sitzen hinten.",
+       "pos": "other"
+      },
+      {
+       "id": "city.ryadom",
+       "target": "рядом",
+       "targetAccented": "ря́дом",
+       "base": "nebenan",
+       "exampleTarget": "Аптека совсем рядом.",
+       "exampleBase": "Die Apotheke ist gleich nebenan.",
+       "pos": "other"
+      },
+      {
+       "id": "city.naprotiv",
+       "target": "напротив",
+       "targetAccented": "напро́тив",
+       "base": "gegenüber",
+       "exampleTarget": "Банк напротив вокзала.",
+       "exampleBase": "Die Bank ist gegenüber dem Bahnhof.",
+       "pos": "other"
+      },
+      {
+       "id": "city.blizko",
+       "target": "близко",
+       "targetAccented": "бли́зко",
+       "base": "nah",
+       "exampleTarget": "Метро совсем близко.",
+       "exampleBase": "Die U-Bahn ist ganz nah.",
+       "pos": "other"
+      },
+      {
+       "id": "city.vnutri",
+       "target": "внутри",
+       "targetAccented": "внутри́",
+       "base": "drinnen",
+       "exampleTarget": "Внутри тепло.",
+       "exampleBase": "Drinnen ist es warm.",
+       "pos": "other"
+      },
+      {
+       "id": "city.snaruzhi",
+       "target": "снаружи",
+       "targetAccented": "снару́жи",
+       "base": "draußen",
+       "exampleTarget": "Снаружи очень шумно.",
+       "exampleBase": "Draußen ist es sehr laut.",
+       "pos": "other"
+      },
+      {
+       "id": "city.vostok",
+       "target": "восток",
+       "targetAccented": "восто́к",
+       "base": "der Osten",
+       "exampleTarget": "Солнце встаёт на востоке.",
+       "exampleBase": "Die Sonne geht im Osten auf.",
+       "pos": "noun"
+      },
+      {
+       "id": "city.zapad",
+       "target": "запад",
+       "targetAccented": "за́пад",
+       "base": "der Westen",
+       "exampleTarget": "Солнце садится на западе.",
+       "exampleBase": "Die Sonne geht im Westen unter.",
+       "pos": "noun"
       }
      ]
     }

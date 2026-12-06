@@ -53,7 +53,11 @@ sealed interface BackupState {
 /** State of loading or deleting a vocabulary, shown on the home and settings screens. */
 sealed interface VocabularyState {
     data object Loading : VocabularyState
-    data class Installed(val vocabulary: InstalledVocabulary, val replaced: Boolean) : VocabularyState
+    /** Stored; [previousVersion] is the content version it replaced, null if it is new. */
+    data class Installed(val vocabulary: InstalledVocabulary, val previousVersion: Int?) : VocabularyState
+
+    /** An update found no newer version. */
+    data class UpToDate(val vocabulary: InstalledVocabulary) : VocabularyState
     data class Deleted(val title: String) : VocabularyState
     data class Failed(val reason: VocabularyException.Reason) : VocabularyState
 }
@@ -311,14 +315,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         withContext(Dispatchers.IO) { VocabularyDownloader.download(parsed) } to parsed.toString()
     }
 
-    private fun install(read: suspend () -> Pair<String, String>) {
+    /**
+     * Downloads the vocabulary [pair] again from the address it was loaded from and installs
+     * it if the content version there is newer.
+     */
+    fun updateVocabulary(pair: String) {
+        val source = installed.value.firstOrNull { it.pair == pair }?.source ?: return
+        install(updateOf = pair) {
+            val url = VocabularyDownloader.parseUrl(source)
+            withContext(Dispatchers.IO) { VocabularyDownloader.download(url) } to url.toString()
+        }
+    }
+
+    private fun install(updateOf: String? = null, read: suspend () -> Pair<String, String>) {
         if (_vocabulary.value == VocabularyState.Loading) return
         _vocabulary.value = VocabularyState.Loading
         viewModelScope.launch {
             _vocabulary.value = try {
                 val (text, source) = read()
-                val result = graph.installVocabulary(text, source)
-                VocabularyState.Installed(result.vocabulary, result.replaced)
+                val result = graph.installVocabulary(text, source, updateOf)
+                if (result.installed) VocabularyState.Installed(result.vocabulary, result.previousVersion)
+                else VocabularyState.UpToDate(result.vocabulary)
             } catch (e: VocabularyException) {
                 Log.w(TAG, "Vocabulary not installed", e)
                 VocabularyState.Failed(e.reason)

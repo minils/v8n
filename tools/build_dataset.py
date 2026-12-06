@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 minils
 # SPDX-License-Identifier: Apache-2.0
-"""Validate the course sources in data/<pair>/ and generate the app asset JSON.
+"""Validate the course sources in data/<pair>/ and generate the vocabulary file data/<pair>.json.
 
 Usage:
     python3 tools/build_dataset.py [--pair de-ru] [--openrussian PATH]
+
+data/<pair>/vocabulary.json holds the content version, the languages, the licence and the
+attribution. The vocabulary file has format "v8y-vocabulary", formatVersion 2 (see README).
+When the generated content differs from the existing data/<pair>.json, the content version
+must be higher than the existing one, otherwise the build fails: installed copies of the
+vocabulary are updated by comparing this version.
+
+Closed word sets of the target language (tools/closed_sets/<language>.tsv, e.g. all months)
+must be contained completely.
 
 The optional --openrussian argument points to a checkout of
 https://github.com/Badestrand/russian-dictionary (CC BY-SA 4.0). When given,
@@ -37,15 +46,23 @@ TRANSLIT = {
     "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "yu", "я": "ya",
 }
 
-# Languages: target = language being learned, base = learner's language.
-PAIRS = {
-    "de-ru": {"base": "de", "target": "ru", "baseName": "Deutsch", "targetName": "Русский"},
-}
+FORMAT = "v8y-vocabulary"
+FORMAT_VERSION = 2
+LANGUAGE_CODE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$")
+PAIR_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+
+
+def available_pairs() -> list[str]:
+    """Every data/<pair>/ directory with a vocabulary.json is a vocabulary."""
+    return sorted(p.parent.name for p in (ROOT / "data").glob("*/vocabulary.json"))
 
 
 GERMAN_NUMBERS = {
     "null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
-    "zwanzig", "hundert", "tausend",
+    "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn",
+    "neunzehn", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig",
+    "neunzig", "hundert", "zweihundert", "dreihundert", "vierhundert", "fünfhundert",
+    "sechshundert", "siebenhundert", "achthundert", "neunhundert", "tausend",
 }
 
 
@@ -196,12 +213,56 @@ def accent_phrase(phrase: str, pos: str, lookup) -> tuple[str, list[str]]:
 # --- main ----------------------------------------------------------------------
 
 
+def load_meta(src_dir: Path) -> dict:
+    """Reads and checks data/<pair>/vocabulary.json."""
+    path = src_dir / "vocabulary.json"
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    version = meta.get("version")
+    if not isinstance(version, int) or version < 1:
+        raise SourceError(f"{path}: 'version' must be a positive integer")
+    langs = meta.get("languages", {})
+    for side in ("from", "to"):
+        lang = langs.get(side, {})
+        if not LANGUAGE_CODE.match(lang.get("code", "")) or not lang.get("name", "").strip():
+            raise SourceError(f"{path}: languages.{side} needs a language code (e.g. 'de') and a name")
+    if langs["from"]["code"] == langs["to"]["code"]:
+        raise SourceError(f"{path}: languages.from and languages.to are the same")
+    if not meta.get("license", "").strip():
+        raise SourceError(f"{path}: 'license' is missing (SPDX id, e.g. CC-BY-SA-4.0)")
+    if not meta.get("attribution", "").strip():
+        raise SourceError(f"{path}: 'attribution' is missing")
+    return meta
+
+
+def load_closed_sets(language: str) -> list[tuple[str, list[str]]]:
+    path = ROOT / "tools" / "closed_sets" / f"{language}.tsv"
+    if not path.exists():
+        return []
+    sets = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        name, _, words = line.partition("|")
+        sets.append((name.strip(), [w.strip() for w in words.split(",") if w.strip()]))
+    return sets
+
+
+def content_of(dataset: dict) -> dict:
+    """The part of a vocabulary file whose change requires a new content version."""
+    keys = ("languages", "license", "attribution", "levels", "courses")
+    return {k: dataset.get(k) for k in keys}
+
+
 def build(pair: str, openrussian: Path | None) -> int:
-    cfg = PAIRS[pair]
     src_dir = ROOT / "data" / pair
     out_path = ROOT / "data" / f"{pair}.json"
+    if not PAIR_ID.match(pair):
+        raise SourceError(f"invalid pair id '{pair}' (letters, digits, '-' and '_')")
+    meta_cfg = load_meta(src_dir)
+    target_language = meta_cfg["languages"]["to"]["code"]
 
     previous_accents: dict[str, str] = {}
+    old = None
     if out_path.exists():
         old = json.loads(out_path.read_text(encoding="utf-8"))
         for c in old.get("courses", []):
@@ -283,6 +344,14 @@ def build(pair: str, openrussian: Path | None) -> int:
             }
         )
 
+    closed_sets = load_closed_sets(target_language)
+    if not closed_sets:
+        warnings.append(f"no closed word sets for '{target_language}' (tools/closed_sets/{target_language}.tsv)")
+    for name, members in closed_sets:
+        missing = [m for m in members if m.lower() not in seen_targets]
+        if missing:
+            errors.append(f"closed set '{name}' is incomplete, missing: {', '.join(missing)}")
+
     for base, count in base_counter.items():
         if count > 1:
             warnings.append(f"base translation '{base}' used {count} times")
@@ -295,19 +364,29 @@ def build(pair: str, openrussian: Path | None) -> int:
         return 1
 
     dataset = {
-        "formatVersion": 1,
+        "format": FORMAT,
+        "formatVersion": FORMAT_VERSION,
         "pair": pair,
-        "baseLanguage": cfg["base"],
-        "targetLanguage": cfg["target"],
-        "baseLanguageName": cfg["baseName"],
-        "targetLanguageName": cfg["targetName"],
-        "attribution": "Word list and example sentences written for V8Y. Advanced words selected "
-        "with the Russian National Corpus frequency list (Lyashevskaya & Sharov) from Wiktionary "
-        "(CC BY-SA). Stress marks and translation checks from OpenRussian.org (CC BY-SA 4.0). "
-        "Course data licensed under CC BY-SA 4.0.",
+        "version": meta_cfg["version"],
+        "languages": meta_cfg["languages"],
+        "license": meta_cfg["license"],
+        "attribution": meta_cfg["attribution"],
         "levels": levels,
         "courses": courses,
     }
+    if old is not None:
+        old_version = old.get("version", 0)
+        if meta_cfg["version"] < old_version:
+            print(f"error: version {meta_cfg['version']} is lower than the existing {old_version}", file=sys.stderr)
+            return 1
+        changed = json.loads(json.dumps(content_of(dataset))) != content_of(old)
+        if changed and meta_cfg["version"] == old_version:
+            print(
+                f"error: the content of {pair} changed; raise 'version' in data/{pair}/vocabulary.json "
+                f"to {old_version + 1} (installed copies are updated by version)",
+                file=sys.stderr,
+            )
+            return 1
     out_path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(dataset, ensure_ascii=False, indent=1)
     out_path.write_text(unicodedata.normalize("NFC", text) + "\n", encoding="utf-8")
@@ -320,7 +399,7 @@ def build(pair: str, openrussian: Path | None) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--pair", default="de-ru", choices=sorted(PAIRS))
+    ap.add_argument("--pair", default="de-ru", choices=available_pairs())
     ap.add_argument("--openrussian", type=Path, help="path to a russian-dictionary checkout")
     args = ap.parse_args()
     try:

@@ -12,8 +12,15 @@ import android.database.sqlite.SQLiteOpenHelper
 /** A vocabulary in the database, without its words (for the list in the settings). */
 data class InstalledVocabulary(
     val pair: String,
+    /** Language code of the learner's language ("from"), e.g. "de". */
+    val baseLanguage: String,
+    /** Language code of the language being learned ("to"), e.g. "ru". */
+    val targetLanguage: String,
     val baseLanguageName: String,
     val targetLanguageName: String,
+    /** Content version, see [CourseSet.version]. */
+    val version: Int,
+    val license: String,
     /** File name or URL the vocabulary was loaded from. */
     val source: String,
     val installedAt: Long,
@@ -28,6 +35,9 @@ data class InstalledVocabulary(
  * SQLite database of the installed vocabularies. One vocabulary is one [CourseSet], identified
  * by its [CourseSet.pair]; levels, courses, lessons and words are stored in their own tables
  * and removed together with the vocabulary.
+ *
+ * The schema is versioned ([VERSION]): a change adds a step to [onUpgrade], so databases of
+ * older app versions are migrated, and [onCreate] always creates the newest schema.
  */
 class VocabularyDatabase(context: Context, name: String? = NAME) :
     SQLiteOpenHelper(context.applicationContext, name, null, VERSION) {
@@ -47,7 +57,9 @@ class VocabularyDatabase(context: Context, name: String? = NAME) :
                 target_language_name TEXT NOT NULL,
                 attribution TEXT NOT NULL,
                 source TEXT NOT NULL,
-                installed_at INTEGER NOT NULL
+                installed_at INTEGER NOT NULL,
+                content_version INTEGER NOT NULL DEFAULT 0,
+                license TEXT NOT NULL DEFAULT ''
             )""",
         )
         db.execSQL(
@@ -102,22 +114,40 @@ class VocabularyDatabase(context: Context, name: String? = NAME) :
         db.execSQL("CREATE INDEX word_by_lesson ON word(pair, lesson_id)")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        // One step per schema version; each runs in the upgrade transaction.
+        if (oldVersion < 2) {
+            // Version 2: content version and licence of vocabularies (vocabulary format 2).
+            db.execSQL("ALTER TABLE vocabulary ADD COLUMN content_version INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE vocabulary ADD COLUMN license TEXT NOT NULL DEFAULT ''")
+        }
+    }
+
+    override fun onDowngrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        // A database of a newer app version: its vocabularies can be loaded again.
+        for (table in listOf("word", "lesson", "course", "level", "vocabulary")) db.execSQL("DROP TABLE IF EXISTS $table")
+        onCreate(db)
+    }
 
     /** All installed vocabularies, ordered by pair. */
     fun list(): List<InstalledVocabulary> = readableDatabase.rawQuery(
         """SELECT v.pair, v.base_language_name, v.target_language_name, v.source, v.installed_at,
                 (SELECT COUNT(*) FROM course c WHERE c.pair = v.pair),
                 (SELECT COUNT(*) FROM lesson l WHERE l.pair = v.pair),
-                (SELECT COUNT(*) FROM word w WHERE w.pair = v.pair)
+                (SELECT COUNT(*) FROM word w WHERE w.pair = v.pair),
+                v.base_language, v.target_language, v.content_version, v.license
            FROM vocabulary v ORDER BY v.pair""",
         null,
     ).use { c ->
         c.map {
             InstalledVocabulary(
                 pair = c.getString(0),
+                baseLanguage = c.getString(8),
+                targetLanguage = c.getString(9),
                 baseLanguageName = c.getString(1),
                 targetLanguageName = c.getString(2),
+                version = c.getInt(10),
+                license = c.getString(11),
                 source = c.getString(3),
                 installedAt = c.getLong(4),
                 courses = c.getInt(5),
@@ -146,6 +176,8 @@ class VocabularyDatabase(context: Context, name: String? = NAME) :
                     put("base_language_name", set.baseLanguageName)
                     put("target_language_name", set.targetLanguageName)
                     put("attribution", set.attribution)
+                    put("content_version", set.version)
+                    put("license", set.license)
                     put("source", source)
                     put("installed_at", installedAt)
                 },
@@ -219,11 +251,11 @@ class VocabularyDatabase(context: Context, name: String? = NAME) :
         val args = arrayOf(pair)
         val header = db.rawQuery(
             """SELECT format_version, base_language, target_language, base_language_name,
-                      target_language_name, attribution FROM vocabulary WHERE pair = ?""",
+                      target_language_name, attribution, content_version, license FROM vocabulary WHERE pair = ?""",
             args,
         ).use { c ->
             if (!c.moveToFirst()) return null
-            Header(c.getInt(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5))
+            Header(c.getInt(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getInt(6), c.getString(7))
         }
 
         val levels = db.rawQuery("SELECT id, title FROM level WHERE pair = ? ORDER BY position", args).use { c ->
@@ -275,6 +307,8 @@ class VocabularyDatabase(context: Context, name: String? = NAME) :
             baseLanguageName = header.baseLanguageName,
             targetLanguageName = header.targetLanguageName,
             attribution = header.attribution,
+            version = header.version,
+            license = header.license,
             levels = levels,
             courses = courses,
         )
@@ -290,6 +324,8 @@ class VocabularyDatabase(context: Context, name: String? = NAME) :
         val baseLanguageName: String,
         val targetLanguageName: String,
         val attribution: String,
+        val version: Int,
+        val license: String,
     )
 
     private inline fun <T> Cursor.map(row: () -> T): List<T> {
@@ -300,6 +336,7 @@ class VocabularyDatabase(context: Context, name: String? = NAME) :
 
     companion object {
         const val NAME = "vocabularies.db"
-        private const val VERSION = 1
+        /** Schema version; see [onUpgrade]. */
+        const val VERSION = 2
     }
 }

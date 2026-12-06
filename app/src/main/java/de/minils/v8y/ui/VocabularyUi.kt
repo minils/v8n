@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -139,7 +140,9 @@ fun VocabularyList(
     installed: List<InstalledVocabulary>,
     selectedPair: String?,
     onSelect: (String) -> Unit,
+    onUpdate: (String) -> Unit,
     onDelete: (String) -> Unit,
+    updating: Boolean = false,
 ) {
     var toDelete by rememberSaveable { mutableStateOf<String?>(null) }
     if (installed.isEmpty()) {
@@ -157,8 +160,19 @@ fun VocabularyList(
             RadioButton(selected = v.pair == selectedPair, onClick = { onSelect(v.pair) })
             Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
                 Text(v.title, style = MaterialTheme.typography.bodyLarge)
+                // From which language to which one, content version and licence.
+                val meta = listOfNotNull(
+                    "${v.baseLanguage} → ${v.targetLanguage}",
+                    if (v.version > 0) stringResource(R.string.vocabulary_version, v.version) else null,
+                    v.license.ifEmpty { null },
+                )
                 Text(
-                    stringResource(R.string.vocabulary_info, v.pair, v.courses, v.lessons, v.words),
+                    meta.joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    stringResource(R.string.vocabulary_counts, v.courses, v.lessons, v.words),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -169,6 +183,11 @@ fun VocabularyList(
                     maxLines = 1,
                     overflow = TextOverflow.MiddleEllipsis,
                 )
+            }
+            if (v.source.startsWith("http://") || v.source.startsWith("https://")) {
+                IconButton(onClick = { onUpdate(v.pair) }, enabled = !updating) {
+                    Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.vocabulary_update))
+                }
             }
             IconButton(onClick = { toDelete = v.pair }) {
                 Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.vocabulary_delete))
@@ -215,10 +234,12 @@ fun VocabularyMessages(state: VocabularyState?, snackbar: SnackbarHostState, onD
 @Composable
 private fun vocabularyMessage(state: VocabularyState): String? = when (state) {
     VocabularyState.Loading -> null
-    is VocabularyState.Installed -> stringResource(
-        if (state.replaced) R.string.vocabulary_updated else R.string.vocabulary_installed,
-        state.vocabulary.title,
-    )
+    is VocabularyState.Installed -> when (val previous = state.previousVersion) {
+        null -> stringResource(R.string.vocabulary_installed, state.vocabulary.title)
+        state.vocabulary.version -> stringResource(R.string.vocabulary_reloaded, state.vocabulary.title, previous)
+        else -> stringResource(R.string.vocabulary_updated, state.vocabulary.title, previous, state.vocabulary.version)
+    }
+    is VocabularyState.UpToDate -> stringResource(R.string.vocabulary_up_to_date, state.vocabulary.title, state.vocabulary.version)
     is VocabularyState.Deleted -> stringResource(R.string.vocabulary_deleted, state.title)
     is VocabularyState.Failed -> stringResource(
         when (state.reason) {
@@ -226,6 +247,7 @@ private fun vocabularyMessage(state: VocabularyState): String? = when (state) {
             VocabularyException.Reason.NOT_A_VOCABULARY -> R.string.vocabulary_error_not_vocabulary
             VocabularyException.Reason.TOO_NEW -> R.string.vocabulary_error_too_new
             VocabularyException.Reason.EMPTY -> R.string.vocabulary_error_empty
+            VocabularyException.Reason.OTHER_VOCABULARY -> R.string.vocabulary_error_other
             VocabularyException.Reason.TOO_LARGE -> R.string.vocabulary_error_too_large
             VocabularyException.Reason.BAD_URL -> R.string.vocabulary_error_bad_url
             VocabularyException.Reason.DOWNLOAD -> R.string.vocabulary_error_download

@@ -122,7 +122,8 @@
     <string name="vocabularies">Vocabularies</string>
     <string name="vocabulary_hint">Vocabularies are JSON files. Load them from the device or from a web address; they are stored in the app and work offline.</string>
     <string name="vocabulary_none">No vocabulary installed yet.</string>
-    <string name="vocabulary_info">%1$s · %2$d courses · %3$d lessons · %4$d words</string>
+    <string name="vocabulary_counts">%1$d courses · %2$d lessons · %3$d words</string>
+    <string name="vocabulary_version">Version %1$d</string>
     <string name="vocabulary_from_file">Choose file</string>
     <string name="vocabulary_from_url">Load from URL</string>
     <string name="vocabulary_url_title">Load vocabulary from URL</string>
@@ -133,11 +134,15 @@
     <string name="vocabulary_delete_title">Delete “%1$s”?</string>
     <string name="vocabulary_delete_text">The courses are removed from this device. Your progress is kept and is available again if you load the vocabulary again.</string>
     <string name="vocabulary_installed">Vocabulary “%1$s” installed.</string>
-    <string name="vocabulary_updated">Vocabulary “%1$s” updated.</string>
+    <string name="vocabulary_updated">Vocabulary “%1$s” updated: version %2$d → %3$d.</string>
+    <string name="vocabulary_reloaded">Vocabulary “%1$s” loaded again (version %2$d).</string>
+    <string name="vocabulary_up_to_date">“%1$s” is up to date (version %2$d).</string>
+    <string name="vocabulary_update">Update vocabulary</string>
     <string name="vocabulary_deleted">Vocabulary “%1$s” deleted.</string>
     <string name="vocabulary_error_invalid_json">The file is not a valid JSON file.</string>
     <string name="vocabulary_error_not_vocabulary">The file is not a V8Y vocabulary.</string>
     <string name="vocabulary_error_too_new">The vocabulary was made for a newer version of V8Y. Please update the app.</string>
+    <string name="vocabulary_error_other">The address now holds a different vocabulary.</string>
     <string name="vocabulary_error_empty">The vocabulary contains no words.</string>
     <string name="vocabulary_error_too_large">The file is too large for a vocabulary.</string>
     <string name="vocabulary_error_bad_url">Please enter a web address (https://…).</string>

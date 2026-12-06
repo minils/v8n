@@ -124,6 +124,7 @@ private fun Screens(
                     vocabulary = vocabulary,
                     onInstallFile = vm::installFromFile,
                     onInstallUrl = vm::installFromUrl,
+                    onUpdateVocabulary = vm::updateVocabulary,
                     onDeleteVocabulary = vm::deleteVocabulary,
                     onDismissVocabulary = vm::dismissVocabulary,
                     voiceStatus = voiceStatus,

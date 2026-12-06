@@ -43,13 +43,81 @@
 месяц | der Monat | Я учу русский уже месяц. | Ich lerne schon seit einem Monat Russisch.
 год | das Jahr | С Новым годом! | Frohes neues Jahr!
 время | die Zeit | У меня нет времени. | Ich habe keine Zeit.
-январь | der Januar | В январе очень холодно. | Im Januar ist es sehr kalt.
-март | der März | В марте начинается весна. | Im März beginnt der Frühling.
-май | der Mai | В мае цветут деревья. | Im Mai blühen die Bäume.
-июль | der Juli | В июле мы едем на море. | Im Juli fahren wir ans Meer.
-сентябрь | der September | В сентябре дети идут в школу. | Im September gehen die Kinder zur Schule.
-декабрь | der Dezember | В декабре мы покупаем ёлку. | Im Dezember kaufen wir einen Tannenbaum.
+секунда | die Sekunde | Подожди секунду! | Warte eine Sekunde!
+часы | die Uhr | Мои часы спешат. | Meine Uhr geht vor.
+полдень | der Mittag | Встретимся в полдень. | Treffen wir uns am Mittag.
+полночь | die Mitternacht | Магазин открыт до полуночи. | Der Laden hat bis Mitternacht geöffnet.
+позавчера | vorgestern | Позавчера был мой день рождения. | Vorgestern war mein Geburtstag.
+послезавтра | übermorgen | Послезавтра мы уезжаем. | Übermorgen reisen wir ab.
 рано | früh | Я встаю рано. | Ich stehe früh auf.
 поздно | spät | Уже поздно, пора спать. | Es ist schon spät, Zeit zu schlafen.
 сейчас | jetzt | Сейчас я занят. | Jetzt bin ich beschäftigt.
 всегда | immer | Он всегда опаздывает. | Er kommt immer zu spät.
+
+## Zahlen von 11 bis 80
+одиннадцать | elf | Сыну одиннадцать лет. | Der Sohn ist elf Jahre alt.
+двенадцать | zwölf | В году двенадцать месяцев. | Ein Jahr hat zwölf Monate.
+трина'дцать | dreizehn | В группе тринадцать студентов. | In der Gruppe sind dreizehn Studenten.
+четырнадцать | vierzehn | Поезд уходит в четырнадцать часов. | Der Zug fährt um vierzehn Uhr ab.
+пятнадцать | fünfzehn | Перерыв длится пятнадцать минут. | Die Pause dauert fünfzehn Minuten.
+шестнадцать | sechzehn | Моей сестре шестнадцать лет. | Meine Schwester ist sechzehn Jahre alt.
+семнадцать | siebzehn | Автобус номер семнадцать идёт в центр. | Der Bus Nummer siebzehn fährt ins Zentrum.
+восемнадцать | achtzehn | В восемнадцать лет он начал работать. | Mit achtzehn Jahren hat er angefangen zu arbeiten.
+девятнадцать | neunzehn | Музей работает до девятнадцати часов. | Das Museum ist bis neunzehn Uhr geöffnet.
+тридцать | dreißig | В апреле тридцать дней. | Der April hat dreißig Tage.
+сорок | vierzig | Урок длится сорок минут. | Die Unterrichtsstunde dauert vierzig Minuten.
+пятьдесят | fünfzig | Отцу пятьдесят лет. | Der Vater ist fünfzig Jahre alt.
+шестьдесят | sechzig | В часе шестьдесят минут. | Eine Stunde hat sechzig Minuten.
+семьдесят | siebzig | Бабушке семьдесят лет. | Die Großmutter ist siebzig Jahre alt.
+восемьдесят | achtzig | Машина едет восемьдесят километров в час. | Das Auto fährt achtzig Kilometer pro Stunde.
+
+## Hunderter und große Zahlen
+девяносто | neunzig | Дедушке девяносто лет. | Der Großvater ist neunzig Jahre alt.
+двести | zweihundert | Книга стоит двести рублей. | Das Buch kostet zweihundert Rubel.
+триста | dreihundert | До города триста километров. | Bis zur Stadt sind es dreihundert Kilometer.
+четыреста | vierhundert | В школе учатся четыреста детей. | In der Schule lernen vierhundert Kinder.
+пятьсот | fünfhundert | У меня есть пятьсот рублей. | Ich habe fünfhundert Rubel.
+шестьсот | sechshundert | Этот дом построили шестьсот лет назад. | Dieses Haus wurde vor sechshundert Jahren gebaut.
+семьсот | siebenhundert | Велосипед стоит семьсот евро. | Das Fahrrad kostet siebenhundert Euro.
+восемьсот | achthundert | Москве больше восьмисот лет. | Moskau ist über achthundert Jahre alt.
+девятьсот | neunhundert | Телефон стоит девятьсот евро. | Das Handy kostet neunhundert Euro.
+миллион | die Million | В городе живёт миллион человек. | In der Stadt leben eine Million Menschen.
+половина | die Hälfte | Половина студентов уже пришла. | Die Hälfte der Studenten ist schon da.
+четверть | das Viertel | Сейчас четверть третьего. | Es ist jetzt Viertel nach zwei.
+число | die Zahl | Назовите любое число. | Nennen Sie eine beliebige Zahl.
+цифра | die Ziffer | Напишите эту цифру. | Schreiben Sie diese Ziffer.
+минус | minus | На улице минус пять градусов. | Draußen sind es minus fünf Grad.
+
+## Ordnungszahlen
+первый | erster | Это мой первый урок. | Das ist meine erste Unterrichtsstunde.
+второй | zweiter | Мы живём на втором этаже. | Wir wohnen im zweiten Stock.
+третий | dritter | Сегодня третий день отпуска. | Heute ist der dritte Urlaubstag.
+четвёртый | vierter | Он сидит в четвёртом ряду. | Er sitzt in der vierten Reihe.
+пятый | fünfter | Мой сын учится в пятом классе. | Mein Sohn geht in die fünfte Klasse.
+шестой | sechster | Это уже шестой раз! | Das ist schon das sechste Mal!
+седьмой | siebter | Я на седьмом небе от счастья. | Ich bin im siebten Himmel.
+восьмой | achter | Восьмого марта у мамы праздник. | Am achten März feiert Mama.
+девятый | neunter | Это девятая глава книги. | Das ist das neunte Kapitel des Buches.
+десятый | zehnter | Его день рождения десятого мая. | Sein Geburtstag ist am zehnten Mai.
+сотый | hundertster | Это уже сотый звонок за день! | Das ist schon der hundertste Anruf heute!
+последний | letzter | Это последний поезд сегодня. | Das ist der letzte Zug heute.
+следующий | nächster | Выходите на следующей остановке. | Steigen Sie an der nächsten Haltestelle aus.
+двойной | doppelt | Мне двойной кофе, пожалуйста. | Einen doppelten Kaffee, bitte.
+дважды | zweimal | Я звонил ему дважды. | Ich habe ihn zweimal angerufen.
+
+## Die Monate
+январь | der Januar | В январе очень холодно. | Im Januar ist es sehr kalt.
+февраль | der Februar | В феврале часто идёт снег. | Im Februar schneit es oft.
+март | der März | В марте начинается весна. | Im März beginnt der Frühling.
+апрель | der April | В апреле погода меняется каждый день. | Im April ändert sich das Wetter jeden Tag.
+май | der Mai | В мае цветут деревья. | Im Mai blühen die Bäume.
+июнь | der Juni | В июне начинаются каникулы. | Im Juni beginnen die Ferien.
+июль | der Juli | В июле мы едем на море. | Im Juli fahren wir ans Meer.
+август | der August | В августе мы собираем грибы. | Im August sammeln wir Pilze.
+сентябрь | der September | В сентябре дети идут в школу. | Im September gehen die Kinder zur Schule.
+октябрь | der Oktober | В октябре листья становятся жёлтыми. | Im Oktober werden die Blätter gelb.
+ноябрь | der November | В ноябре рано темнеет. | Im November wird es früh dunkel.
+декабрь | der Dezember | В декабре мы покупаем ёлку. | Im Dezember kaufen wir einen Tannenbaum.
+календарь | der Kalender | На стене висит календарь. | An der Wand hängt ein Kalender.
+дата | das Datum | Напишите сегодняшнюю дату. | Schreiben Sie das heutige Datum.
+век | das Jahrhundert | Мы живём в двадцать первом веке. | Wir leben im einundzwanzigsten Jahrhundert.

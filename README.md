@@ -13,7 +13,10 @@ the data model and build tooling are language-agnostic so more pairs can be adde
 - **Vocabularies loaded at run time:** a vocabulary (JSON file) is chosen with the system file
   picker or downloaded from a URL, checked and stored in an internal SQLite database. The
   settings list all installed vocabularies; there one is chosen for learning, more are added,
-  and vocabularies are deleted again. Loading a vocabulary with the same `pair` again updates it.
+  and vocabularies are deleted again. Every vocabulary states which language it teaches from
+  which language (e.g. *de → ru*), its content version and its licence. A vocabulary loaded
+  from a URL can be updated from there; a newer version replaces it, the same version is
+  reported as up to date. Loading a file with the same `pair` again also replaces it.
   Deleting a vocabulary keeps its learning progress, so it is back when the vocabulary is loaded
   again. Without a vocabulary the home screen offers to load one.
 - **Courses by topic in two levels:**
@@ -46,9 +49,11 @@ a shortcut to install one (e.g. Google Speech Services → Russian).
 ## Dataset
 
 Sources live in `data/<pair>/*.txt` (one file per course, see
-[`data/de-ru/README.md`](data/de-ru/README.md)). The generator validates them
-(15 words per lesson, no duplicate words, complete examples) and writes the vocabulary file
-`data/<pair>.json`, which is then loaded into the app (it is not part of the APK):
+[`data/de-ru/README.md`](data/de-ru/README.md)); `data/<pair>/vocabulary.json` holds the
+content version, the two languages, the licence and the attribution. The generator validates
+them (15 words per lesson, no duplicate words, complete examples, complete closed word sets,
+a raised version after every change) and writes the vocabulary file `data/<pair>.json`, which
+is then loaded into the app (it is not part of the APK):
 
 ```sh
 # optional: stress marks from the OpenRussian dictionary (CC BY-SA 4.0)
@@ -60,16 +65,31 @@ Without `--openrussian` the stress marks of the existing JSON are kept. A stress
 be given explicitly in a source file with an apostrophe after the stressed vowel
 (`до свида'ния`).
 
-Current content: 26 courses, 58 lessons, 870 words.
+Current content (version 1): 26 courses, 65 lessons, 975 words.
 
-- **Basic (15 courses, 495 words):** common A1/A2 basic vocabulary topics.
+- **Basic (15 courses, 600 words):** common A1/A2 basic vocabulary topics, including all
+  numbers up to 20, the tens and hundreds, ordinals, all months and weekdays.
 - **Advanced (11 courses, 375 words):** chosen from the most frequent lemmas of the
   [Russian National Corpus frequency list](https://en.wiktionary.org/wiki/Appendix:Frequency_dictionary_of_the_modern_Russian_language_(the_Russian_National_Corpus))
   on Wiktionary (Lyashevskaya & Sharov, CC BY-SA) that the basic courses do not cover yet,
   grouped by topic; German meanings were checked against OpenRussian.
 
-Word lists and example sentences were written for this project. To find candidates for new
-lessons:
+Word lists and example sentences were written for this project.
+
+**Completeness:** `tools/closed_sets/<language>.tsv` lists word sets of the target language
+that must be contained completely (months, weekdays, numbers, pronouns, question words, …);
+the generator fails if a word of such a set is missing.
+
+**Versions:** the generator compares the new content with the existing `data/<pair>.json`.
+If it differs, `version` in `data/<pair>/vocabulary.json` must be raised, otherwise the build
+fails. Installed copies are updated by this number. Lesson and word ids are derived from the
+position and the word, and learning progress is stored by them: new lessons are only appended
+to a course, and existing words keep their spelling.
+
+Rules for new datasets (sources, licences, completeness) are in the skill
+[`.claude/skills/vocabulary-dataset/SKILL.md`](.claude/skills/vocabulary-dataset/SKILL.md).
+
+To find candidates for new lessons:
 
 ```sh
 python3 tools/fetch_frequency.py   # RNC list from Wiktionary -> data/cache/ (gitignored)
@@ -97,20 +117,28 @@ https://raw.githubusercontent.com/minils/v8n/main/data/de-ru.json
 
 ### Adding a language pair
 
-1. Add the pair to `PAIRS` in `tools/build_dataset.py` and create `data/<base>-<target>/`.
-2. Generate the JSON and load it into the app. "target" is always the language being learned,
-   "base" the learner's language; TTS locales come from the JSON.
+1. Create `data/<from>-<to>/` with `vocabulary.json` (version 1, languages, licence,
+   attribution), `levels.tsv` and the course files; the generator finds it by `vocabulary.json`.
+2. Add `tools/closed_sets/<to>.tsv` for the target language.
+3. Generate the JSON (`--pair <from>-<to>`) and load it into the app. "to" (target) is always
+   the language being learned, "from" (base) the learner's language; TTS locales come from the
+   language codes.
 
 ### Vocabulary file format
 
-A vocabulary is one JSON object (`data/Model.kt`), at most 20 MB:
+A vocabulary is one JSON object (`data/VocabularyFormat.kt`), at most 20 MB:
 
 ```json
 {
-  "formatVersion": 1,
+  "format": "v8y-vocabulary",
+  "formatVersion": 2,
   "pair": "de-ru",
-  "baseLanguage": "de", "targetLanguage": "ru",
-  "baseLanguageName": "Deutsch", "targetLanguageName": "Русский",
+  "version": 1,
+  "languages": {
+    "from": { "code": "de", "name": "Deutsch" },
+    "to": { "code": "ru", "name": "Russisch" }
+  },
+  "license": "CC-BY-SA-4.0",
   "attribution": "…",
   "levels": [ { "id": "basic", "title": "Grundwortschatz (A1–A2)" } ],
   "courses": [ {
@@ -123,13 +151,30 @@ A vocabulary is one JSON object (`data/Model.kt`), at most 20 MB:
 }
 ```
 
-Before a vocabulary is stored the app checks it: `formatVersion` not newer than the app
-supports, `pair` of letters, digits, `-` and `_` (it identifies the vocabulary and its
-progress), language codes and names present, at least one word, unique ids of levels,
-courses, lessons and words, and no word without `target` or `base`. Unknown fields are ignored.
+There are two version numbers:
+
+- `formatVersion` is the version of the file format. The app reads every format up to its
+  own (currently 2) and rejects newer ones with a hint to update the app. A change of the
+  structure gets a new format version and a converter in `VocabularyFormat`; format 1 (flat
+  `baseLanguage`/`targetLanguage` fields, no `format`, `version` or `license`) is still read
+  and counts as content version 0.
+- `version` is the version of the content. It grows with every change of the words; the
+  update button in the settings installs a download only if its version is higher.
+
+`languages.from` is the learner's language (translations, example translations),
+`languages.to` the language being learned. Codes are BCP 47 language tags (`de`, `ru`,
+`pt-BR`). `license` is an SPDX identifier.
+
+Before a vocabulary is stored the app checks it: format marker, `formatVersion` not newer than
+the app supports, `version` of at least 1, `pair` of letters, digits, `-` and `_` (it
+identifies the vocabulary and its progress), valid and different language codes, language
+names present, at least one word, unique ids of levels, courses, lessons and words, and no word
+without `target` or `base`. Unknown fields are ignored.
 
 Storage (`data/VocabularyDatabase.kt`): the tables `vocabulary`, `level`, `course`, `lesson`
 and `word`, keyed by `pair`; deleting a vocabulary row removes everything that belongs to it.
+The database schema has its own version (`VocabularyDatabase.VERSION`, currently 2) with a
+migration in `onUpgrade` for every step, so installed vocabularies survive app updates.
 
 ## Progress export format
 

@@ -4,6 +4,7 @@
 package de.minils.v8y
 
 import android.app.Application
+import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import de.minils.v8y.data.InstalledVocabulary
@@ -39,12 +40,82 @@ class VocabularyDatabaseTest {
         assertFalse(db.install(deRu, "de-ru.json", 5L))
 
         assertEquals(
-            listOf(InstalledVocabulary("de-ru", "Deutsch", "Русский", "de-ru.json", 5L, courses = 26, lessons = 58, words = 870)),
+            listOf(
+                InstalledVocabulary(
+                    pair = "de-ru",
+                    baseLanguage = "de",
+                    targetLanguage = "ru",
+                    baseLanguageName = "Deutsch",
+                    targetLanguageName = "Russisch",
+                    version = deRu.version,
+                    license = "CC-BY-SA-4.0",
+                    source = "de-ru.json",
+                    installedAt = 5L,
+                    courses = deRu.courses.size,
+                    lessons = deRu.allLessons.size,
+                    words = deRu.allWords.size,
+                ),
+            ),
             db.list(),
         )
         // Everything survives the round trip: order, levels, stress marks, examples.
         assertEquals(deRu, db.load("de-ru"))
         assertNull(db.load("xx-yy"))
+    }
+
+    @Test
+    fun migratesADatabaseOfSchemaVersionOne() {
+        db.close()
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val name = "schema-1.db"
+        app.deleteDatabase(name)
+        // The schema of app version 0.6.0, with one vocabulary of format 1.
+        SQLiteDatabase.openOrCreateDatabase(app.getDatabasePath(name).apply { parentFile?.mkdirs() }, null).use { old ->
+            old.execSQL(
+                """CREATE TABLE vocabulary (pair TEXT PRIMARY KEY NOT NULL, format_version INTEGER NOT NULL,
+                   base_language TEXT NOT NULL, target_language TEXT NOT NULL, base_language_name TEXT NOT NULL,
+                   target_language_name TEXT NOT NULL, attribution TEXT NOT NULL, source TEXT NOT NULL,
+                   installed_at INTEGER NOT NULL)""",
+            )
+            old.execSQL(
+                """CREATE TABLE level (pair TEXT NOT NULL REFERENCES vocabulary(pair) ON DELETE CASCADE,
+                   id TEXT NOT NULL, position INTEGER NOT NULL, title TEXT NOT NULL, PRIMARY KEY (pair, id))""",
+            )
+            old.execSQL(
+                """CREATE TABLE course (pair TEXT NOT NULL REFERENCES vocabulary(pair) ON DELETE CASCADE,
+                   id TEXT NOT NULL, position INTEGER NOT NULL, title TEXT NOT NULL, icon TEXT NOT NULL,
+                   description TEXT NOT NULL, level TEXT NOT NULL, PRIMARY KEY (pair, id))""",
+            )
+            old.execSQL(
+                """CREATE TABLE lesson (pair TEXT NOT NULL, id TEXT NOT NULL, course_id TEXT NOT NULL,
+                   position INTEGER NOT NULL, title TEXT NOT NULL, PRIMARY KEY (pair, id),
+                   FOREIGN KEY (pair, course_id) REFERENCES course(pair, id) ON DELETE CASCADE)""",
+            )
+            old.execSQL(
+                """CREATE TABLE word (pair TEXT NOT NULL, id TEXT NOT NULL, lesson_id TEXT NOT NULL, position INTEGER NOT NULL,
+                   target TEXT NOT NULL, target_accented TEXT, base TEXT NOT NULL, example_target TEXT NOT NULL,
+                   example_base TEXT NOT NULL, pos TEXT NOT NULL, PRIMARY KEY (pair, id),
+                   FOREIGN KEY (pair, lesson_id) REFERENCES lesson(pair, id) ON DELETE CASCADE)""",
+            )
+            old.execSQL("INSERT INTO vocabulary VALUES ('de-ru', 1, 'de', 'ru', 'Deutsch', 'Русский', '', 'old.json', 1)")
+            old.execSQL("INSERT INTO course VALUES ('de-ru', 'time', 0, 'Zeit', '🕒', '', '')")
+            old.execSQL("INSERT INTO lesson VALUES ('de-ru', 'time.1', 'time', 0, 'Zahlen')")
+            old.execSQL("INSERT INTO word VALUES ('de-ru', 'time.odin', 'time.1', 0, 'один', NULL, 'eins', 'a', 'b', 'other')")
+            old.version = 1
+        }
+
+        VocabularyDatabase(app, name).use { migrated ->
+            val listed = migrated.list().single()
+            assertEquals(0, listed.version)
+            assertEquals("", listed.license)
+            assertEquals("Zahlen", migrated.load("de-ru")!!.allLessons.single().title)
+            assertEquals(VocabularyDatabase.VERSION, migrated.readableDatabase.version)
+
+            // A new version of the vocabulary replaces the migrated one.
+            assertTrue(migrated.install(deRu, "de-ru.json", 2L))
+            assertEquals(deRu, migrated.load("de-ru"))
+            assertEquals(deRu.version, migrated.list().single().version)
+        }
     }
 
     @Test
@@ -69,7 +140,7 @@ class VocabularyDatabaseTest {
         assertFalse(db.delete("de-ru"))
         assertEquals(listOf("de-ru-2"), db.list().map { it.pair })
         for (table in listOf("level", "course", "lesson", "word")) assertEquals(table, 0, count(table, "de-ru"))
-        assertEquals(870, count("word", "de-ru-2"))
+        assertEquals(deRu.allWords.size, count("word", "de-ru-2"))
         assertEquals(deRu.copy(pair = "de-ru-2"), db.load("de-ru-2"))
     }
 }

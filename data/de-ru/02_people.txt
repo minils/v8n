@@ -36,3 +36,20 @@
 гость | der Gast | Сегодня у нас гости. | Heute haben wir Gäste.
 взрослый | der Erwachsene | Билет для взрослого стоит сто рублей. | Eine Karte für einen Erwachsenen kostet hundert Rubel.
 молодой | jung | Он ещё молодой. | Er ist noch jung.
+
+## Verwandte
+де'ти | die Kinder | Наши дети ходят в школу. | Unsere Kinder gehen zur Schule.
+внук | der Enkel | Бабушка гуляет с внуком. | Die Großmutter geht mit dem Enkel spazieren.
+внучка | die Enkelin | Внучка часто звонит дедушке. | Die Enkelin ruft den Großvater oft an.
+дядя | der Onkel | Мой дядя работает врачом. | Mein Onkel arbeitet als Arzt.
+тётя | die Tante | Тётя прислала нам подарок. | Die Tante hat uns ein Geschenk geschickt.
+племянник | der Neffe | Мой племянник учится в университете. | Mein Neffe studiert an der Universität.
+племянница | die Nichte | Племянница приедет к нам летом. | Die Nichte kommt im Sommer zu uns.
+двоюродный брат | der Cousin | Мой двоюродный брат живёт в Сибири. | Mein Cousin wohnt in Sibirien.
+двою'родная сестра' | die Cousine | Это моя двоюродная сестра. | Das ist meine Cousine.
+родственник | der Verwandte | У нас много родственников. | Wir haben viele Verwandte.
+жених | der Bräutigam | Жених очень волнуется. | Der Bräutigam ist sehr aufgeregt.
+невеста | die Braut | Невеста в белом платье. | Die Braut trägt ein weißes Kleid.
+близнецы | die Zwillinge | Мои братья — близнецы. | Meine Brüder sind Zwillinge.
+старший | älter | Это мой старший брат. | Das ist mein älterer Bruder.
+младший | jünger | Моя младшая сестра ещё в школе. | Meine jüngere Schwester geht noch zur Schule.

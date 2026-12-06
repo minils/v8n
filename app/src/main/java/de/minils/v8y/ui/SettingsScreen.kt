@@ -63,6 +63,7 @@ fun SettingsScreen(
     vocabulary: VocabularyState?,
     onInstallFile: (Uri) -> Unit,
     onInstallUrl: (String) -> Unit,
+    onUpdateVocabulary: (String) -> Unit,
     onDeleteVocabulary: (String) -> Unit,
     onDismissVocabulary: () -> Unit,
     voiceStatus: VoiceStatus?,
@@ -118,7 +119,9 @@ fun SettingsScreen(
                 installed = installed,
                 selectedPair = courseSet?.pair,
                 onSelect = { pair -> onUpdate { it.copy(pair = pair) } },
+                onUpdate = onUpdateVocabulary,
                 onDelete = onDeleteVocabulary,
+                updating = vocabulary == VocabularyState.Loading,
             )
             VocabularyActions(vocabulary, onInstallFile, onInstallUrl)
 

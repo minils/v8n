@@ -25,6 +25,9 @@ class VocabularyException(val reason: Reason, message: String? = null, cause: Th
         /** A vocabulary without words. */
         EMPTY,
 
+        /** An update from the vocabulary's address is a different vocabulary (another pair). */
+        OTHER_VOCABULARY,
+
         /** Larger than [CourseRepository.MAX_BYTES]. */
         TOO_LARGE,
 
@@ -68,19 +71,19 @@ class CourseRepository(private val db: VocabularyDatabase) {
     }
 
     companion object {
-        /** Newest vocabulary format this app understands. */
-        const val FORMAT_VERSION = 1
-
         /** Vocabularies are a few hundred kilobytes; anything much larger is not one. */
         const val MAX_BYTES = 20 * 1024 * 1024
 
         /** Pairs end up in file names (progress-<pair>.json), so only simple ids are allowed. */
         private val PAIR = Regex("[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 
+        /** BCP 47 language tags as used for text-to-speech, e.g. "de", "ru", "pt-BR". */
+        private val LANGUAGE = Regex("[a-z]{2,3}(-[A-Za-z0-9]{1,8})*")
+
         private val json = Json { ignoreUnknownKeys = true }
 
-        /** Parses a vocabulary without checking it. */
-        fun parse(text: String): CourseSet = json.decodeFromString(CourseSet.serializer(), text)
+        /** Parses a vocabulary file of any supported format without checking it. */
+        fun parse(text: String): CourseSet = VocabularyFormat.decode(json.parseToJsonElement(text) as JsonObject)
 
         /** Parses and checks a vocabulary file. Throws [VocabularyException] if it cannot be used. */
         fun read(text: String): CourseSet {
@@ -92,15 +95,7 @@ class CourseRepository(private val db: VocabularyDatabase) {
             // kotlinx.serialization reads a bare word as a literal; no JSON file a user picks is one.
             if (element is JsonPrimitive) throw VocabularyException(VocabularyException.Reason.INVALID_JSON, "not a document")
             if (element !is JsonObject) throw VocabularyException(VocabularyException.Reason.NOT_A_VOCABULARY, "not an object")
-            val set = try {
-                json.decodeFromJsonElement(CourseSet.serializer(), element)
-            } catch (e: SerializationException) {
-                // A newer format may have changed the structure; say so rather than "invalid".
-                if (formatVersionOf(element) > FORMAT_VERSION) throw VocabularyException(VocabularyException.Reason.TOO_NEW)
-                throw VocabularyException(VocabularyException.Reason.NOT_A_VOCABULARY, e.message, e)
-            } catch (e: IllegalArgumentException) {
-                throw VocabularyException(VocabularyException.Reason.NOT_A_VOCABULARY, e.message, e)
-            }
+            val set = VocabularyFormat.decode(element)
             check(set)
             return set
         }
@@ -111,16 +106,15 @@ class CourseRepository(private val db: VocabularyDatabase) {
             return bytes.toString(Charsets.UTF_8).removePrefix("﻿")
         }
 
-        private fun formatVersionOf(element: JsonObject): Int =
-            element["formatVersion"]?.toString()?.toIntOrNull() ?: 0
-
         private fun check(set: CourseSet) {
             fun invalid(message: String): Nothing = throw VocabularyException(VocabularyException.Reason.NOT_A_VOCABULARY, message)
 
-            if (set.formatVersion > FORMAT_VERSION) throw VocabularyException(VocabularyException.Reason.TOO_NEW)
-            if (set.formatVersion < 1) invalid("formatVersion ${set.formatVersion}")
+            if (set.formatVersion >= 2 && set.version < 1) invalid("version ${set.version}")
             if (!PAIR.matches(set.pair)) invalid("pair '${set.pair}'")
-            if (set.baseLanguage.isBlank() || set.targetLanguage.isBlank()) invalid("languages missing")
+            if (!LANGUAGE.matches(set.baseLanguage) || !LANGUAGE.matches(set.targetLanguage)) {
+                invalid("languages '${set.baseLanguage}' → '${set.targetLanguage}'")
+            }
+            if (set.baseLanguage == set.targetLanguage) invalid("same language twice")
             if (set.baseLanguageName.isBlank() || set.targetLanguageName.isBlank()) invalid("language names missing")
             if (set.allWords.isEmpty()) throw VocabularyException(VocabularyException.Reason.EMPTY)
 

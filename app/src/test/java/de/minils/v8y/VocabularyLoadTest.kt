@@ -6,11 +6,13 @@ package de.minils.v8y
 import de.minils.v8y.data.CourseRepository
 import de.minils.v8y.data.CourseSet
 import de.minils.v8y.data.VocabularyDownloader
+import de.minils.v8y.data.VocabularyFormat
 import de.minils.v8y.data.VocabularyException
 import de.minils.v8y.data.VocabularyException.Reason
 import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -42,11 +44,17 @@ class VocabularyLoadTest {
         error("unreachable")
     }
 
-    private fun encode(set: CourseSet) = Json.encodeToString(CourseSet.serializer(), set)
+    private fun encode(set: CourseSet) = VocabularyFormat.encode(set)
 
     @Test
     fun acceptsTheVocabularyOfThisRepository() {
         assertEquals(deRu, CourseRepository.read(text))
+        assertEquals(VocabularyFormat.CURRENT, deRu.formatVersion)
+        assertTrue(deRu.version >= 1)
+        assertEquals("de" to "ru", deRu.baseLanguage to deRu.targetLanguage)
+        assertEquals("Deutsch" to "Russisch", deRu.baseLanguageName to deRu.targetLanguageName)
+        assertEquals("CC-BY-SA-4.0", deRu.license)
+        assertEquals(deRu, CourseRepository.read(encode(deRu)))
         // A byte order mark, as some editors write it, does not matter.
         assertEquals(deRu, CourseRepository.read(CourseRepository.readText(ByteArrayInputStream(("﻿" + text).toByteArray()))))
     }
@@ -61,9 +69,38 @@ class VocabularyLoadTest {
     }
 
     @Test
+    fun readsTheOlderFormatOne() {
+        val v1 = VocabularyFormat.FileV1(
+            formatVersion = 1,
+            pair = deRu.pair,
+            baseLanguage = "de",
+            targetLanguage = "ru",
+            baseLanguageName = "Deutsch",
+            targetLanguageName = "Русский",
+            attribution = deRu.attribution,
+            levels = deRu.levels,
+            courses = deRu.courses,
+        )
+        val set = CourseRepository.read(Json.encodeToString(VocabularyFormat.FileV1.serializer(), v1))
+        // Format 1 has no content version and no licence field.
+        assertEquals(deRu.copy(formatVersion = 1, version = 0, license = "", targetLanguageName = "Русский"), set)
+    }
+
+    @Test
     fun rejectsNewerFormats() {
-        assertEquals(Reason.TOO_NEW, reason { CourseRepository.read(encode(deRu.copy(formatVersion = 2))) })
+        assertEquals(Reason.TOO_NEW, reason { CourseRepository.read("""{"format": "v8y-vocabulary", "formatVersion": 3}""") })
         assertEquals(Reason.TOO_NEW, reason { CourseRepository.read("""{"formatVersion": 7, "entries": []}""") })
+    }
+
+    @Test
+    fun formatTwoNeedsMarkerVersionAndLanguages() {
+        fun edited(from: String, to: String) = CourseRepository.read(text.replaceFirst(from, to))
+        assertEquals(Reason.NOT_A_VOCABULARY, reason { edited("\"format\": \"v8y-vocabulary\"", "\"format\": \"v8y-progress\"") })
+        assertEquals(Reason.NOT_A_VOCABULARY, reason { edited("\"version\": ${deRu.version}", "\"version\": 0") })
+        assertEquals(Reason.NOT_A_VOCABULARY, reason { edited("\"version\": ${deRu.version},", "") })
+        assertEquals(Reason.NOT_A_VOCABULARY, reason { CourseRepository.read(encode(deRu.copy(targetLanguage = "Russisch"))) })
+        assertEquals(Reason.NOT_A_VOCABULARY, reason { CourseRepository.read(encode(deRu.copy(targetLanguage = "de"))) })
+        assertEquals(Reason.NOT_A_VOCABULARY, reason { CourseRepository.read(encode(deRu.copy(baseLanguageName = " "))) })
     }
 
     @Test

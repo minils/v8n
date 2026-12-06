@@ -17,6 +17,7 @@ import de.minils.v8y.data.ProgressStore
 import de.minils.v8y.data.Settings
 import de.minils.v8y.data.SettingsStore
 import de.minils.v8y.data.VocabularyDatabase
+import de.minils.v8y.data.VocabularyException
 import de.minils.v8y.playback.EmojiArtwork
 import de.minils.v8y.playback.LessonAudio
 import de.minils.v8y.playback.LibraryStrings
@@ -143,17 +144,25 @@ class AppGraph(private val app: Application) {
     /**
      * Checks the vocabulary file [text], stores it in the database (replacing one with the same
      * pair) and selects it. [source] is the file name or URL it came from. Throws
-     * [de.minils.v8y.data.VocabularyException] if the file cannot be used.
+     * [VocabularyException] if the file cannot be used.
+     *
+     * With [updateOf], the file is an update of that installed vocabulary: it must have the
+     * same pair, and it is only installed if its content version is newer.
      */
-    suspend fun installVocabulary(text: String, source: String): InstallResult {
-        val (set, replaced) = withContext(Dispatchers.IO) {
-            val set = CourseRepository.read(text)
-            set to repository.install(set, source)
+    suspend fun installVocabulary(text: String, source: String, updateOf: String? = null): InstallResult {
+        val set = withContext(Dispatchers.IO) { CourseRepository.read(text) }
+        val previous = _installed.value.firstOrNull { it.pair == set.pair }
+        if (updateOf != null) {
+            if (set.pair != updateOf) throw VocabularyException(VocabularyException.Reason.OTHER_VOCABULARY, set.pair)
+            if (previous != null && set.version <= previous.version) return InstallResult(previous, previous.version, installed = false)
         }
-        val (installed, loaded) = withContext(Dispatchers.IO) { repository.installed() to repository.load(set.pair) }
+        val (installed, loaded) = withContext(Dispatchers.IO) {
+            repository.install(set, source)
+            repository.installed() to repository.load(set.pair)
+        }
         _installed.value = installed
         select(loaded)
-        return InstallResult(_installed.value.first { it.pair == set.pair }, replaced)
+        return InstallResult(installed.first { it.pair == set.pair }, previous?.version, installed = true)
     }
 
     /** Removes the vocabulary [pair]. Its progress stays, for when it is installed again. */
@@ -256,5 +265,9 @@ class AppGraph(private val app: Application) {
     }
 }
 
-/** A vocabulary that was just stored; [replaced] if it updated one with the same pair. */
-data class InstallResult(val vocabulary: InstalledVocabulary, val replaced: Boolean)
+/**
+ * Outcome of [AppGraph.installVocabulary]: the vocabulary as it is installed now, the content
+ * version installed before (null if it is new), and whether anything was stored (false: an
+ * update found no newer version).
+ */
+data class InstallResult(val vocabulary: InstalledVocabulary, val previousVersion: Int?, val installed: Boolean)

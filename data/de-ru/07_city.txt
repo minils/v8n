@@ -36,3 +36,20 @@
 ехать | fahren | Завтра мы едем в Петербург. | Morgen fahren wir nach Petersburg.
 идти | gehen | Я иду в магазин. | Ich gehe ins Geschäft.
 далеко | weit | Вокзал далеко? | Ist der Bahnhof weit?
+
+## Orientierung
+здесь | hier | Здесь можно курить? | Darf man hier rauchen?
+там | dort | Там очень красиво. | Dort ist es sehr schön.
+вверх | nach oben | Идите вверх по лестнице. | Gehen Sie die Treppe nach oben.
+вниз | nach unten | Лифт едет вниз. | Der Aufzug fährt nach unten.
+наверху | oben | Спальня наверху. | Das Schlafzimmer ist oben.
+внизу | unten | Машина ждёт внизу. | Das Auto wartet unten.
+впереди | vorne | Впереди большая пробка. | Vorne ist ein großer Stau.
+сзади | hinten | Дети сидят сзади. | Die Kinder sitzen hinten.
+рядом | nebenan | Аптека совсем рядом. | Die Apotheke ist gleich nebenan.
+напротив | gegenüber | Банк напротив вокзала. | Die Bank ist gegenüber dem Bahnhof.
+близко | nah | Метро совсем близко. | Die U-Bahn ist ganz nah.
+внутри | drinnen | Внутри тепло. | Drinnen ist es warm.
+снаружи | draußen | Снаружи очень шумно. | Draußen ist es sehr laut.
+восток | der Osten | Солнце встаёт на востоке. | Die Sonne geht im Osten auf.
+запад | der Westen | Солнце садится на западе. | Die Sonne geht im Westen unter.

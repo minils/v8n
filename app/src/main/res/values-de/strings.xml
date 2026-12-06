@@ -120,7 +120,8 @@
     <string name="vocabularies">Wortschätze</string>
     <string name="vocabulary_hint">Wortschätze sind JSON-Dateien. Lade sie vom Gerät oder von einer Webadresse; sie werden in der App gespeichert und funktionieren offline.</string>
     <string name="vocabulary_none">Noch kein Wortschatz installiert.</string>
-    <string name="vocabulary_info">%1$s · %2$d Kurse · %3$d Lektionen · %4$d Wörter</string>
+    <string name="vocabulary_counts">%1$d Kurse · %2$d Lektionen · %3$d Wörter</string>
+    <string name="vocabulary_version">Version %1$d</string>
     <string name="vocabulary_from_file">Datei auswählen</string>
     <string name="vocabulary_from_url">Von URL laden</string>
     <string name="vocabulary_url_title">Wortschatz von URL laden</string>
@@ -131,11 +132,15 @@
     <string name="vocabulary_delete_title">„%1$s“ löschen?</string>
     <string name="vocabulary_delete_text">Die Kurse werden von diesem Gerät entfernt. Dein Lernfortschritt bleibt erhalten und ist wieder da, wenn du den Wortschatz erneut lädst.</string>
     <string name="vocabulary_installed">Wortschatz „%1$s“ installiert.</string>
-    <string name="vocabulary_updated">Wortschatz „%1$s“ aktualisiert.</string>
+    <string name="vocabulary_updated">Wortschatz „%1$s“ aktualisiert: Version %2$d → %3$d.</string>
+    <string name="vocabulary_reloaded">Wortschatz „%1$s“ erneut geladen (Version %2$d).</string>
+    <string name="vocabulary_up_to_date">„%1$s“ ist aktuell (Version %2$d).</string>
+    <string name="vocabulary_update">Wortschatz aktualisieren</string>
     <string name="vocabulary_deleted">Wortschatz „%1$s“ gelöscht.</string>
     <string name="vocabulary_error_invalid_json">Die Datei ist keine gültige JSON-Datei.</string>
     <string name="vocabulary_error_not_vocabulary">Die Datei ist kein V8Y-Wortschatz.</string>
     <string name="vocabulary_error_too_new">Der Wortschatz wurde für eine neuere Version von V8Y erstellt. Bitte aktualisiere die App.</string>
+    <string name="vocabulary_error_other">Unter der Adresse liegt inzwischen ein anderer Wortschatz.</string>
     <string name="vocabulary_error_empty">Der Wortschatz enthält keine Wörter.</string>
     <string name="vocabulary_error_too_large">Die Datei ist zu groß für einen Wortschatz.</string>
     <string name="vocabulary_error_bad_url">Bitte gib eine Webadresse ein (https://…).</string>

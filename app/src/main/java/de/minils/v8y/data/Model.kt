@@ -6,20 +6,26 @@ package de.minils.v8y.data
 import kotlinx.serialization.Serializable
 
 /**
- * A complete course set for one language pair, e.g. German speakers learning Russian.
+ * A complete course set for one language pair (a vocabulary), e.g. German speakers learning
+ * Russian. Read from a vocabulary file by [VocabularyFormat], which also defines the file format.
  *
- * "target" always means the language being learned, "base" the learner's own language.
- * This keeps the model independent of a concrete language pair.
+ * "target" always means the language being learned, "base" the learner's own language
+ * ("from" and "to" in the file). This keeps the model independent of a concrete language pair.
  */
-@Serializable
 data class CourseSet(
+    /** Format version of the file the vocabulary was read from. */
     val formatVersion: Int,
+    /** Id of the vocabulary, e.g. "de-ru"; its progress is stored under this id. */
     val pair: String,
     val baseLanguage: String,
     val targetLanguage: String,
     val baseLanguageName: String,
     val targetLanguageName: String,
     val attribution: String = "",
+    /** Content version, raised with every change of the vocabulary; 0 = unversioned (format 1). */
+    val version: Int = 0,
+    /** Licence of the vocabulary, as an SPDX id such as "CC-BY-SA-4.0"; empty if not given. */
+    val license: String = "",
     /** Difficulty levels, easiest first. Older datasets have none. */
     val levels: List<Level> = emptyList(),
     val courses: List<Course>,

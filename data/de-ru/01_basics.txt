@@ -36,3 +36,20 @@
 как | wie | Как тебя зовут? | Wie heißt du?
 сколько | wie viel | Сколько это стоит? | Wie viel kostet das?
 куда | wohin | Куда ты идёшь? | Wohin gehst du?
+
+## Wessen, welcher, woher?
+оно | es | Какое красивое море! Оно такое синее. | Was für ein schönes Meer! Es ist so blau.
+мой | mein | Это мой дом. | Das ist mein Haus.
+твой | dein | Это твой телефон? | Ist das dein Telefon?
+его | sein (von ihm) | Это его машина. | Das ist sein Auto.
+её | ihr (von ihr) | Её сестра живёт в Москве. | Ihre Schwester wohnt in Moskau.
+наш | unser | Наш дом рядом с парком. | Unser Haus ist neben dem Park.
+ваш | euer / Ihr | Ваш паспорт, пожалуйста. | Ihren Pass, bitte.
+их | ihr (von ihnen) | Их дети уже взрослые. | Ihre Kinder sind schon erwachsen.
+свой | eigener | У каждого свой вкус. | Jeder hat seinen eigenen Geschmack.
+этот | dieser | Этот автобус идёт в центр? | Fährt dieser Bus ins Zentrum?
+тот | jener | Мне нравится тот дом. | Mir gefällt jenes Haus.
+чей | wessen | Чей это зонт? | Wessen Regenschirm ist das?
+какой | welcher | Какой твой любимый цвет? | Welche ist deine Lieblingsfarbe?
+откуда | woher | Откуда вы? | Woher kommen Sie?
+заче'м | wozu | Зачем ты это сделал? | Wozu hast du das gemacht?

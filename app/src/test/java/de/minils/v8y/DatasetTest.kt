@@ -4,6 +4,7 @@
 package de.minils.v8y
 
 import de.minils.v8y.data.CourseRepository
+import de.minils.v8y.data.VocabularyFormat
 import de.minils.v8y.quiz.QuizEngine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -31,6 +32,10 @@ class DatasetTest {
             // The checks the app runs before it stores a vocabulary.
             val set = CourseRepository.read(file.readText())
             assertEquals(file.nameWithoutExtension, set.pair)
+            // Published vocabularies use the current format with a content version and licence.
+            assertEquals(file.name, VocabularyFormat.CURRENT, set.formatVersion)
+            assertTrue(file.name, set.version >= 1)
+            assertTrue(file.name, set.license.isNotBlank() && set.attribution.isNotBlank())
         }
     }
 
