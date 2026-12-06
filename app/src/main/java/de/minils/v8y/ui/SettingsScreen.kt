@@ -1,8 +1,13 @@
 package de.minils.v8y.ui
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,6 +27,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,14 +38,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import de.minils.v8y.BackupState
 import de.minils.v8y.BuildConfig
 import de.minils.v8y.R
+import de.minils.v8y.data.BackupException
 import de.minils.v8y.data.CourseSet
 import de.minils.v8y.data.Settings
 import de.minils.v8y.tts.VoiceStatus
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     settings: Settings,
@@ -49,6 +59,11 @@ fun SettingsScreen(
     onUpdate: ((Settings) -> Settings) -> Unit,
     onTestVoice: () -> Unit,
     onResetProgress: () -> Unit,
+    backup: BackupState?,
+    onExport: (Uri) -> Unit,
+    onImport: (Uri) -> Unit,
+    onConfirmImport: () -> Unit,
+    onDismissBackup: () -> Unit,
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -56,6 +71,22 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
     var confirmReset by remember { mutableStateOf(false) }
     val resetDone = stringResource(R.string.settings_reset_done)
+
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        uri?.let(onExport)
+    }
+    // Some file managers do not label .json files as JSON, so text and binary files are offered too.
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let(onImport)
+    }
+    val exportFileName = stringResource(R.string.backup_file_name, LocalDate.now().toString())
+    val backupMessage = backup?.let { backupMessage(it) }
+    LaunchedEffect(backup) {
+        if (backup != null && backup !is BackupState.ReadyToImport && backupMessage != null) {
+            snackbar.showSnackbar(backupMessage)
+            onDismissBackup()
+        }
+    }
 
     Scaffold(
         topBar = { BackTopBar(stringResource(R.string.settings), onBack) },
@@ -135,7 +166,20 @@ fun SettingsScreen(
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             SectionTitle(stringResource(R.string.settings_progress))
-            OutlinedButton(onClick = { confirmReset = true }) { Text(stringResource(R.string.settings_reset)) }
+            Text(
+                stringResource(R.string.backup_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { exportLauncher.launch(exportFileName) }) {
+                    Text(stringResource(R.string.backup_export))
+                }
+                OutlinedButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/*", "application/octet-stream")) }) {
+                    Text(stringResource(R.string.backup_import))
+                }
+                OutlinedButton(onClick = { confirmReset = true }) { Text(stringResource(R.string.settings_reset)) }
+            }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             SectionTitle(stringResource(R.string.settings_about))
@@ -158,6 +202,26 @@ fun SettingsScreen(
         }
     }
 
+    if (backup is BackupState.ReadyToImport) {
+        AlertDialog(
+            onDismissRequest = onDismissBackup,
+            title = { Text(stringResource(R.string.backup_import_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.backup_import_summary, backup.lessons, backup.mistakes))
+                    if (backup.skipped > 0) Text(stringResource(R.string.backup_import_skipped, backup.skipped))
+                    Text(stringResource(R.string.backup_import_replace))
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = onConfirmImport) { Text(stringResource(R.string.backup_import_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = onDismissBackup) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+    }
+
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
@@ -173,6 +237,21 @@ fun SettingsScreen(
                 TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.cancel)) }
             },
         )
+    }
+}
+
+@Composable
+private fun backupMessage(state: BackupState): String? = when (state) {
+    BackupState.Exported -> stringResource(R.string.backup_exported)
+    BackupState.Imported -> stringResource(R.string.backup_imported)
+    is BackupState.ReadyToImport -> null
+    is BackupState.Failed -> when (state.reason) {
+        BackupException.Reason.INVALID -> stringResource(R.string.backup_error_invalid)
+        BackupException.Reason.NOT_A_BACKUP -> stringResource(R.string.backup_error_not_backup)
+        BackupException.Reason.TOO_NEW -> stringResource(R.string.backup_error_too_new)
+        BackupException.Reason.EMPTY -> stringResource(R.string.backup_error_empty)
+        BackupException.Reason.IO ->
+            stringResource(if (state.export) R.string.backup_error_write else R.string.backup_error_read)
     }
 }
 

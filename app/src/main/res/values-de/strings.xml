@@ -94,4 +94,21 @@
     <string name="settings_continue_playback">Im Hintergrund (Benachrichtigung, Android Auto) mit der nächsten Lektion weitermachen</string>
     <string name="auto_practice">Üben</string>
     <string name="auto_review">Fehlerwörter anhören</string>
+    <string name="backup_hint">Erledigte Lektionen und Fehlerwörter als JSON-Datei sichern, z. B. für ein neues Gerät, oder wieder einlesen.</string>
+    <string name="backup_export">Fortschritt exportieren</string>
+    <string name="backup_import">Fortschritt importieren</string>
+    <string name="backup_file_name">v8y-fortschritt-%1$s.json</string>
+    <string name="backup_exported">Fortschritt exportiert.</string>
+    <string name="backup_imported">Fortschritt importiert.</string>
+    <string name="backup_import_title">Fortschritt importieren?</string>
+    <string name="backup_import_summary">Die Datei enthält %1$d erledigte Lektionen und %2$d Fehlerwörter.</string>
+    <string name="backup_import_skipped">%1$d Einträge gehören zu Lektionen oder Wörtern, die es in dieser Version nicht gibt, und werden übersprungen.</string>
+    <string name="backup_import_replace">Dein aktueller Fortschritt wird dabei ersetzt.</string>
+    <string name="backup_import_confirm">Importieren</string>
+    <string name="backup_error_invalid">Die Datei ist keine gültige JSON-Datei.</string>
+    <string name="backup_error_not_backup">Die Datei ist keine V8Y-Fortschrittsdatei.</string>
+    <string name="backup_error_too_new">Die Datei stammt aus einer neueren V8Y-Version. Bitte aktualisiere die App.</string>
+    <string name="backup_error_empty">Die Datei enthält keinen Fortschritt für die Kurse dieser App.</string>
+    <string name="backup_error_read">Die Datei konnte nicht gelesen werden.</string>
+    <string name="backup_error_write">Die Datei konnte nicht gespeichert werden.</string>
 </resources>

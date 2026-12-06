@@ -96,4 +96,21 @@
     <string name="settings_continue_playback">In the background (notification, Android Auto), continue with the next lesson</string>
     <string name="auto_practice">Practice</string>
     <string name="auto_review">Listen to mistakes</string>
+    <string name="backup_hint">Save completed lessons and mistakes as a JSON file, e.g. to move them to another device, or load them again.</string>
+    <string name="backup_export">Export progress</string>
+    <string name="backup_import">Import progress</string>
+    <string name="backup_file_name">v8y-progress-%1$s.json</string>
+    <string name="backup_exported">Progress exported.</string>
+    <string name="backup_imported">Progress imported.</string>
+    <string name="backup_import_title">Import progress?</string>
+    <string name="backup_import_summary">The file contains %1$d completed lessons and %2$d words to practise.</string>
+    <string name="backup_import_skipped">%1$d entries belong to lessons or words that do not exist in this version and are skipped.</string>
+    <string name="backup_import_replace">Your current progress will be replaced.</string>
+    <string name="backup_import_confirm">Import</string>
+    <string name="backup_error_invalid">The file is not a valid JSON file.</string>
+    <string name="backup_error_not_backup">The file is not a V8Y progress file.</string>
+    <string name="backup_error_too_new">The file was created by a newer version of V8Y. Please update the app.</string>
+    <string name="backup_error_empty">The file contains no progress for the courses in this app.</string>
+    <string name="backup_error_read">The file could not be read.</string>
+    <string name="backup_error_write">The file could not be saved.</string>
 </resources>

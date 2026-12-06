@@ -1,9 +1,13 @@
 package de.minils.v8y
 
 import android.app.Application
+import android.net.Uri
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import de.minils.v8y.data.BackupException
 import de.minils.v8y.data.CourseSet
+import de.minils.v8y.data.PairImport
 import de.minils.v8y.data.Progress
 import de.minils.v8y.data.Settings
 import de.minils.v8y.data.Word
@@ -13,12 +17,28 @@ import de.minils.v8y.playback.Playlists
 import de.minils.v8y.tts.Speaker
 import de.minils.v8y.tts.VoiceStatus
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
+
+/** State of exporting or importing the learning progress, shown on the settings screen. */
+sealed interface BackupState {
+    data object Exported : BackupState
+    /** A backup was read and checked; the user still has to confirm the import. */
+    data class ReadyToImport(val imports: List<PairImport>) : BackupState {
+        val lessons: Int get() = imports.sumOf { it.progress.lessons.size }
+        val mistakes: Int get() = imports.sumOf { it.progress.mistakes.size }
+        val skipped: Int get() = imports.sumOf { it.skipped }
+    }
+    data object Imported : BackupState
+    data class Failed(val reason: BackupException.Reason, val export: Boolean) : BackupState
+}
 
 sealed interface Screen {
     data object Home : Screen
@@ -196,6 +216,68 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updateSettings(transform: (Settings) -> Settings) = graph.updateSettings(transform)
 
+    private val _backup = MutableStateFlow<BackupState?>(null)
+    val backup: StateFlow<BackupState?> = _backup.asStateFlow()
+
+    /** Writes the progress of all language pairs as JSON to [uri] (chosen with the system file picker). */
+    fun exportProgress(uri: Uri) {
+        val text = graph.exportProgress()
+        viewModelScope.launch {
+            _backup.value = try {
+                withContext(Dispatchers.IO) {
+                    val resolver = getApplication<Application>().contentResolver
+                    val out = resolver.openOutputStream(uri, "wt") ?: throw IOException("no output stream for $uri")
+                    out.use { it.write(text.toByteArray(Charsets.UTF_8)) }
+                }
+                BackupState.Exported
+            } catch (e: Exception) {
+                Log.w(TAG, "Export failed", e)
+                BackupState.Failed(BackupException.Reason.IO, export = true)
+            }
+        }
+    }
+
+    /** Reads and checks a backup from [uri]; the import itself waits for [confirmImport]. */
+    fun readImport(uri: Uri) {
+        viewModelScope.launch {
+            _backup.value = try {
+                val text = withContext(Dispatchers.IO) {
+                    val resolver = getApplication<Application>().contentResolver
+                    val input = resolver.openInputStream(uri) ?: throw IOException("no input stream for $uri")
+                    input.use { stream -> readLimited(stream, MAX_BACKUP_BYTES).toString(Charsets.UTF_8) }
+                }
+                BackupState.ReadyToImport(graph.prepareImport(text))
+            } catch (e: BackupException) {
+                BackupState.Failed(e.reason, export = false)
+            } catch (e: Exception) {
+                Log.w(TAG, "Import failed", e)
+                BackupState.Failed(BackupException.Reason.IO, export = false)
+            }
+        }
+    }
+
+    /** Reads at most [limit] bytes; a longer stream is not a backup. */
+    private fun readLimited(stream: java.io.InputStream, limit: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        while (true) {
+            val n = stream.read(buffer)
+            if (n < 0) return out.toByteArray()
+            out.write(buffer, 0, n)
+            if (out.size() > limit) throw BackupException(BackupException.Reason.INVALID)
+        }
+    }
+
+    fun confirmImport() {
+        val ready = _backup.value as? BackupState.ReadyToImport ?: return
+        graph.applyImport(ready.imports)
+        _backup.value = BackupState.Imported
+    }
+
+    fun dismissBackup() {
+        _backup.value = null
+    }
+
     fun resetProgress() {
         graph.updateProgress { Progress() }
     }
@@ -213,5 +295,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         const val REVIEW_SIZE = 10
+        private const val TAG = "AppViewModel"
+        /** Real backups are a few kilobytes; anything much larger is not one. */
+        private const val MAX_BACKUP_BYTES = 5 * 1024 * 1024
     }
 }

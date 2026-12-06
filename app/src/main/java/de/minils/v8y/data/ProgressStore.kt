@@ -16,7 +16,7 @@ import java.io.File
 /** Persists [Progress] for one language pair as a small JSON file in the app's files dir. */
 class ProgressStore(dir: File, pair: String, private val scope: CoroutineScope) {
 
-    private val file = File(dir, "progress-$pair.json")
+    private val file = fileFor(dir, pair)
     private val writeLock = Mutex()
     private val _progress = MutableStateFlow(read())
     val progress: StateFlow<Progress> = _progress.asStateFlow()
@@ -29,12 +29,7 @@ class ProgressStore(dir: File, pair: String, private val scope: CoroutineScope) 
         }
     }
 
-    private fun read(): Progress = try {
-        if (file.exists()) json.decodeFromString(Progress.serializer(), file.readText()) else Progress()
-    } catch (e: Exception) {
-        Log.w(TAG, "Could not read progress, starting fresh", e)
-        Progress()
-    }
+    private fun read(): Progress = read(file)
 
     private fun write(progress: Progress) {
         try {
@@ -49,8 +44,20 @@ class ProgressStore(dir: File, pair: String, private val scope: CoroutineScope) 
         }
     }
 
-    private companion object {
-        const val TAG = "ProgressStore"
-        val json = Json { ignoreUnknownKeys = true }
+    companion object {
+        private const val TAG = "ProgressStore"
+        private val json = Json { ignoreUnknownKeys = true }
+
+        private fun fileFor(dir: File, pair: String) = File(dir, "progress-$pair.json")
+
+        /** Reads the stored progress of [pair] without keeping a store open. */
+        fun read(dir: File, pair: String): Progress = read(fileFor(dir, pair))
+
+        private fun read(file: File): Progress = try {
+            if (file.exists()) json.decodeFromString(Progress.serializer(), file.readText()) else Progress()
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not read progress, starting fresh", e)
+            Progress()
+        }
     }
 }

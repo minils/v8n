@@ -106,7 +106,9 @@ private fun Screens(
                 }
             }
 
-            Screen.Settings -> SettingsScreen(
+            Screen.Settings -> {
+                val backup by vm.backup.collectAsStateWithLifecycle()
+                SettingsScreen(
                 settings = settings,
                 courseSet = courseSet,
                 availablePairs = vm.availablePairs,
@@ -114,8 +116,14 @@ private fun Screens(
                 onUpdate = vm::updateSettings,
                 onTestVoice = vm::previewSpeech,
                 onResetProgress = vm::resetProgress,
+                backup = backup,
+                onExport = vm::exportProgress,
+                onImport = vm::readImport,
+                onConfirmImport = vm::confirmImport,
+                onDismissBackup = vm::dismissBackup,
                 onBack = { vm.back() },
             )
+            }
         }
     }
 }

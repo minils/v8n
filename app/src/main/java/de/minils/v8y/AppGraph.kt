@@ -2,9 +2,13 @@ package de.minils.v8y
 
 import android.app.Application
 import android.content.Context
+import de.minils.v8y.data.BackupException
 import de.minils.v8y.data.CourseRepository
 import de.minils.v8y.data.CourseSet
+import de.minils.v8y.data.PairImport
+import de.minils.v8y.data.importablePart
 import de.minils.v8y.data.Progress
+import de.minils.v8y.data.ProgressBackup
 import de.minils.v8y.data.ProgressStore
 import de.minils.v8y.data.Settings
 import de.minils.v8y.data.SettingsStore
@@ -97,6 +101,42 @@ class AppGraph(private val app: Application) {
     }
 
     fun updateProgress(transform: (Progress) -> Progress) = progressStore.update(transform)
+
+    // --- export and import ---------------------------------------------------------
+
+    /** The progress of all bundled language pairs as backup JSON. */
+    fun exportProgress(now: Long = System.currentTimeMillis()): String {
+        val current = courseSet.value.pair
+        val pairs = availablePairs.associateWith { pair ->
+            if (pair == current) progress.value else ProgressStore.read(app.filesDir, pair)
+        }
+        return ProgressBackup.encode(ProgressBackup.create(BuildConfig.VERSION_NAME, now, pairs))
+    }
+
+    /**
+     * Checks a backup and returns what would be imported, per bundled language pair.
+     * Throws [BackupException] if the file cannot be used.
+     */
+    fun prepareImport(text: String): List<PairImport> {
+        val backup = ProgressBackup.decode(text)
+        val imports = backup.pairs
+            .filterKeys { it in availablePairs }
+            .map { (pair, progress) -> importablePart(pair, progress, repository.load(pair)) }
+        if (imports.isEmpty()) throw BackupException(BackupException.Reason.EMPTY)
+        return imports
+    }
+
+    /** Replaces the progress of the imported language pairs. */
+    fun applyImport(imports: List<PairImport>) {
+        val current = courseSet.value.pair
+        for (import in imports) {
+            if (import.pair == current) {
+                progressStore.update { import.progress }
+            } else {
+                ProgressStore(app.filesDir, import.pair, scope).update { import.progress }
+            }
+        }
+    }
 
     /** (Re)selects the speech engine; call after voices or engines may have changed. */
     fun checkVoices() {

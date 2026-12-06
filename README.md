@@ -28,6 +28,8 @@ the data model and build tooling are language-agnostic so more pairs can be adde
   Optionally playback continues with the next lesson.
 - **Android Auto:** lessons can be browsed (levels → courses → lessons) and played in the car,
   including the mistakes ("Üben" tab) and voice search ("play fruit and vegetables on V8Y").
+- **Export and import of the progress** (completed lessons and mistakes of all language
+  pairs) as a JSON file in the settings, e.g. to move to another device.
 - Stress marks on Russian words, light/dark theme, adjustable speech rate and pauses.
 
 The app works offline. It needs a TTS voice for Russian; if none is installed it shows
@@ -82,6 +84,29 @@ python3 tools/suggest_words.py --openrussian /tmp/openrussian --from 1 --to 3000
 2. Generate the JSON; the app lists every file in `assets/courses/` and offers a choice in
    the settings when there is more than one. "target" is always the language being learned,
    "base" the learner's language; TTS locales come from the JSON.
+
+## Progress export format
+
+The export (`data/ProgressBackup.kt`) is plain JSON:
+
+```json
+{
+  "format": "v8y-progress",
+  "formatVersion": 1,
+  "appVersion": "0.5.0",
+  "exportedAt": 1796543865077,
+  "pairs": {
+    "de-ru": {
+      "lessons": { "food.2": { "bestCorrect": 14, "total": 15, "lastPlayedAt": 1796543000000, "timesPlayed": 1 } },
+      "mistakes": { "food.yabloko": { "wrongCount": 1, "correctStreak": 0, "lastWrongAt": 1796543000000 } }
+    }
+  }
+}
+```
+
+Timestamps are milliseconds since the epoch. On import, the progress of the language pairs in
+the file replaces the current one (after a confirmation); lessons and words that do not exist
+in the installed app version are skipped, unknown fields are ignored.
 
 ## Background playback and Android Auto
 
