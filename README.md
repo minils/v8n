@@ -114,7 +114,7 @@ configure a real signing key before publishing.
 ## Project layout
 
 ```
-app/src/main/java/app/v8y/
+app/src/main/java/de/minils/v8y/
   data/     model, JSON loading, progress + settings persistence
   quiz/     question and distractor generation
   tts/      coroutine wrapper around Android TextToSpeech
